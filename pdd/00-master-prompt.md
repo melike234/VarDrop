@@ -37,7 +37,7 @@ Herhangi bir modülü geliştirirken aşağıdaki sırayı takip et:
 
 1. `01-auth-and-onboarding` (Auth, oturum, rol yönlendirmesi, temel Firestore Security Rules)
 2. `02-wardrobe-management` (Gardırop CRUD, fotoğraf yükleme, arama/filtre, detay)
-3. `03-outfit-studio-and-planner` (Swipe Kombin Stüdyosu, Takvim, Hava Durumu + Ortam + Ruh Hali önerisi)
+3. `03-outfit-studio-and-planner` (Swipe Kombin Stüdyosu, Takvim, Hava Durumu + Gidilecek Yer önerisi)
 4. `04-discover-and-breakdown` (Keşfet ızgarası, "Parçaları Gör" Bottom Sheet, "Dolabımda Benzeri Var mı?")
 5. `05-style-assistant` (Renk uyumu motoru, Color Swatches ve dolap eşleştirme önerileri)
 6. `06-stylist-and-moderation` (Stil danışmanı Lookbook/soru yanıtı & Moderatör şikayet inceleme)

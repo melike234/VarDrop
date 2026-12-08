@@ -1,6 +1,6 @@
 # VarDrop
 
-**VarDrop**; kullanıcıların kendi dolaplarını dijital olarak yönetebildiği, hava durumu, gidilecek ortam ve ruh haline göre akıllı kombin önerileri alabildiği, keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği ve renk uyumu destekli stil asistanı sunan **Flutter & Firebase** tabanlı mobil uygulamadır.
+**VarDrop**; kullanıcıların kendi dolaplarını dijital olarak yönetebildiği, hava durumu ve gidilecek yere göre akıllı kombin önerileri alabildiği, keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği ve renk uyumu destekli stil asistanı sunan **Flutter & Firebase** tabanlı mobil uygulamadır.
 
 Bu proje, **Prompt Driven Development (PDD)** yaklaşımıyla geliştirilmektedir: tüm mimari kararlar, veri modeli, güvenlik kuralları ve modül gereksinimleri kod yazılmadan önce [`pdd/`](./pdd/README.md) klasöründe hiyerarşik olarak dokümante edilir ve kod üretimi bu dokümanlar üzerinden yürütülür.
 
@@ -8,10 +8,10 @@ Bu proje, **Prompt Driven Development (PDD)** yaklaşımıyla geliştirilmektedi
 
 ## Temel Özellikler
 
-- **İnteraktif Dijital Gardırop (CRUD):** Kıyafetleri fotoğraf, kategori, renk, mevsim, ortam ve marka bilgileriyle ekleme, düzenleme, silme, arama ve filtreleme.
-- **"Bugün Ne Giysem?" Akıllı Öneri:** Anlık **hava durumu**, **gidilecek ortam/mekân** (okul, ofis, davet, spor vb.) ve **ruh hali / tarz** (rahat, şık, minimalist, enerjik vb.) parametrelerine göre dolaptan kombin önerisi.
-- **Kombin Stüdyosu (Swipe) & Takvim:** Üst, alt, dış giyim ve ayakkabı katmanlarını kaydırarak eşleştirme, kombin kaydetme ve günlere planlama.
-- **Keşfet Akışı & "Parçaları Gör" (Outfit Breakdown):** Pinterest tarzı kombin akışı, alttan açılan parça detay çekmecesi ve her parça için **"Dolabımda Benzeri Var mı?"** eşleştirme kontrolü.
+- **İnteraktif Dijital Gardırop (CRUD):** Kıyafetleri fotoğraf, kategori, renk, mevsim, gidilecek yer ve marka bilgileriyle ekleme, düzenleme, silme, arama ve filtreleme.
+- **"Bugün Ne Giysem?" Akıllı Öneri:** Anlık **hava durumu** ve **gidilecek yer/ortam** (okul, ofis, davet, spor, günlük vb.) parametrelerine göre dolaptan kombin önerisi.
+- **Kombin Stüdyosu (Swipe) & Takvim:** Üst, alt, dış giyim ve ayakkabı katmanlarını kaydırarak eşleştirme, kombin kaydetme ve favori/kayıtlı kombinleri tek tıkla günlük/haftalık takvime planlama.
+- **Keşfet Akışı, "Parçaları Gör" & Özel Klasörler:** Pinterest tarzı kombin akışı, alttan açılan parça detay çekmecesi, **"Dolabımda Benzeri Var mı?"** kontrolü, **Beğendiklerim** listesi ve hem kendi parçalarını hem Keşfet gönderilerini toplayabileceğin Instagram tarzı **isimlendirilebilir Kaydedilenler klasörleri**.
 - **Stil Asistanı & Renk Uyumu Motoru:** Seçilen bir parçaya göre uyumlu renk paleti çipleri (*Color Swatches*) ve dolap eşleştirme önerileri.
 - **Gardırop İstatistikleri & Raporlama:** En çok giyilen parçalar, renk dağılımı ve kullanılmayan kıyafet analizleri.
 - **Çoklu Rol & Backend Güvenliği:** `User`, `Stylist`, `Moderator` ve `Admin` rolleri; hem uygulama içi erişim kontrolü hem de **Firebase Firestore Security Rules** ile sunucu tarafı yetkilendirme.
@@ -62,7 +62,7 @@ vardrop/
 ## Geliştirme Yol Haritası
 
 - [x] **Faz 0:** Repo kurulumu ve PDD iskeleti
-- [ ] **Faz 1:** Çekirdek PDD dokümanları (`01-core/` — mimari, 16 Firestore koleksiyonu, 4 rol yetki matrisi, UI/UX rehberi)
+- [x] **Faz 1:** Çekirdek PDD dokümanları (`01-core/` — mimari, 16 Firestore koleksiyonu, 4 rol yetki matrisi, UI/UX rehberi)
 - [ ] **Faz 2:** Flutter iskeleti, Firebase bağlantısı, Auth & Çoklu Rol altyapısı + `firestore.rules`
-- [ ] **Faz 3:** Modül bazlı PDD & geliştirme (Gardırop, Kombin Stüdyosu & Hava/Ortam/Ruh Hali, Keşfet & Parça Eşleştirme, Stil Asistanı, Stylist/Moderatör, Admin & Raporlar)
+- [ ] **Faz 3:** Modül bazlı PDD & geliştirme (Gardırop, Kombin Stüdyosu & Hava/Gidilecek Yer, Keşfet & Parça Eşleştirme, Stil Asistanı, Stylist/Moderatör, Admin & Raporlar)
 - [ ] **Faz 4:** Güvenlik kuralları testi, cihaz/emülatör doğrulama ve son teslim hazırlığı
