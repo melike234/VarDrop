@@ -54,7 +54,7 @@ pdd/
 | Core 3 | `01-core/03-database-schema.md` | ✅ Tamamlandı |
 | Core 4 | `01-core/04-auth-and-roles.md` | ✅ Tamamlandı |
 | Core 5 | `01-core/05-ui-ux-design-system.md` | ✅ Tamamlandı |
-| Modül 1 | `02-modules/01-auth-and-onboarding/` | ⏳ Faz 2 |
+| Modül 1 | `02-modules/01-auth-and-onboarding/` | ✅ PDD Tamamlandı (Faz 2) |
 | Modül 2 | `02-modules/02-wardrobe-management/` | ⏳ Faz 3 |
 | Modül 3 | `02-modules/03-outfit-studio-and-planner/` | ⏳ Faz 3 |
 | Modül 4 | `02-modules/04-discover-and-breakdown/` | ⏳ Faz 3 |
