@@ -92,10 +92,12 @@ Bu doküman, **VarDrop** uygulamasının **16 anlamlı Cloud Firestore koleksiyo
 | `seasons` | `string[]` | Evet | `["spring", "summer", "autumn", "winter"]` alt kümesi |
 | `occasionIds` | `string[]` | Evet | Uygun gidilecek yer ID listesi |
 | `brand` | `string?` | Hayır | Marka (opsiyonel) |
+| `price` | `number?` | Hayır | Satın alma fiyatı `₺` *(opsiyonel — Giyim Başına Maliyet / CPW hesabı için)* |
 | `notes` | `string?` | Hayır | Kişisel not |
 | `imageUrl` | `string` | Evet | Cloudinary görsel URL |
 | `imagePublicId` | `string?` | Hayır | Cloudinary public_id |
 | `isFavorite` | `bool` | Evet | Favori işareti *(varsayılan: `false`)* |
+| `isArchived` | `bool` | Evet | Arşivlendi mi *(varsayılan: `false` — `Arşivlenenler` satırında gizlenir)* |
 | `wearCount` | `int` | Evet | Toplam giyilme sayısı *(varsayılan: `0`)* |
 | `lastWornAt` | `timestamp?` | Hayır | En son giyilme tarihi |
 | `createdAt` | `timestamp` | Evet | Eklenme zamanı |
@@ -183,7 +185,8 @@ Bu doküman, **VarDrop** uygulamasının **16 anlamlı Cloud Firestore koleksiyo
 | Alan | Tip | Zorunlu | Açıklama |
 |---|---|---|---|
 | `userId` | `string` | Evet | Klasör sahibi UID |
-| `name` | `string` | Evet | Klasör adı (örn. *Ofis Kombinlerim*, *Tatil*) |
+| `name` | `string` | Evet | Klasör veya valiz adı (örn. *Ofis Kombinlerim*, *Antalya Valizi*) |
+| `collectionType` | `string` | Evet | `lookbook` \| `packing_list` *(varsayılan: `lookbook` — Valiz/Seyahat modu için)* |
 | `coverImageUrl` | `string?` | Hayır | Son eklenen öğenin kapak görseli |
 | `itemCount` | `int` | Evet | Klasördeki öğe sayısı *(varsayılan: `0`)* |
 | `createdAt` | `timestamp` | Evet | Oluşturulma zamanı |

@@ -31,19 +31,19 @@ Uygulama dört farklı rol etrafında kurgulanır (detaylı CRUD yetki matrisi v
 1. **Modül 1 — Kimlik Doğrulama ve Onboarding (`01-auth-and-onboarding`):**
    Firebase Auth ile e-posta/şifre kayıt ve giriş, rol bazlı yönlendirme ve ilk girişte temel stil/şehir tercihlerinin alınması.
 2. **Modül 2 — İnteraktif Dijital Gardırop (`02-wardrobe-management`):**
-   Kıyafet ekleme, düzenleme, silme (CRUD), Cloudinary üzerinden fotoğraf yükleme, kategori/renk/mevsim/gidilecek yer filtreleme, arama, favorileme ve giyilme sayacı takibi.
+   Kıyafet ekleme, düzenleme, silme (CRUD), Cloudinary üzerinden fotoğraf yükleme, kategori/renk/mevsim/gidilecek yer filtreleme, arama, favorileme, **arşivleme (*Arşivlenenler* satırı)**, **opsiyonel fiyat (`₺`)** ve giyilme sayacı takibi.
 3. **Modül 3 — Kombin Stüdyosu, Takvim ve "Bugün Ne Giysem?" (`03-outfit-studio-and-planner`):**
-   - Open-Meteo anlık hava durumu + gidilecek yer/ortam (okul, ofis, davet, spor, günlük, akşam yemeği vb.) parametreleriyle kullanıcının dolabından akıllı kombin önerisi.
-   - Üst, alt, dış giyim ve ayakkabı katmanlarını kaydırarak (*Swipe*) kombin oluşturma ve kaydetme.
-   - Kayıtlı veya favori kombinleri tek tıkla takvime (günlük/haftalık plana) bağlama ve giyildi olarak işaretleme.
-4. **Modül 4 — Keşfet Akışı, "Parçaları Gör" ve Kaydetme Klasörleri (`04-discover-and-breakdown`):**
-   Pinterest tarzı çok sütunlu kombin akışı, beğeni (*Beğendiklerim* listesi), alttan açılan **"Parçaları Gör" (Outfit Breakdown)** bottom sheet'i (her parçanın kategori/renk/marka bilgisi ve varsa opsiyonel **harici ürün linki / "Ürüne Git"** aksiyonu), her parça için **"Dolabımda Benzeri Var mı?"** otomatik eşleştirme kontrolü, Instagram tarzı **isimlendirilebilir Kaydedilenler klasörleri/koleksiyonları** (örn. *"Ofis Kombinlerim"* — içine hem kullanıcının kendi gardırop parçaları/kombinleri hem de Keşfet paylaşımları eklenebilir) ve içerik şikayet etme.
+   - Open-Meteo anlık hava durumu + gidilecek yer/ortam (okul, ofis, davet, spor, günlük, akşam yemeği vb.) parametreleriyle kullanıcının dolabından kaydırılabilir kombin önerisi (*"Kaydet / 👍 / 👎"* geri bildirimli).
+   - Üst, alt, dış giyim ve ayakkabı katmanlarını kaydırarak (*Dress Me* — **Sabitle/Pin** ve **Zarla Karıştır**) kombin oluşturma ve kaydetme.
+   - **Haftalık hızlı plan şeridi (*P S Ç P C C P*)** ve aylık takvim üzerinde kayıtlı/favori kombinleri tek tıkla planlama ve giyildi olarak işaretleme.
+4. **Modül 4 — Keşfet Akışı, "Parçaları Gör" ve Klasörler / Valiz Listeleri (`04-discover-and-breakdown`):**
+   Sosyal/Moodboard kombin akışı, beğeni (*Beğendiklerim* listesi), alttan açılan **"Parçaları Gör" (Outfit Breakdown)** bottom sheet'i (her parçanın kategori/renk/marka bilgisi ve varsa opsiyonel **harici ürün linki / "Ürüne Git"** aksiyonu), her parça için **"Dolabımda Benzeri Var mı?"** otomatik eşleştirme kontrolü, Instagram tarzı **isimlendirilebilir Kaydedilenler klasörleri ve Valiz / Seyahat listeleri** (örn. *"Ofis Kombinlerim"*, *"Antalya Valizi"* — içine hem kullanıcının kendi gardırop parçaları/kombinleri hem de Keşfet paylaşımları eklenebilir) ve içerik şikayet etme.
 5. **Modül 5 — Stil Asistanı ve Renk Uyumu Motoru (`05-style-assistant`):**
    Seçilen bir kıyafete göre renk teorisine dayalı uyumlu renk paleti çipleri (*Color Swatches*) üretme, dolaptan uyumlu parça önerileri sunma ve stil danışmanına soru/talep oluşturma. *(Not: İleri AI stil önerisi tekniği Modül 5 aşamasında netleştirilecektir; temel sürüm kural tabanlı renk/dolap motoruyla çalışır.)*
 6. **Modül 6 — Stylist ve Moderatör Panelleri (`06-stylist-and-moderation`):**
    Stylist kullanıcıların parçalı Lookbook gönderisi oluşturup yönetmesi ve stil taleplerini yanıtlaması; Moderatörlerin şikayet ve onay kuyruğunu yönetmesi.
 7. **Modül 7 — Admin Paneli, Profil ve Gardırop Raporları (`07-admin-and-analytics`):**
-   Kullanıcıya özel gardırop istatistikleri (en çok giyilenler, kullanılmayanlar, renk/kategori dağılımı), bildirim merkezi, profil/ayarlar ve Admin rolü için kullanıcı/rol, katalog yönetimi ve sistem özeti.
+   Kullanıcıya özel gardırop istatistikleri (en çok giyilenler, kullanılmayanlar, renk/kategori dağılımı, **Giyim Başına Maliyet / Cost-Per-Wear** ve toplam gardırop değeri), bildirim merkezi, profil/ayarlar ve Admin rolü için kullanıcı/rol, katalog yönetimi ve sistem özeti.
 
 ---
 
@@ -52,7 +52,8 @@ Uygulama dört farklı rol etrafında kurgulanır (detaylı CRUD yetki matrisi v
 Aşağıdaki özellikler proje kapsamı dışındadır ve geliştirilmeyecektir:
 - Özel (custom) backend sunucusu veya REST/GraphQL API yazımı (yalnızca Firebase + istemci tarafı ücretsiz servisler kullanılır).
 - Uygulama içi ödeme sistemi, sepet veya gerçek e-ticaret satın alma akışı *(yalnızca "Parçaları Gör" çekmecesinde harici tarayıcıda açılan opsiyonel ürün linkleri desteklenir)*.
-- 3D/AR sanal deneme odası veya otomatik arka plan silme için ücretli ML servisleri.
+- 3D/AR sanal deneme odası veya otomatik arka plan silme (AI Cutout) için ücretli ML servisleri.
+- Serbest döndür/büyüt kolaj canvas editörü (yerine daha sade ve mobil dostu *Dress Me* katmanlı kaydırma kullanılır) ve Chrome tarayıcı eklentisi.
 - Gerçek zamanlı anlık mesajlaşma (WebSocket chat) veya sesli/görüntülü arama.
 
 ---

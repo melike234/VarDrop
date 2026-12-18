@@ -47,6 +47,7 @@ lib/
 │       ├── app_error_view.dart       # Hata + "Tekrar Dene" aksiyonlu görünüm
 │       ├── app_empty_view.dart       # Boş durum + CTA aksiyonlu görünüm
 │       ├── app_network_image.dart    # CachedNetworkImage sarmalayıcısı + placeholder
+│       ├── whering_bottom_nav.dart   # 5 ikonlu Whering alt navigasyon çubuğu
 │       └── role_guard.dart           # Rol bazlı UI bileşen koruyucusu
 │
 └── features/
@@ -70,7 +71,7 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
 | **Firebase** | `firebase_core`, `firebase_auth`, `cloud_firestore` | Kimlik doğrulama ve 16 koleksiyonlu canlı veritabanı |
 | **State & Routing** | `provider`, `go_router` | Sade durum yönetimi ve rol korumalı navigasyon |
 | **Ağ & Görsel** | `http`, `image_picker`, `cached_network_image`, `url_launcher` | Cloudinary yükleme, Open-Meteo, önbellekli görseller ve harici ürün linkleri |
-| **UI & Tarih & Grafik** | `intl`, `flutter_staggered_grid_view`, `fl_chart` | Türkçe tarih formatı, Pinterest keşfet ızgarası, gardırop grafikleri |
+| **UI & Tarih & Grafik** | `google_fonts`, `intl`, `flutter_staggered_grid_view`, `fl_chart` | Manrope/Fraunces/Space Mono fontları, Türkçe tarih, keşfet ızgarası, gardırop grafikleri |
 
 > Yeni bir paket gereksinimi doğarsa önce bu dosya güncellenir ve `pdd/03-changelog-prompts/` altında kayıt altına alınır.
 
@@ -95,12 +96,13 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
    - Oturum yoksa yalnızca `/login` ve `/register` erişilebilirdir; diğer tüm rotalar `/login`'e yönlendirilir.
    - Oturum varsa ancak `onboardingCompleted == false` ise kullanıcı `/onboarding`'e yönlendirilir.
    - Rol gerektiren rotalar (`/stylist`, `/moderator`, `/admin`) aktif kullanıcının rolü yetmiyorsa `/wardrobe` rotasına yönlendirilir.
-3. **Ana Alt Menü (`StatefulShellRoute` — 4 Sekme):**
-   - **Gardırop** (`/wardrobe`)
-   - **Kombinler** (`/outfits` — Bugün Ne Giysem, Swipe Stüdyo, Takvim)
-   - **Keşfet** (`/discover` — Keşfet Akışı & Kaydedilenler)
-   - **Stil** (`/assistant` — Renk Uyumu & Stil Talepleri)
-   - **Profil, İstatistikler, Bildirimler ve Rol Panelleri** (`/profile`, `/analytics`, `/stylist`, `/moderator`, `/admin`) üst çubuk veya Profil ekranı üzerinden erişilir.
+3. **Ana Alt Menü (`StatefulShellRoute` — Whering 5 İkonlu Yapı):**
+   - **Keşfet** (`/discover` — Keşfet Akışı, *"Parçaları Gör"*, Klasörler & Beğendiklerim)
+   - **Takvim** (`/calendar` — Haftalık Hızlı Şerit, Aylık Kombin Takvimi & Valiz kısayolu)
+   - **Stil** (`/assistant` — Renk Uyumu Motoru & Stil Danışmanına Sor)
+   - **Stüdyo** (`/studio` — *Dress Me* Swipe Stüdyosu, *"Bugün Ne Giysem?"* & Kayıtlı Kombinler)
+   - **Dolabım** (`/wardrobe` — 2 Sütunlu Dijital Gardırop, Profil, Arşivlenenler, Klasörler/Valizler & İstatistikler)
+   - **Profil Ayarları, İstatistikler, Bildirimler ve Rol Panelleri** (`/profile`, `/analytics`, `/stylist`, `/moderator`, `/admin`) Dolabım üst profil şeridinden erişilir.
 
 ---
 

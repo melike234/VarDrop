@@ -1,0 +1,222 @@
+# VarDrop — Geliştirici Dokümantasyonu (DeveloperDocs)
+
+**VarDrop**, kullanıcıların kendi gardıroplarını dijital olarak yönetebildiği, anlık hava durumu ve gidilecek yere göre kombin önerileri alabildiği, *Dress Me* katmanlı kaydırma stüdyosuyla kombin oluşturup haftalık/aylık takvime planlayabildiği, Keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği **Flutter & Firebase** tabanlı mobil uygulamadır.
+
+Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmektedir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (Free Tier)** ve hava durumu **Open-Meteo** üzerinden yürütülür. Şu an **Faz 0** (repo kurulumu) ve **Faz 1** (5 çekirdek PDD dokümanı) tamamlanmış, Whering tasarım referansları arşivlenmiştir; Flutter uygulama kodu Faz 2 itibarıyla üretilecektir.
+
+---
+
+## 1. Mimari
+
+### Proje Klasör Yapısı ve Organizasyon
+
+```text
+vardrop/
+├── DeveloperDocs.md                      # Kök geliştirici dokümantasyonu (bu dosya)
+├── DevDocs_Media/                        # Arşivlenmiş görsel referanslar (.jpg, q=90)
+│   ├── ref_play_01_intro.jpg             # Whering Play Store: Açılış ve marka kimliği
+│   ├── ref_play_02_wardrobe.jpg          # Whering Play Store: Dolabım, profil, arşiv, 2 sütunlu ızgara
+│   ├── ref_play_03_stats.jpg             # Whering Play Store: İstatistiklerim ve Cost-Per-Wear
+│   ├── ref_play_04_dress_me.jpg          # Whering Play Store: Dress Me 3 katmanlı kaydırma & Pin
+│   ├── ref_play_05_discover.jpg          # Whering Play Store: Sosyal Keşfet akışı & parça önizleme
+│   ├── ref_play_07_weather_suggest.jpg   # Whering Play Store: Hava durumlu günlük kombin önerisi
+│   ├── ref_play_08_week_planner.jpg      # Whering Play Store: Haftalık takvim & valiz kısayolu
+│   ├── ref_web_calendar_modal.jpg        # Whering Web: Aylık takvim & planlama çekmecesi
+│   └── ref_web_collection_packing.jpg    # Whering Web: Klasör / Valiz 2 sütunlu koleksiyon görünümü
+├── README.md                             # Proje genel tanıtımı ve yol haritası
+└── pdd/                                  # Hiyerarşik Prompt Driven Development (PDD) merkezi
+    ├── README.md                         # PDD metodolojisi ve ilerleme tablosu
+    ├── 00-master-prompt.md               # Tüm projeyi yöneten ana orkestrasyon promptu
+    ├── 01-core/                          # Değişmez proje anayasası (5 çekirdek doküman)
+    │   ├── 01-project-overview.md        # Vizyon, kapsam, 18 ekran envanteri, başarı kriterleri
+    │   ├── 02-architecture-rules.md      # Sade Feature-First mimari, Provider, GoRouter, servisler
+    │   ├── 03-database-schema.md         # 16 Cloud Firestore koleksiyonu, ER ilişkileri, indeksler
+    │   ├── 04-auth-and-roles.md          # 4 rol (user/stylist/moderator/admin) ve firestore.rules
+    │   └── 05-ui-ux-design-system.md     # Whering tasarım dili, renk/tipografi, 4 durum kuralları
+    └── 03-changelog-prompts/             # Revizyon prompt kayıtları
+        └── 001-whering-design-system.md  # Whering tasarım sistemi ve 4 ek özellik revizyonu
+```
+
+### Kaynak Sorumluluk Eşlemesi
+
+| Yol | Sorumluluk | Temel Giriş Noktaları |
+|---|---|---|
+| **[`README.md`](README.md)** | Ürün özeti, teknoloji yığını, roller ve faz yol haritası | **[`Temel Özellikler`](README.md#L9)** |
+| **[`pdd/00-master-prompt.md`](pdd/00-master-prompt.md)** | Tüm modüller için zorunlu okuma sırası ve kalite kuralları | **[`Zorunlu Referans Sırası`](pdd/00-master-prompt.md#L11)** |
+| **[`pdd/01-core/01-project-overview.md`](pdd/01-core/01-project-overview.md)** | 7 modül kapsamı, 18 ekran envanteri ve uçtan uca senaryolar | **[`Planlanan Ekran Envanteri`](pdd/01-core/01-project-overview.md#L58)** |
+| **[`pdd/01-core/02-architecture-rules.md`](pdd/01-core/02-architecture-rules.md)** | Feature-First klasörleme, Provider, GoRouter, Cloudinary ve Open-Meteo | **[`Proje Klasör Yapısı`](pdd/01-core/02-architecture-rules.md#L21)** |
+| **[`pdd/01-core/03-database-schema.md`](pdd/01-core/03-database-schema.md)** | 16 Firestore koleksiyonu, alan tipleri ve bileşik indeksler | **[`16 Koleksiyonluk Genel Envanter`](pdd/01-core/03-database-schema.md#L17)** |
+| **[`pdd/01-core/04-auth-and-roles.md`](pdd/01-core/04-auth-and-roles.md)** | 4 rol CRUD yetki matrisi, `firestore.rules` ve güvenlik testleri | **[`16 Koleksiyon CRUD Yetki Matrisi`](pdd/01-core/04-auth-and-roles.md#L33)** |
+| **[`pdd/01-core/05-ui-ux-design-system.md`](pdd/01-core/05-ui-ux-design-system.md)** | Görsel tasarım dili, bileşenler, 4 durum ve responsive kuralları | **[`Renk Paleti`](pdd/01-core/05-ui-ux-design-system.md#L16)** |
+
+### Ana Mimari ve Veri Akışı
+
+```mermaid
+flowchart LR
+    UI["Flutter UI (18 Ekran, 5'li Alt Menü)"] --> Prov["Provider (ChangeNotifier Durum Yönetimi)"]
+    UI --> Router["GoRouter (Oturum & Rol Korumalı Yönlendirme)"]
+    Prov --> Data["Feature Data / Servis Katmanı"]
+    Data --> Auth["Firebase Auth"]
+    Data --> FS["Cloud Firestore (16 Koleksiyon + firestore.rules)"]
+    Data --> Cloud["Cloudinary (Unsigned Upload Preset)"]
+    Data --> Weather["Open-Meteo (Ücretsiz Hava Durumu API)"]
+```
+
+### Mimari Kararlar
+
+#### Sunucusuz Firebase + Harici Ücretsiz Servisler
+- **Bağlam / Gerekçe:** Özel backend yazılmaması, kart gerektirmeyen ücretsiz fotoğraf depolama ve API anahtarsız hava durumu gereksinimi.
+- **Karar:** Kimlik doğrulama ve veritabanı tamamen Firebase (Auth + Cloud Firestore + `firestore.rules`), görseller Cloudinary Unsigned Upload Preset (`api_secret` istemcide bulunmaz), hava durumu ise Open-Meteo üzerinden alınır (ağ hatasında manuel seçime düşer).
+
+#### Sade Feature-First + Provider + GoRouter
+- **Bağlam / Gerekçe:** Gereksiz soyutlama (use-case/DTO kopyalama) oluşturmadan 7 modülü ve 18 ekranı temiz, okunabilir ve bakımı kolay tutmak.
+- **Karar:** Her modül `models/`, `data/`, `providers/`, `presentation/` olmak üzere en fazla 4 katmandan oluşur; `FirebaseFirestore` erişimi yalnızca `data/` katmanında yapılır.
+
+#### Çift Katmanlı Çoklu Rol Güvenliği (RBAC)
+- **Bağlam / Gerekçe:** Yalnızca UI'da buton gizlemek gerçek güvenlik sağlamaz; 4 rolün (`user`, `stylist`, `moderator`, `admin`) sunucu tarafında da doğrulanması zorunludur.
+- **Karar:** İstemcide `RoleGuard` + `GoRouter.redirect`, sunucuda ise `firestore.rules` sahiplik, aktiflik, rol yükseltme engeli ve sayaç (±1) koruması birlikte uygulanır.
+
+#### Whering Bire Bir Görsel Kimlik ve Seçici Özellik Kapsamı
+- **Bağlam / Gerekçe:** Gerçek bir moda uygulaması estetiği yakalamak, ancak ücretli ML/ağır canvas karmaşasıyla projeyi şişirmemek.
+- **Karar:** Whering'in (`whering.co` ve Google Play `com.whering.app`) renk token'ları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`), `Manrope + Fraunces + Space Mono` tipografisi, 5'li alt menüsü ve 2 sütunlu Dolabım ızgarası benimsenir. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsama alınır; *AI arka plan silme*, *serbest kolaj canvas'ı* ve *Chrome eklentisi* bilinçli olarak kapsam dışı bırakılır.
+
+---
+
+## 2. Hızlı Başlangıç
+
+### Ön Koşullar (Doğrulanmış Geliştirme Ortamı)
+- **Flutter:** `3.47.7` · **Dart:** `3.13.5`
+- **Android SDK:** `36` · **Emülatör:** `Pixel_6a`
+- **Git:** `2.53.0` · **Node.js:** `v24.16.0`
+- **Firebase CLI / FlutterFire CLI:** Faz 2 başında kurulup bağlanacaktır.
+
+### Standart Çalışma Akışı (PDD Disiplini)
+1. Yeni bir modüle veya değişikliğe başlamadan önce **`pdd/00-master-prompt.md`** ve ilgili **`pdd/01-core/`** dokümanlarını oku.
+2. Önce PDD dokümanını güncelle ve ayrı bir `docs(pdd): ...` commit'i at.
+3. Ardından Flutter kodunu üret, `flutter analyze` ile sıfır hata doğrula ve `feat(...): ...` commit'i at.
+
+---
+
+## 3. Veri ve Kalıcılık
+
+### Depolama Yapısı
+
+| Depo | Ortam | Konum / Anahtar | Amaç ve Ömür |
+|---|---|---|---|
+| **Kimlik & Oturum** | Firebase Auth | `FirebaseAuth.instance` | E-posta/şifre oturumu ve UID üretimi |
+| **Uygulama Verisi** | Cloud Firestore | 16 üst düzey koleksiyon | Tüm kullanıcı, katalog, gardırop, kombin, keşfet, klasör, moderasyon ve bildirim verileri |
+| **Kıyafet & Kombin Görselleri** | Cloudinary Free Tier | `imageUrl` + `imagePublicId` | Sıkıştırılmış (`maxWidth: 1080`, `imageQuality: 80`) fotoğraf depolama |
+
+### 16 Koleksiyon Özeti
+Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.md`](pdd/01-core/03-database-schema.md#L17)** dosyasında tanımlıdır:
+- **Hesap & Kataloglar (4):** `users`, `categories`, `colors`, `occasions`
+- **Gardırop & Kombinler (4):** `wardrobe_items`, `wear_logs`, `outfits`, `outfit_schedules`
+- **Keşfet, Beğeni & Klasörler (5):** `discover_posts`, `discover_post_items`, `post_likes`, `saved_collections`, `saved_collection_items`
+- **Stil, Moderasyon & Bildirim (3):** `style_requests`, `content_reports`, `notifications`
+
+> **Şema Notu:** Koleksiyon sayısı 16'da sabit kalır; `wardrobe_items.price` (`number?`), `wardrobe_items.isArchived` (`bool`) ve `saved_collections.collectionType` (`lookbook` | `packing_list`) alanları **[`03-database-schema.md`](pdd/01-core/03-database-schema.md#L84)** içine işlenmiştir.
+
+---
+
+## 4. API ve Entegrasyon Yüzeyi
+
+| Servis / Arayüz | Yön / Metot | Girdi -> Çıktı | Notlar (Hata, Zaman Aşımı, Fallback) |
+|---|---|---|---|
+| **Cloudinary Upload API** | `POST /v1_1/<cloud>/image/upload` | `multipart/form-data` (görsel + `upload_preset`) -> `secure_url`, `public_id` | Unsigned preset kullanılır; `api_secret` kodda tutulmaz |
+| **Open-Meteo Forecast API** | `GET /v1/forecast` | `latitude`, `longitude`, `current=temperature_2m,weather_code` -> anlık sıcaklık & hava kodu | 8 sn zaman aşımı; hata durumunda manuel hava durumu seçimine düşer |
+| **Harici Ürün Linkleri** | `url_launcher` (İstemci) | Opsiyonel `discover_post_items.productUrl` -> harici tarayıcı | Uygulama içi sepet/ödeme yok; yalnızca harici yönlendirme |
+
+---
+
+## 5. Kullanıcı Arayüzü ve Tasarım Rehberi
+
+### Tasarım Sistemi (Whering Referanslı)
+- **Renkler (Merkezi `app_theme.dart` Token'ları):** Saf beyaz zemin (`#FFFFFF`), çerçevesiz stüdyo grisi kıyafet kutuları (`#F5F5F5`), kömür siyahı ana metin/ikonlar (`#242424`), elektrik lime ana aksiyonlar (`#C8FF00`), lavanta başlık/profil bandı (`#A891EA` / `#E3D8FF`), parlak mavi Dolabım `+` FAB (`#00AEFF`) ve indigo ikincil butonlar (`#5E548E`).
+- **Tipografi:** `Manrope` (arayüz), `Fraunces` (editoryal serif vurgular), `Space Mono` (istatistik ve maliyet sayaçları).
+- **Navigasyon:** 5 ikonlu alt menü (`Keşfet · Takvim · Stil · Stüdyo · Dolabım`) ve 2 sütunlu ferah Dolabım ızgarası.
+- **Zorunlu Durumlar:** Her veri ekranı `AppLoadingView`, `AppErrorView` (*Tekrar Dene*) ve `AppEmptyView` (CTA) durumlarını taşmasız responsive düzenle sunar.
+
+### Referans Mobil Ekran Hedefleri
+
+![Whering Dolabım ve 2 Sütunlu Izgara Referansı](DevDocs_Media/ref_play_02_wardrobe.jpg)
+
+![Whering Hava Durumlu Günlük Kombin Önerisi Referansı](DevDocs_Media/ref_play_07_weather_suggest.jpg)
+
+![Whering Dress Me 3 Katmanlı Kombin Stüdyosu Referansı](DevDocs_Media/ref_play_04_dress_me.jpg)
+
+![Whering Gardırop İstatistikleri ve Cost-Per-Wear Referansı](DevDocs_Media/ref_play_03_stats.jpg)
+
+---
+
+## 6. Uygulanan Özellikler (Mevcut Durum)
+
+### 1. PDD Proje Anayasası ve Çekirdek Dokümantasyon (Faz 0 & Faz 1)
+- **Dosyalar:** **[`pdd/00-master-prompt.md`](pdd/00-master-prompt.md)**, **[`pdd/01-core/01-project-overview.md`](pdd/01-core/01-project-overview.md)**, **[`pdd/01-core/02-architecture-rules.md`](pdd/01-core/02-architecture-rules.md)**, **[`pdd/01-core/03-database-schema.md`](pdd/01-core/03-database-schema.md)**, **[`pdd/01-core/04-auth-and-roles.md`](pdd/01-core/04-auth-and-roles.md)**, **[`pdd/01-core/05-ui-ux-design-system.md`](pdd/01-core/05-ui-ux-design-system.md)**
+- **Durum:** 18 ekranlık kapsam, 16 Firestore koleksiyonu, 4 rol yetki matrisi, `firestore.rules` yardımcı fonksiyon tasarımı ve UI/UX kuralları tamamlanıp GitHub'a (`c0def98`) pushlandı.
+- **Sınırlar:** Flutter uygulaması (`lib/`), `firestore.rules` dosyası ve Firebase bağlantısı henüz oluşturulmadı; Faz 2 ile birlikte başlayacaktır.
+
+---
+
+## 7. Testler (Otomatik ve Regresyon)
+
+### Test Komutu
+Flutter iskeleti Faz 2'de oluşturulduktan sonra her modül sonunda aşağıdaki doğrulama komutları çalıştırılıp sonuçları bu bölüme işlenecektir:
+
+```powershell
+flutter analyze
+flutter test
+```
+
+- **Doğrulanan Sonuç:** Henüz kod üretilmediği için otomatik test paketi Faz 2'de başlatılacaktır.
+- **Test Politikası:** Her yeni özellik için birim/widget testi (ör. Cost-Per-Wear hesaplama, dolap benzerlik eşleştirme, rol yönlendirme) ve her önemli hata düzeltmesi için regresyon testi eklenecektir.
+
+---
+
+## 8. Manuel Doğrulama Kontrol Listesi
+
+Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
+1. Giriş yapmamış kullanıcı korumalı rotalara (`/wardrobe`, `/admin`) erişmeye çalışır -> `/login` ekranına yönlendirilir.
+2. `user` rolündeki kullanıcı kendi profil belgesinde rol yükseltme dener -> `firestore.rules` isteği sunucu tarafında reddeder.
+3. 5 alt sekme arası geçiş, klavye açılışı ve 2 sütunlu Dolabım ızgarası -> sıfır `RenderFlex overflow` ile akıcı çalışır.
+4. Ağ kesikken *"Bugün Ne Giysem?"* açılır -> 8 sn içinde manuel hava durumu seçimine düşer, ekran kilitlenmez.
+
+---
+
+## 9. Sorun Giderme
+
+| Belirti | Çözüm |
+|---|---|
+| `fast-web-inspect` Play Store gibi dinamik sayfalarda `fetch failed` döndürüyor | Tier 3 tarayıcı incelemesine geçilir; statik sayfalar için önce `inspect_url.mjs` çalıştırılır. |
+| Open-Meteo isteği zaman aşımına uğruyor | 8 sn timeout sonrası manuel sıcaklık/hava durumu seçici devreye girer. |
+| Cloudinary görsel yükleme hatası | `app_config.dart` içindeki `cloudName` ve Unsigned `uploadPreset` değerlerinin Cloudinary paneliyle eşleştiğini doğrula. |
+
+---
+
+## 10. Önemli Hata Düzeltmeleri
+
+Henüz kod aşamasına geçilmediği için kayıtlı hata düzeltmesi bulunmamaktadır. Faz 2'den itibaren kritik düzeltmeler kök neden, çözüm ve regresyon testiyle buraya eklenecektir.
+
+---
+
+## 11. Açık Konular
+
+### Faz 2: Flutter İskeleti, Firebase Bağlantısı ve `firestore.rules`
+- **Durum:** Faz 1 çekirdek PDD dokümanları ve **[`001-whering-design-system.md`](pdd/03-changelog-prompts/001-whering-design-system.md)** revizyonu tamamlandı; Flutter uygulaması (`lib/`), Firebase projesi bağlantısı (`firebase_options.dart`) ve `firestore.rules` henüz oluşturulmadı.
+- **Sonraki Adım:** Faz 2 ile Flutter iskeleti, Whering merkezi teması (`app_theme.dart`), Firebase Auth + 4 rol akışı ve `firestore.rules` kurulacaktır.
+
+---
+
+## 12. Referanslar ve Arşivlenmiş Medya (`DevDocs_Media/`)
+
+| Referans | Orijinal Kaynak | Arşivlenmiş Yerel Medya | Bağlam / Projede Kullanılan Detay |
+|---|---|---|---|
+| **Whering — Açılış & Marka Kimliği** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_01_intro.jpg`](DevDocs_Media/ref_play_01_intro.jpg)** | Lavanta zemin + `#C8FF00` wordmark, editoryal serif başlık ve yuvarlatılmış kombin kartı estetiği (Splash / Giriş ekranları) |
+| **Whering — Dijital Gardırop & Profil** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_02_wardrobe.jpg`](DevDocs_Media/ref_play_02_wardrobe.jpg)** | Profil üst şeridi, 4'lü metrik sekme, yuvarlak kategori çemberleri, `Arşivlenenler` satırı ve 2 sütunlu `#F5F5F5` kıyafet ızgarası |
+| **Whering — Gardırop İstatistikleri & CPW** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_03_stats.jpg`](DevDocs_Media/ref_play_03_stats.jpg)** | Kullanım çubuğu (`%65`), kategori filtreli halka grafik, `#C8FF00` `X kez giyildi` rozetleri ve Giyim Başına Maliyet (`₺ / giyim`) kartları |
+| **Whering — Dress Me Kombin Stüdyosu** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_04_dress_me.jpg`](DevDocs_Media/ref_play_04_dress_me.jpg)** | 3 yatay kaydırılabilir katman şeridi, sağ üst Sabitle (Pin) ikonu, `#C8FF00` Kaydet ve siyah Zar (`Karıştır`) butonu |
+| **Whering — Sosyal Keşfet Akışı** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_05_discover.jpg`](DevDocs_Media/ref_play_05_discover.jpg)** | Sosyal kombin kartları, avatar/kullanıcı başlığı, köşe parça önizleme (*"Parçaları Gör"*) ve beğeni/kaydetme alt çubuğu |
+| **Whering — Hava Durumlu Kombin Önerisi** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_07_weather_suggest.jpg`](DevDocs_Media/ref_play_07_weather_suggest.jpg)** | Üstte hava durumu + şehir hap rozeti, 7 günlük şerit, kaydırılabilir kombin öneri kartları ve `#C8FF00` Kaydet + `👍/👎` geri bildirim butonları (*"Bugün Ne Giysem?"*) |
+| **Whering — Haftalık Takvim & Valiz Kısayolu** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_08_week_planner.jpg`](DevDocs_Media/ref_play_08_week_planner.jpg)** | Üstte sıcaklık/tarih + bavul (valiz) ikonu, `#C8FF00` aktif gün kareli haftalık şerit ve günlük kombin kartı |
+| **Whering — Aylık Takvim & Planlama Modalı** | https://www.whering.co/ | **[`ref_web_calendar_modal.jpg`](DevDocs_Media/ref_web_calendar_modal.jpg)** | Aylık 7 sütunlu takvim ızgarası, `#C8FF00` seçili gün dairesi, yan yana `#5E548E` `Klasöre Ekle` ve `#C8FF00` `Takvime Ekle` butonları |
+| **Whering — Klasör & Valiz Koleksiyonu** | https://www.whering.co/ | **[`ref_web_collection_packing.jpg`](DevDocs_Media/ref_web_collection_packing.jpg)** | `< Antalya Valizi` / `< Ofis Kombinlerim` sade beyaz üst bar, `Ara` + filtre, 2 sütunlu `#F5F5F5` öğe ızgarası ve `#242424` `+` FAB |
+| **Whering Web — Marka Token'ları & Tipografi** | https://www.whering.co/ | *(Yukarıdaki görsellerde arşivlendi)* | Kesin renk kodları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`), `Manrope` / `Recoleta` (`Fraunces`) / `Space Mono` tipografi hiyerarşisi |
