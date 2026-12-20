@@ -1,0 +1,269 @@
+rules_version = '2';
+
+// VarDrop — 16 Cloud Firestore Koleksiyonu için 4 Rollü Güvenlik Kuralları
+// Referans: pdd/01-core/04-auth-and-roles.md
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Yardımcı Fonksiyonlar
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().data.isActive == true;
+    }
+
+    function hasRole(role) {
+      return isActiveUser() && userDoc().data.role == role;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function isModeratorOrAdmin() {
+      return hasRole('moderator') || isAdmin();
+    }
+
+    function isStylistOrAdmin() {
+      return hasRole('stylist') || isAdmin();
+    }
+
+    function isOwner(userId) {
+      return isActiveUser() && request.auth.uid == userId;
+    }
+
+    // Yalnızca belirtilen sayaç alanının (+1 / -1) güncellenmesine izin verir.
+    function isCounterOnlyUpdate(field) {
+      return isActiveUser()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([field])
+        && (
+          request.resource.data[field] == resource.data[field] + 1
+          || (request.resource.data[field] == resource.data[field] - 1 && request.resource.data[field] >= 0)
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. users — Kullanıcı Profilleri ve Rol Yönetimi
+    // -------------------------------------------------------------------------
+    match /users/{uid} {
+      // Kullanıcı kendi profilini okuyabilir; admin tüm kullanıcıları okuyabilir.
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+
+      // İlk kayıt: yalnızca kendi UID'si, zorunlu role == 'user' ve isActive == true.
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'user'
+        && request.resource.data.isActive == true;
+
+      // Kullanıcı kendi profilini güncelleyebilir ama role ve isActive alanlarına dokunamaz.
+      // Admin tüm kullanıcıların rol ve aktiflik bilgisini güncelleyebilir.
+      allow update: if isAdmin()
+        || (
+          isOwner(uid)
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'isActive', 'uid'])
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2-4. Sistem Katalogları (categories, colors, occasions)
+    // -------------------------------------------------------------------------
+    match /categories/{docId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /colors/{docId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /occasions/{docId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5-8. Kişisel Gardırop ve Kombin Koleksiyonları
+    // -------------------------------------------------------------------------
+    match /wardrobe_items/{itemId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    match /wear_logs/{logId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    match /outfits/{outfitId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    match /outfit_schedules/{scheduleId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. discover_posts — Keşfet Akışı Kombin Gönderileri
+    // -------------------------------------------------------------------------
+    match /discover_posts/{postId} {
+      allow read: if isActiveUser()
+        && (
+          resource.data.status == 'approved'
+          || resource.data.authorId == request.auth.uid
+          || isModeratorOrAdmin()
+        );
+
+      // Stylist yalnızca status == 'pending' oluşturabilir; admin doğrudan oluşturabilir.
+      allow create: if isAdmin()
+        || (
+          isStylistOrAdmin()
+          && request.resource.data.authorId == request.auth.uid
+          && request.resource.data.status == 'pending'
+        );
+
+      allow update: if isAdmin()
+        // Moderatör yalnızca durum, inceleme notu ve updatedAt alanlarını günceller.
+        || (
+          isModeratorOrAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'moderationNote', 'updatedAt'])
+        )
+        // Stylist kendi gönderisini düzenleyebilir ama status değiştiremez.
+        || (
+          isStylistOrAdmin()
+          && resource.data.authorId == request.auth.uid
+          && !request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['status', 'moderationNote', 'authorId', 'likeCount', 'saveCount'])
+        )
+        // Aktif kullanıcılar yalnızca likeCount veya saveCount sayacını ±1 güncelleyebilir.
+        || (resource.data.status == 'approved' && isCounterOnlyUpdate('likeCount'))
+        || (resource.data.status == 'approved' && isCounterOnlyUpdate('saveCount'));
+
+      allow delete: if isAdmin()
+        || (isStylistOrAdmin() && resource.data.authorId == request.auth.uid);
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. discover_post_items — "Parçaları Gör" Alt Parçaları
+    // -------------------------------------------------------------------------
+    match /discover_post_items/{itemId} {
+      allow read: if isActiveUser();
+      allow create: if isAdmin()
+        || (isStylistOrAdmin() && request.resource.data.authorId == request.auth.uid);
+      allow update, delete: if isAdmin()
+        || (isStylistOrAdmin() && resource.data.authorId == request.auth.uid);
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. post_likes — Beğeniler (Doküman ID: {userId}_{postId})
+    // -------------------------------------------------------------------------
+    match /post_likes/{likeId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isOwner(request.resource.data.userId)
+        && likeId == request.auth.uid + '_' + request.resource.data.postId;
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+      allow update: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // 12-13. saved_collections & saved_collection_items (Klasörler & Valizler)
+    // -------------------------------------------------------------------------
+    match /saved_collections/{collectionId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    match /saved_collection_items/{itemId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    // -------------------------------------------------------------------------
+    // 14. style_requests — Stil Danışmanına Sor (1 Soru + 1 Yanıt)
+    // -------------------------------------------------------------------------
+    match /style_requests/{requestId} {
+      allow read: if isOwner(resource.data.userId) || isStylistOrAdmin();
+
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.status == 'open';
+
+      allow update: if isAdmin()
+        // Kullanıcı açık talebini düzenleyebilir (yanıt alanlarına dokunamaz).
+        || (
+          isOwner(resource.data.userId)
+          && resource.data.status == 'open'
+          && !request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['status', 'stylistId', 'stylistName', 'answer', 'answeredAt', 'userId'])
+        )
+        // Stylist açık talebi yanıtlayıp 'answered' yapabilir.
+        || (
+          isStylistOrAdmin()
+          && resource.data.status == 'open'
+          && request.resource.data.status == 'answered'
+          && request.resource.data.stylistId == request.auth.uid
+        );
+
+      allow delete: if isAdmin()
+        || (isOwner(resource.data.userId) && resource.data.status == 'open');
+    }
+
+    // -------------------------------------------------------------------------
+    // 15. content_reports — Moderasyon Şikayetleri
+    // -------------------------------------------------------------------------
+    match /content_reports/{reportId} {
+      allow read: if isOwner(resource.data.reporterId) || isModeratorOrAdmin();
+      allow create: if isOwner(request.resource.data.reporterId)
+        && request.resource.data.status == 'open';
+      allow update: if isModeratorOrAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 16. notifications — Bildirim Merkezi
+    // -------------------------------------------------------------------------
+    match /notifications/{notificationId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isStylistOrAdmin() || isModeratorOrAdmin() || isAdmin();
+      allow update: if isAdmin()
+        || (
+          isOwner(resource.data.userId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead'])
+        );
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+  }
+}

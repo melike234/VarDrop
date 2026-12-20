@@ -152,8 +152,12 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ### 1. PDD Proje Anayasası ve Çekirdek Dokümantasyon (Faz 0 & Faz 1)
 - **Dosyalar:** **[`pdd/00-master-prompt.md`](pdd/00-master-prompt.md)**, **[`pdd/01-core/01-project-overview.md`](pdd/01-core/01-project-overview.md)**, **[`pdd/01-core/02-architecture-rules.md`](pdd/01-core/02-architecture-rules.md)**, **[`pdd/01-core/03-database-schema.md`](pdd/01-core/03-database-schema.md)**, **[`pdd/01-core/04-auth-and-roles.md`](pdd/01-core/04-auth-and-roles.md)**, **[`pdd/01-core/05-ui-ux-design-system.md`](pdd/01-core/05-ui-ux-design-system.md)**
-- **Durum:** 18 ekranlık kapsam, 16 Firestore koleksiyonu, 4 rol yetki matrisi, `firestore.rules` yardımcı fonksiyon tasarımı ve UI/UX kuralları tamamlanıp GitHub'a (`c0def98`) pushlandı.
-- **Sınırlar:** Flutter uygulaması (`lib/`), `firestore.rules` dosyası ve Firebase bağlantısı henüz oluşturulmadı; Faz 2 ile birlikte başlayacaktır.
+- **Durum:** 18 ekranlık kapsam, 16 Firestore koleksiyonu, 4 rol yetki matrisi, Whering tasarım sistemi ve Modül 1 PDD dokümanları tamamlandı.
+
+### 2. Flutter İskeleti, Whering Teması, 16 Koleksiyonluk `firestore.rules` ve Modül 1 Auth (Faz 2 — Adım 2)
+- **Dosyalar:** **[`firestore.rules`](firestore.rules#L1)**, **[`firestore.indexes.json`](firestore.indexes.json#L1)**, **[`AppTheme`](lib/core/theme/app_theme.dart#L36)**, **[`WheringBottomNav`](lib/core/widgets/whering_bottom_nav.dart#L6)**, **[`AppRouter`](lib/core/router/app_router.dart#L17)**, **[`AuthProvider`](lib/features/auth/providers/auth_provider.dart#L11)**, **[`UserModel`](lib/features/auth/models/user_model.dart#L6)**
+- **Davranış:** Whering renk token'ları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`) ve `Manrope`/`Fraunces`/`Space Mono` tipografisi kuruldu; 5 ikonlu alt navigasyon, 4 rol korumalı `GoRouter`, Splash/Giriş/Kayıt/Onboarding/Pasif Hesap ekranları ve 16 koleksiyonluk sunucu tarafı `firestore.rules` eklendi.
+- **Sınırlar:** Firebase projesi bağlantısı (`firebase_options.dart`) Faz 2 Adım 3'te bağlanacaktır; o zamana kadar uygulama güvenli `firebaseReady: false` modunda hata vermeden açılır.
 
 ---
 
@@ -167,8 +171,15 @@ flutter analyze
 flutter test
 ```
 
-- **Doğrulanan Sonuç:** Henüz kod üretilmediği için otomatik test paketi Faz 2'de başlatılacaktır.
-- **Test Politikası:** Her yeni özellik için birim/widget testi (ör. Cost-Per-Wear hesaplama, dolap benzerlik eşleştirme, rol yönlendirme) ve her önemli hata düzeltmesi için regresyon testi eklenecektir.
+- **Doğrulanan Sonuç (`2026-12-20`):**
+  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 22.2s)
+  - `flutter test`: **9/9 test geçti** (`All tests passed!`, 15s)
+
+| Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
+|---|---:|---|
+| **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` şehir/etiket ayrıştırma |
+| **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
+| **[`test/widget_test.dart`](test/widget_test.dart#L1)** | 1 | Oturumsuz kullanıcının Türkçe `LoginScreen` ekranına yönlendirilmesi |
 
 ---
 
@@ -200,9 +211,9 @@ Henüz kod aşamasına geçilmediği için kayıtlı hata düzeltmesi bulunmamak
 
 ## 11. Açık Konular
 
-### Faz 2: Flutter İskeleti, Firebase Bağlantısı ve `firestore.rules`
-- **Durum:** Faz 1 çekirdek PDD dokümanları ve **[`001-whering-design-system.md`](pdd/03-changelog-prompts/001-whering-design-system.md)** revizyonu tamamlandı; Flutter uygulaması (`lib/`), Firebase projesi bağlantısı (`firebase_options.dart`) ve `firestore.rules` henüz oluşturulmadı.
-- **Sonraki Adım:** Faz 2 ile Flutter iskeleti, Whering merkezi teması (`app_theme.dart`), Firebase Auth + 4 rol akışı ve `firestore.rules` kurulacaktır.
+### Faz 2 Adım 3: Firebase Projesi Bağlantısı ve Emülatör Doğrulaması
+- **Durum:** Flutter iskeleti, Whering teması, Modül 1 ekranları ve `firestore.rules` hazır; canlı Firebase bağlantısı (`firebase_options.dart`) henüz kurulmadı.
+- **Sonraki Adım:** Firebase CLI + FlutterFire CLI ile Firebase projesi bağlanacak, `firestore.rules` deploy edilecek ve `Pixel_6a` emülatöründe canlı oturum açma/kayıt/onboarding testi yapılacaktır.
 
 ---
 
