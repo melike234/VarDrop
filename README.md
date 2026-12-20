@@ -63,6 +63,6 @@ vardrop/
 
 - [x] **Faz 0:** Repo kurulumu ve PDD iskeleti
 - [x] **Faz 1:** Çekirdek PDD dokümanları (`01-core/` — mimari, 16 Firestore koleksiyonu, 4 rol yetki matrisi, UI/UX rehberi)
-- [ ] **Faz 2:** Flutter iskeleti, Firebase bağlantısı, Auth & Çoklu Rol altyapısı + `firestore.rules`
+- [x] **Faz 2:** Flutter iskeleti, Firebase bağlantısı (`vardrop-74854`), Auth & Çoklu Rol altyapısı + `firestore.rules`
 - [ ] **Faz 3:** Modül bazlı PDD & geliştirme (Gardırop, Kombin Stüdyosu & Hava/Gidilecek Yer, Keşfet & Parça Eşleştirme, Stil Asistanı, Stylist/Moderatör, Admin & Raporlar)
 - [ ] **Faz 4:** Güvenlik kuralları testi, cihaz/emülatör doğrulama ve son teslim hazırlığı

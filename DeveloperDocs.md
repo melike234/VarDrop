@@ -157,7 +157,10 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 ### 2. Flutter İskeleti, Whering Teması, 16 Koleksiyonluk `firestore.rules` ve Modül 1 Auth (Faz 2 — Adım 2)
 - **Dosyalar:** **[`firestore.rules`](firestore.rules#L1)**, **[`firestore.indexes.json`](firestore.indexes.json#L1)**, **[`AppTheme`](lib/core/theme/app_theme.dart#L36)**, **[`WheringBottomNav`](lib/core/widgets/whering_bottom_nav.dart#L6)**, **[`AppRouter`](lib/core/router/app_router.dart#L17)**, **[`AuthProvider`](lib/features/auth/providers/auth_provider.dart#L11)**, **[`UserModel`](lib/features/auth/models/user_model.dart#L6)**
 - **Davranış:** Whering renk token'ları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`) ve `Manrope`/`Fraunces`/`Space Mono` tipografisi kuruldu; 5 ikonlu alt navigasyon, 4 rol korumalı `GoRouter`, Splash/Giriş/Kayıt/Onboarding/Pasif Hesap ekranları ve 16 koleksiyonluk sunucu tarafı `firestore.rules` eklendi.
-- **Sınırlar:** Firebase projesi bağlantısı (`firebase_options.dart`) Faz 2 Adım 3'te bağlanacaktır; o zamana kadar uygulama güvenli `firebaseReady: false` modunda hata vermeden açılır.
+- **Sınırlar:** Firebase projesi (`vardrop-74854`), Email/Password Authentication, Cloud Firestore (`eur3`) ve 16 koleksiyonluk `firestore.rules` canlı yayında bağlıdır (`lib/firebase_options.dart`).
+
+### 3. Modül 2–7 Yol Haritası
+- **Sonraki Adım:** Faz 3 — Modül 2 (`02-wardrobe-management`: 2 sütunlu dijital gardırop CRUD, Cloudinary fotoğraf yükleme, Arşivlenenler ve opsiyonel fiyat/CPW).
 
 ---
 
