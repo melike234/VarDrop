@@ -11,6 +11,8 @@ import 'package:vardrop/features/auth/presentation/screens/splash_screen.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/presentation/screens/collections_screen.dart';
 import 'package:vardrop/features/discover/presentation/screens/discover_screen.dart';
+import 'package:vardrop/features/moderation/presentation/screens/moderator_panel_screen.dart';
+import 'package:vardrop/features/moderation/presentation/screens/stylist_studio_screen.dart';
 import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
 import 'package:vardrop/features/outfits/presentation/screens/studio_screen.dart';
 import 'package:vardrop/features/style_assistant/presentation/screens/style_assistant_screen.dart';
@@ -192,19 +194,11 @@ class AppRouter {
         ),
         GoRoute(
           path: '/stylist',
-          builder: (context, state) => const _ModulePlaceholderScreen(
-            title: 'Stylist Stüdyosu',
-            icon: Icons.style_outlined,
-            subtitle: 'Lookbook oluşturma ve stil talepleri Modül 6 ile eklenecek.',
-          ),
+          builder: (context, state) => const StylistStudioScreen(),
         ),
         GoRoute(
           path: '/moderator',
-          builder: (context, state) => const _ModulePlaceholderScreen(
-            title: 'Moderatör Paneli',
-            icon: Icons.shield_outlined,
-            subtitle: 'İçerik onay ve şikayet kuyruğu Modül 6 ile eklenecek.',
-          ),
+          builder: (context, state) => const ModeratorPanelScreen(),
         ),
         GoRoute(
           path: '/admin',
