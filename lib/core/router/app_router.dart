@@ -13,6 +13,7 @@ import 'package:vardrop/features/discover/presentation/screens/collections_scree
 import 'package:vardrop/features/discover/presentation/screens/discover_screen.dart';
 import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
 import 'package:vardrop/features/outfits/presentation/screens/studio_screen.dart';
+import 'package:vardrop/features/style_assistant/presentation/screens/style_assistant_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_screen.dart';
@@ -127,12 +128,7 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: '/assistant',
-                  builder: (context, state) => const _ModulePlaceholderScreen(
-                    title: 'Stil Asistanı',
-                    icon: Icons.diamond_outlined,
-                    subtitle:
-                        'Renk uyumu motoru ve stil danışmanına sor ekranları Modül 5 ile eklenecek.',
-                  ),
+                  builder: (context, state) => const StyleAssistantScreen(),
                 ),
               ],
             ),

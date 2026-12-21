@@ -5,6 +5,7 @@ import 'package:vardrop/app.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
+import 'package:vardrop/features/style_assistant/providers/style_assistant_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 import 'package:vardrop/firebase_options.dart';
@@ -55,6 +56,15 @@ Future<void> main() async {
           update: (_, auth, discover) {
             final provider =
                 discover ?? DiscoverProvider(firebaseReady: firebaseReady);
+            provider.syncUser(auth.currentUser?.uid);
+            return provider;
+          },
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, StyleAssistantProvider>(
+          create: (_) => StyleAssistantProvider(firebaseReady: firebaseReady),
+          update: (_, auth, assistant) {
+            final provider = assistant ??
+                StyleAssistantProvider(firebaseReady: firebaseReady);
             provider.syncUser(auth.currentUser?.uid);
             return provider;
           },

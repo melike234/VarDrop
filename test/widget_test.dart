@@ -6,6 +6,7 @@ import 'package:vardrop/app.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
+import 'package:vardrop/features/style_assistant/providers/style_assistant_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
@@ -33,6 +34,9 @@ void main() {
           ),
           ChangeNotifierProvider(
             create: (_) => DiscoverProvider(firebaseReady: false),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => StyleAssistantProvider(firebaseReady: false),
           ),
         ],
         child: const VarDropApp(),
