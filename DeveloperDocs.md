@@ -159,8 +159,10 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 - **Davranış:** Whering renk token'ları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`) ve `Manrope`/`Fraunces`/`Space Mono` tipografisi kuruldu; 5 ikonlu alt navigasyon, 4 rol korumalı `GoRouter`, Splash/Giriş/Kayıt/Onboarding/Pasif Hesap ekranları ve 16 koleksiyonluk sunucu tarafı `firestore.rules` eklendi.
 - **Sınırlar:** Firebase projesi (`vardrop-74854`), Email/Password Authentication, Cloud Firestore (`eur3`) ve 16 koleksiyonluk `firestore.rules` canlı yayında bağlıdır (`lib/firebase_options.dart`).
 
-### 3. Modül 2–7 Yol Haritası
-- **Sonraki Adım:** Faz 3 — Modül 2 (`02-wardrobe-management`: 2 sütunlu dijital gardırop CRUD, Cloudinary fotoğraf yükleme, Arşivlenenler ve opsiyonel fiyat/CPW).
+### 3. Modül 2 — İnteraktif Dijital Gardırop CRUD ve Whering Dolabım (Faz 3)
+- **Dosyalar:** **[`WardrobeItemModel`](lib/features/wardrobe/models/wardrobe_item_model.dart#L6)**, **[`DefaultCatalogs`](lib/features/wardrobe/models/catalog_models.dart#L204)**, **[`CloudinaryService`](lib/core/services/cloudinary_service.dart#L19)**, **[`WardrobeRepository`](lib/features/wardrobe/data/wardrobe_repository.dart#L7)**, **[`WardrobeProvider`](lib/features/wardrobe/providers/wardrobe_provider.dart#L7)**, **[`WardrobeScreen`](lib/features/wardrobe/presentation/screens/wardrobe_screen.dart#L16)**, **[`WardrobeItemFormScreen`](lib/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart#L16)**, **[`WardrobeItemDetailScreen`](lib/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart#L14)**
+- **Davranış:** Lavanta üst profil şeridi, 4'lü metrik sekmeleri, yatay yuvarlak kategori çemberleri, katlanabilir `Arşivlenenler (N)` satırı, arama/favori/mevsim/ortam/renk filtreleri, 2 sütunlu `#F5F5F5` kıyafet kartları, `#00AEFF` yuvarlak `+` FAB, Cloudinary fotoğraf yükleme (veya URL/örnek görsel), opsiyonel fiyat ile `₺ / giyim` (*Cost-Per-Wear*) ve atomik *"Bugün Giydim"* (`wearCount` + `wear_logs`) canlı Firestore ile çalışır.
+- **Sınırlar:** Cloudinary `cloudName`/`uploadPreset` henüz girilmediyse kullanıcı doğrudan görsel URL'si veya hazır örnek moda fotoğraflarıyla kesintisiz kayıt açabilir.
 
 ---
 
@@ -174,14 +176,15 @@ flutter analyze
 flutter test
 ```
 
-- **Doğrulanan Sonuç (`2026-12-20`):**
-  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 22.2s)
-  - `flutter test`: **9/9 test geçti** (`All tests passed!`, 15s)
+- **Doğrulanan Sonuç (`2026-12-21`):**
+  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 10.1s)
+  - `flutter test`: **13/13 test geçti** (`All tests passed!`)
 
 | Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
 |---|---:|---|
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` şehir/etiket ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
+| **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 4 | Giyim Başına Maliyet (`costPerWear`) hesaplama, arama/marka/kategori/mevsim/ortam/favori filtreleme |
 | **[`test/widget_test.dart`](test/widget_test.dart#L1)** | 1 | Oturumsuz kullanıcının Türkçe `LoginScreen` ekranına yönlendirilmesi |
 
 ---

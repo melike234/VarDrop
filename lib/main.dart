@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/app.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
+import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 import 'package:vardrop/firebase_options.dart';
 
 Future<void> main() async {
@@ -23,6 +25,19 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(
           create: (_) => AuthProvider(firebaseReady: firebaseReady),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              CatalogProvider(firebaseReady: firebaseReady)..loadCatalogs(),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, WardrobeProvider>(
+          create: (_) => WardrobeProvider(firebaseReady: firebaseReady),
+          update: (_, auth, wardrobe) {
+            final provider =
+                wardrobe ?? WardrobeProvider(firebaseReady: firebaseReady);
+            provider.syncUser(auth.currentUser?.uid);
+            return provider;
+          },
         ),
       ],
       child: const VarDropApp(),

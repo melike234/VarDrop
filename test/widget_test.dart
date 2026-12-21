@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/app.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
+import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
 void main() {
   setUpAll(() {
@@ -13,8 +15,18 @@ void main() {
   testWidgets('unauthenticated user lands on Turkish LoginScreen',
       (WidgetTester tester) async {
     await tester.pumpWidget(
-      ChangeNotifierProvider(
-        create: (_) => AuthProvider(firebaseReady: false),
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) => AuthProvider(firebaseReady: false),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => CatalogProvider(firebaseReady: false),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => WardrobeProvider(firebaseReady: false),
+          ),
+        ],
         child: const VarDropApp(),
       ),
     );

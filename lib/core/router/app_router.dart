@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:provider/provider.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
-import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/whering_bottom_nav.dart';
 import 'package:vardrop/features/auth/presentation/screens/account_disabled_screen.dart';
@@ -11,6 +9,9 @@ import 'package:vardrop/features/auth/presentation/screens/onboarding_screen.dar
 import 'package:vardrop/features/auth/presentation/screens/register_screen.dart';
 import 'package:vardrop/features/auth/presentation/screens/splash_screen.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart';
+import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart';
+import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_screen.dart';
 
 /// Merkezi GoRouter yapılandırması.
 /// Oturum, pasif hesap, onboarding ve 4 rol (user/stylist/moderator/admin) korumalarını yönetir.
@@ -158,11 +159,47 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: '/wardrobe',
-                  builder: (context, state) => const _WardrobeShellHome(),
+                  builder: (context, state) => const WardrobeScreen(),
                 ),
               ],
             ),
           ],
+        ),
+        // Modül 2 alt ekranları (tam ekran açılır)
+        GoRoute(
+          path: '/wardrobe/new',
+          builder: (context, state) => const WardrobeItemFormScreen(),
+        ),
+        GoRoute(
+          path: '/wardrobe/:id',
+          builder: (context, state) => WardrobeItemDetailScreen(
+            itemId: state.pathParameters['id']!,
+          ),
+        ),
+        GoRoute(
+          path: '/wardrobe/:id/edit',
+          builder: (context, state) => WardrobeItemFormScreen(
+            editItemId: state.pathParameters['id']!,
+          ),
+        ),
+        // Modül 6 ve 7 ekran rotaları
+        GoRoute(
+          path: '/analytics',
+          builder: (context, state) => const _ModulePlaceholderScreen(
+            title: 'İstatistiklerim',
+            icon: Icons.bar_chart_rounded,
+            subtitle:
+                'Gardırop kullanım oranı, renk dağılımı ve Giyim Başına Maliyet Modül 7 ile eklenecek.',
+          ),
+        ),
+        GoRoute(
+          path: '/profile',
+          builder: (context, state) => const _ModulePlaceholderScreen(
+            title: 'Profil & Bildirimler',
+            icon: Icons.notifications_none_rounded,
+            subtitle:
+                'Profil ayarları ve bildirim merkezi Modül 7 ile eklenecek.',
+          ),
         ),
         GoRoute(
           path: '/stylist',
@@ -189,71 +226,6 @@ class AppRouter {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Faz 2 sonuna kadar Dolabım sekmesinin geçici Whering profil kabuğu (Modül 2'de doldurulur).
-class _WardrobeShellHome extends StatelessWidget {
-  const _WardrobeShellHome();
-
-  @override
-  Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
-    final user = auth.currentUser;
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dolabım'),
-        actions: [
-          IconButton(
-            tooltip: 'Çıkış Yap',
-            onPressed: () => auth.signOut(),
-            icon: const Icon(Icons.logout_rounded),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: AppColors.brandLavenderSoft,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      user?.displayName ?? 'VarDrop Kullanıcısı',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${user?.handle ?? '@vardrop'} · ${AppRoles.labelOf(auth.role)} · ${user?.cityName ?? 'İstanbul'}',
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                            color: AppColors.inkPrimary,
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-              const Expanded(
-                child: AppEmptyView(
-                  icon: Icons.checkroom_outlined,
-                  title: 'Dolabın hazır',
-                  subtitle:
-                      '2 sütunlu dijital gardırop, fotoğraf yükleme ve Arşivlenenler Modül 2 ile açılacak.',
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
