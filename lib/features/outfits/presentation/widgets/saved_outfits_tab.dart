@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
+import 'package:vardrop/features/discover/presentation/widgets/save_to_collection_sheet.dart';
 import 'package:vardrop/features/outfits/models/outfit_model.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
@@ -177,6 +178,24 @@ class SavedOutfitsTab extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () => SaveToCollectionSheet.show(
+                      context,
+                      targetType: 'outfit',
+                      targetId: outfit.id,
+                      previewTitle: outfit.name,
+                      previewImageUrl: outfit.coverImageUrl ?? '',
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.all(5),
+                      child: Icon(
+                        Icons.bookmark_add_outlined,
+                        size: 17,
+                        color: AppColors.inkPrimary,
+                      ),
+                    ),
+                  ),
                   InkWell(
                     borderRadius: BorderRadius.circular(8),
                     onTap: () => outfitProv.deleteOutfit(outfit.id),

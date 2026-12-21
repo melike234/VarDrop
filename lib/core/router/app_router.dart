@@ -9,6 +9,8 @@ import 'package:vardrop/features/auth/presentation/screens/onboarding_screen.dar
 import 'package:vardrop/features/auth/presentation/screens/register_screen.dart';
 import 'package:vardrop/features/auth/presentation/screens/splash_screen.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/features/discover/presentation/screens/collections_screen.dart';
+import 'package:vardrop/features/discover/presentation/screens/discover_screen.dart';
 import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
 import 'package:vardrop/features/outfits/presentation/screens/studio_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart';
@@ -109,12 +111,7 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: '/discover',
-                  builder: (context, state) => const _ModulePlaceholderScreen(
-                    title: 'Keşfet',
-                    icon: Icons.public_outlined,
-                    subtitle:
-                        'Keşfet akışı, "Parçaları Gör" ve Klasörler/Valizler Modül 4 ile eklenecek.',
-                  ),
+                  builder: (context, state) => const DiscoverScreen(),
                 ),
               ],
             ),
@@ -156,6 +153,10 @@ class AppRouter {
               ],
             ),
           ],
+        ),
+        GoRoute(
+          path: '/collections',
+          builder: (context, state) => const CollectionsScreen(),
         ),
         // Modül 2 alt ekranları (tam ekran açılır)
         GoRoute(

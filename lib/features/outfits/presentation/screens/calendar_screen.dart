@@ -164,7 +164,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       ),
                       onPressed: () {
                         Navigator.of(ctx).pop();
-                        context.go('/discover');
+                        context.push('/collections');
                       },
                       child: const Text('Klasöre Ekle'),
                     ),
@@ -225,7 +225,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         actions: [
           IconButton(
             tooltip: 'Valiz & Seyahat Listeleri',
-            onPressed: () => context.go('/discover'),
+            onPressed: () => context.push('/collections'),
             icon: const Icon(Icons.luggage_outlined),
           ),
           IconButton(

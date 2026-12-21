@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/app.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
@@ -46,6 +47,15 @@ Future<void> main() async {
             final provider =
                 outfits ?? OutfitProvider(firebaseReady: firebaseReady);
             provider.syncUser(auth.currentUser);
+            return provider;
+          },
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, DiscoverProvider>(
+          create: (_) => DiscoverProvider(firebaseReady: firebaseReady),
+          update: (_, auth, discover) {
+            final provider =
+                discover ?? DiscoverProvider(firebaseReady: firebaseReady);
+            provider.syncUser(auth.currentUser?.uid);
             return provider;
           },
         ),

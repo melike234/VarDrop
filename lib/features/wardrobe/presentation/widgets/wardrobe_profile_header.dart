@@ -62,7 +62,7 @@ class WardrobeProfileHeader extends StatelessWidget {
                     _CircleHeaderIcon(
                       icon: Icons.bookmark_border_rounded,
                       tooltip: 'Klasörlerim & Valizler',
-                      onTap: () => context.go('/discover'),
+                      onTap: () => context.push('/collections'),
                     ),
                     const SizedBox(width: 8),
                     _CircleHeaderIcon(
@@ -198,7 +198,7 @@ class WardrobeProfileHeader extends StatelessWidget {
               _MetricTab(
                 count: collectionCount,
                 label: 'Klasör',
-                onTap: () => context.go('/discover'),
+                onTap: () => context.push('/collections'),
               ),
               _MetricTab(count: favoriteCount, label: 'Favori'),
             ],
