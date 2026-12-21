@@ -164,6 +164,11 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 - **Davranış:** Lavanta üst profil şeridi, 4'lü metrik sekmeleri, yatay yuvarlak kategori çemberleri, katlanabilir `Arşivlenenler (N)` satırı, arama/favori/mevsim/ortam/renk filtreleri, 2 sütunlu `#F5F5F5` kıyafet kartları, `#00AEFF` yuvarlak `+` FAB, Cloudinary fotoğraf yükleme (veya URL/örnek görsel), opsiyonel fiyat ile `₺ / giyim` (*Cost-Per-Wear*) ve atomik *"Bugün Giydim"* (`wearCount` + `wear_logs`) canlı Firestore ile çalışır.
 - **Sınırlar:** Cloudinary `cloudName`/`uploadPreset` henüz girilmediyse kullanıcı doğrudan görsel URL'si veya hazır örnek moda fotoğraflarıyla kesintisiz kayıt açabilir.
 
+### 4. Modül 3 — *Dress Me* Kombin Stüdyosu, Open-Meteo "Bugün Ne Giysem?" ve Takvim (Faz 3)
+- **Dosyalar:** **[`WeatherService`](lib/core/services/weather_service.dart#L100)**, **[`OutfitModel`](lib/features/outfits/models/outfit_model.dart#L5)**, **[`OutfitScheduleModel`](lib/features/outfits/models/outfit_schedule_model.dart#L4)**, **[`OutfitRepository`](lib/features/outfits/data/outfit_repository.dart#L7)**, **[`OutfitProvider`](lib/features/outfits/providers/outfit_provider.dart#L25)**, **[`StudioScreen`](lib/features/outfits/presentation/screens/studio_screen.dart#L8)**, **[`DressMeTab`](lib/features/outfits/presentation/widgets/dress_me_tab.dart#L14)**, **[`TodaySuggestionTab`](lib/features/outfits/presentation/widgets/today_suggestion_tab.dart#L15)**, **[`CalendarScreen`](lib/features/outfits/presentation/screens/calendar_screen.dart#L15)**
+- **Davranış:** Open-Meteo anlık hava durumu + gidilecek yer + renk uyumu ile kombin önerisi (`👍/👎` + `#C8FF00` Kaydet & Bugüne Planla), *Dress Me* 3/4 katmanlı kaydırma + Sabitle (Pin) + Zarla Karıştır, 7 günlük hızlı plan şeridi + açılır aylık takvim + bavul (Valiz) kısayolu ve atomik *"Giyildi İşaretle"* (`outfit_schedules`, `outfits`, `wardrobe_items`, `wear_logs`) çalışır.
+- **Sınırlar:** Ağ kesintisinde Open-Meteo 8 sn içinde manuel hava durumu ön ayarlarına (*Sıcak / Ilık / Serin / Yağmurlu / Soğuk*) düşer. Android NDK `28.2.13676358` kurulumu da tamamlanmıştır.
+
 ---
 
 ## 7. Testler (Otomatik ve Regresyon)
@@ -177,14 +182,15 @@ flutter test
 ```
 
 - **Doğrulanan Sonuç (`2026-12-21`):**
-  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 10.1s)
-  - `flutter test`: **13/13 test geçti** (`All tests passed!`)
+  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 9.9s)
+  - `flutter test`: **15/15 test geçti** (`All tests passed!`)
 
 | Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
 |---|---:|---|
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` şehir/etiket ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
 | **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 4 | Giyim Başına Maliyet (`costPerWear`) hesaplama, arama/marka/kategori/mevsim/ortam/favori filtreleme |
+| **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
 | **[`test/widget_test.dart`](test/widget_test.dart#L1)** | 1 | Oturumsuz kullanıcının Türkçe `LoginScreen` ekranına yönlendirilmesi |
 
 ---

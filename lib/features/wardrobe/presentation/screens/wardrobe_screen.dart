@@ -5,6 +5,7 @@ import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_error_view.dart';
 import 'package:vardrop/core/widgets/app_loading_view.dart';
+import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/presentation/widgets/wardrobe_filter_sheet.dart';
 import 'package:vardrop/features/wardrobe/presentation/widgets/wardrobe_item_card.dart';
@@ -70,6 +71,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                 child: WardrobeProfileHeader(
                   itemCount: wardrobe.activeItems.length,
                   favoriteCount: wardrobe.favoriteCount,
+                  outfitCount: context.watch<OutfitProvider>().outfits.length,
                 ),
               ),
               SliverToBoxAdapter(

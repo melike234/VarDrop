@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/app.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
@@ -25,6 +26,9 @@ void main() {
           ),
           ChangeNotifierProvider(
             create: (_) => WardrobeProvider(firebaseReady: false),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => OutfitProvider(firebaseReady: false),
           ),
         ],
         child: const VarDropApp(),

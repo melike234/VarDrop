@@ -9,6 +9,8 @@ import 'package:vardrop/features/auth/presentation/screens/onboarding_screen.dar
 import 'package:vardrop/features/auth/presentation/screens/register_screen.dart';
 import 'package:vardrop/features/auth/presentation/screens/splash_screen.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
+import 'package:vardrop/features/outfits/presentation/screens/studio_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_screen.dart';
@@ -120,12 +122,7 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: '/calendar',
-                  builder: (context, state) => const _ModulePlaceholderScreen(
-                    title: 'Takvim',
-                    icon: Icons.calendar_today_outlined,
-                    subtitle:
-                        'Haftalık hızlı plan şeridi ve aylık kombin takvimi Modül 3 ile eklenecek.',
-                  ),
+                  builder: (context, state) => const CalendarScreen(),
                 ),
               ],
             ),
@@ -146,12 +143,7 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: '/studio',
-                  builder: (context, state) => const _ModulePlaceholderScreen(
-                    title: 'Dress Me Stüdyo',
-                    icon: Icons.auto_awesome_outlined,
-                    subtitle:
-                        'Dress Me katmanlı kaydırma ve "Bugün Ne Giysem?" Modül 3 ile eklenecek.',
-                  ),
+                  builder: (context, state) => const StudioScreen(),
                 ),
               ],
             ),
