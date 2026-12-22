@@ -169,6 +169,22 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 - **Davranış:** Open-Meteo anlık hava durumu + gidilecek yer + renk uyumu ile kombin önerisi (`👍/👎` + `#C8FF00` Kaydet & Bugüne Planla), *Dress Me* 3/4 katmanlı kaydırma + Sabitle (Pin) + Zarla Karıştır, 7 günlük hızlı plan şeridi + açılır aylık takvim + bavul (Valiz) kısayolu ve atomik *"Giyildi İşaretle"* (`outfit_schedules`, `outfits`, `wardrobe_items`, `wear_logs`) çalışır.
 - **Sınırlar:** Ağ kesintisinde Open-Meteo 8 sn içinde manuel hava durumu ön ayarlarına (*Sıcak / Ilık / Serin / Yağmurlu / Soğuk*) düşer. Android NDK `28.2.13676358` kurulumu da tamamlanmıştır.
 
+### 5. Modül 4 — Keşfet Akışı, "Parçaları Gör", Dolap Eşleştirme ve Klasörler / Valizler (Faz 3)
+- **Dosyalar:** **[`DiscoverPostModel`](lib/features/discover/models/discover_models.dart#L6)**, **[`DiscoverRepository`](lib/features/discover/data/discover_repository.dart#L6)**, **[`DiscoverProvider`](lib/features/discover/providers/discover_provider.dart#L9)**, **[`DiscoverScreen`](lib/features/discover/presentation/screens/discover_screen.dart#L17)**, **[`CollectionsScreen`](lib/features/discover/presentation/screens/collections_screen.dart#L11)**, **[`OutfitBreakdownSheet`](lib/features/discover/presentation/widgets/outfit_breakdown_sheet.dart#L12)**, **[`SaveToCollectionSheet`](lib/features/discover/presentation/widgets/save_to_collection_sheet.dart#L9)**
+- **Davranış:** Onaylı (`status == 'approved'`) Keşfet akışı, tekil beğeni (`post_likes/{uid}_{postId}`), şikayet oluşturma (`content_reports`), *"Parçaları Gör"* çekmecesinde **"Dolabımda Benzeri Var mı?"** (*Tam Benzer / Yakın Alternatif / Eşleşme Yok*) + opsiyonel harici **`Ürüne Git ↗`** linki ve hem kendi parçalarını/kombinlerini hem Keşfet gönderilerini toplayan **`Kombin Klasörü` / `Valiz Listesi`** çalışır.
+
+### 6. Modül 5 — Stil Asistanı ve Renk Uyumu Motoru (Faz 3)
+- **Dosyalar:** **[`StyleRequestModel`](lib/features/style_assistant/models/style_request_model.dart#L4)**, **[`StyleRequestRepository`](lib/features/style_assistant/data/style_request_repository.dart#L6)**, **[`StyleAssistantProvider`](lib/features/style_assistant/providers/style_assistant_provider.dart#L9)**, **[`StyleAssistantScreen`](lib/features/style_assistant/presentation/screens/style_assistant_screen.dart#L7)**, **[`ColorHarmonyTab`](lib/features/style_assistant/presentation/widgets/color_harmony_tab.dart#L14)**, **[`StyleRequestsTab`](lib/features/style_assistant/presentation/widgets/style_requests_tab.dart#L13)**
+- **Davranış:** `colors.compatibleColorIds` renk teorisi matrisiyle uyumlu renk paleti çipleri (*Color Swatches*), dolaptan farklı katman tamamlayıcı eşleştirme, tek dokunuşla *"İkiliyi Kombin Yap"* ve 1 soru + 1 stylist yanıtı (`style_requests`) akışı çalışır.
+
+### 7. Modül 6 — Stylist Stüdyosu ve Moderatör Paneli (Faz 3)
+- **Dosyalar:** **[`ContentReportModel`](lib/features/moderation/models/content_report_model.dart#L4)**, **[`ModerationRepository`](lib/features/moderation/data/moderation_repository.dart#L9)**, **[`ModerationProvider`](lib/features/moderation/providers/moderation_provider.dart#L10)**, **[`StylistStudioScreen`](lib/features/moderation/presentation/screens/stylist_studio_screen.dart#L13)**, **[`CreateLookbookSheet`](lib/features/moderation/presentation/widgets/create_lookbook_sheet.dart#L12)**, **[`ModeratorPanelScreen`](lib/features/moderation/presentation/screens/moderator_panel_screen.dart#L12)**
+- **Davranış:** Stylist rolü `status: 'pending'` (Admin doğrudan `'approved'`) parçalı Lookbook yayınlar ve açık stil taleplerini yanıtlayıp bildirim üretir. Moderatör onay kuyruğunu ve kullanıcı şikayetlerini (`firestore.rules` alan kısıtına bire bir uygun) yönetir.
+
+### 8. Modül 7 — Gardırop İstatistikleri, Profil/Bildirimler ve Admin Paneli (Faz 3)
+- **Dosyalar:** **[`NotificationModel`](lib/features/admin_analytics/models/notification_model.dart#L4)**, **[`WardrobeAnalyticsSummary`](lib/features/admin_analytics/models/analytics_summary.dart#L17)**, **[`AdminAnalyticsRepository`](lib/features/admin_analytics/data/admin_analytics_repository.dart#L10)**, **[`AdminAnalyticsProvider`](lib/features/admin_analytics/providers/admin_analytics_provider.dart#L10)**, **[`AnalyticsScreen`](lib/features/admin_analytics/presentation/screens/analytics_screen.dart#L14)**, **[`ProfileNotificationsScreen`](lib/features/admin_analytics/presentation/screens/profile_notifications_screen.dart#L13)**, **[`AdminPanelScreen`](lib/features/admin_analytics/presentation/screens/admin_panel_screen.dart#L13)**
+- **Davranış:** Whering *My Stats* ekranı (kullanım oranı çubuğu, dolap değeri, ort. CPW, `#00AEFF` açılır halka grafik, en çok giyilen 3 parça ve unutulanlar), bildirim merkezi + profil/şehir düzenleme ve Admin rol/aktiflik yönetimi, katalog CRUD + tek tıkla katalog/örnek Keşfet yükleyici ve canlı sistem özeti tamamlanmıştır.
+
 ---
 
 ## 7. Testler (Otomatik ve Regresyon)
@@ -181,16 +197,20 @@ flutter analyze
 flutter test
 ```
 
-- **Doğrulanan Sonuç (`2026-12-21`):**
-  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 9.9s)
-  - `flutter test`: **15/15 test geçti** (`All tests passed!`)
+- **Doğrulanan Sonuç (`2026-12-22`):**
+  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 7.6s)
+  - `flutter test`: **22/22 test geçti** (`All tests passed!`)
 
 | Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
 |---|---:|---|
+| **[`test/analytics_summary_test.dart`](test/analytics_summary_test.dart#L1)** | 1 | Kullanım oranı, toplam değer, ort. CPW, en çok/hiç giyilmeyenler hesabı |
+| **[`test/color_harmony_test.dart`](test/color_harmony_test.dart#L1)** | 2 | Renk uyumu çipleri ve farklı katman tamamlayıcı eşleştirme |
+| **[`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart#L1)** | 1 | Stylist gönderilerinin `pending`, Admin gönderilerinin `approved` başlaması (RBAC kontratı) |
+| **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` şehir/etiket ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
 | **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 4 | Giyim Başına Maliyet (`costPerWear`) hesaplama, arama/marka/kategori/mevsim/ortam/favori filtreleme |
-| **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
+| **[`test/wardrobe_match_test.dart`](test/wardrobe_match_test.dart#L1)** | 3 | "Dolabımda Benzeri Var mı?" (*exact / similar / none*) eşleştirmesi ve ürün linki kontrolü |
 | **[`test/widget_test.dart`](test/widget_test.dart#L1)** | 1 | Oturumsuz kullanıcının Türkçe `LoginScreen` ekranına yönlendirilmesi |
 
 ---
@@ -212,20 +232,26 @@ Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 | `fast-web-inspect` Play Store gibi dinamik sayfalarda `fetch failed` döndürüyor | Tier 3 tarayıcı incelemesine geçilir; statik sayfalar için önce `inspect_url.mjs` çalıştırılır. |
 | Open-Meteo isteği zaman aşımına uğruyor | 8 sn timeout sonrası manuel sıcaklık/hava durumu seçici devreye girer. |
 | Cloudinary görsel yükleme hatası | `app_config.dart` içindeki `cloudName` ve Unsigned `uploadPreset` değerlerinin Cloudinary paneliyle eşleştiğini doğrula. |
+| Gradle `PKIX path building failed` (SSL) hatası | Windows sistem sertifikalarını kullanmak için PowerShell'de `$env:JAVA_TOOL_OPTIONS='-Djavax.net.ssl.trustStoreType=Windows-ROOT'` tanımlayıp derlemeyi yeniden çalıştır. |
 
 ---
 
 ## 10. Önemli Hata Düzeltmeleri
 
-Henüz kod aşamasına geçilmediği için kayıtlı hata düzeltmesi bulunmamaktadır. Faz 2'den itibaren kritik düzeltmeler kök neden, çözüm ve regresyon testiyle buraya eklenecektir.
+### Android Ağ ve Harici Link İzinleri
+#### Bug: Release/Emülatör Yapısında İnternet İzni ve `url_launcher` Sorgu Eksikliği
+- **Belirti:** Android 11+ cihazlarda *"Parçaları Gör"* çekmecesindeki **"Ürüne Git"** linki açılamayabilir; release derlemesinde Firebase, Open-Meteo ve görseller ağ hatası verebilirdi.
+- **Kök Neden:** `flutter create` varsayılan **`AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml#L1)** dosyasında `INTERNET` izni ve `https`/`http` `<queries>` tanımları eksikti ve uygulama etiketi küçük harf `vardrop` idi.
+- **Düzeltme:** `android.permission.INTERNET`, `http`/`https` `ACTION_VIEW` `<queries>` blokları ve `android:label="VarDrop"` eklendi.
+- **Doğrulama:** `flutter analyze` (0 hata), `flutter test` (22/22) ve Android debug APK derlemesi ile doğrulandı.
 
 ---
 
 ## 11. Açık Konular
 
-### Faz 2 Adım 3: Firebase Projesi Bağlantısı ve Emülatör Doğrulaması
-- **Durum:** Flutter iskeleti, Whering teması, Modül 1 ekranları ve `firestore.rules` hazır; canlı Firebase bağlantısı (`firebase_options.dart`) henüz kurulmadı.
-- **Sonraki Adım:** Firebase CLI + FlutterFire CLI ile Firebase projesi bağlanacak, `firestore.rules` deploy edilecek ve `Pixel_6a` emülatöründe canlı oturum açma/kayıt/onboarding testi yapılacaktır.
+### Cloudinary Canlı Yükleme Ayarları (Opsiyonel)
+- **Belirti:** Fotoğraf galerisinden/kameradan canlı Cloudinary yüklemesi yapabilmek için **`AppConfig`](lib/core/constants/app_config.dart#L3)** içinde kullanıcının kendi ücretsiz Cloudinary `cloudName` ve Unsigned `uploadPreset` değerlerinin girilmesi gerekir.
+- **Durum / Sonraki Adım:** Değerler girilmeden de kullanıcılar doğrudan görsel URL'si veya uygulama içi hazır örnek moda fotoğraflarıyla tüm akışları eksiksiz test edebilir ve sunumda gösterebilir.
 
 ---
 

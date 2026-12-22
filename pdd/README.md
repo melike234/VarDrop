@@ -60,4 +60,4 @@ pdd/
 | Modül 4 | `02-modules/04-discover-and-breakdown/` | ✅ Tamamlandı (Faz 3) |
 | Modül 5 | `02-modules/05-style-assistant/` | ✅ Tamamlandı (Faz 3) |
 | Modül 6 | `02-modules/06-stylist-and-moderation/` | ✅ Tamamlandı (Faz 3) |
-| Modül 7 | `02-modules/07-admin-and-analytics/` | ✅ PDD Tamamlandı (Faz 3) |
+| Modül 7 | `02-modules/07-admin-and-analytics/` | ✅ Tamamlandı (Faz 3) |
