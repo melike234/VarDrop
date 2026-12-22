@@ -1,3 +1,4 @@
+// [BİLDİRİM MODELİ] — Uygulama içi bildirim kaydı.
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// `notifications` koleksiyonunu temsil eden uygulama içi bildirim modeli.

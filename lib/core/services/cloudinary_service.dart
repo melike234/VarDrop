@@ -1,3 +1,4 @@
+// [FOTOĞRAF YÜKLEME SERVİSİ] — Kıyafet ve kombin fotoğraflarını Cloudinary'ye yükler.
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';

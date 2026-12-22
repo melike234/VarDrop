@@ -1,3 +1,4 @@
+// [GARDIROP İSTATİSTİK ÖZETİ] — Toplam değer, CPW, renk dağılımı ve kullanım oranı.
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 

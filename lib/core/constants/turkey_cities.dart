@@ -1,3 +1,4 @@
+// [TÜRKİYE ŞEHİRLERİ] — Hava durumu önerisi için 81 ilin koordinat listesi.
 /// Open-Meteo hava durumu sorguları için hazır Türkiye şehir koordinatları.
 class TurkeyCity {
   const TurkeyCity({

@@ -1,3 +1,4 @@
+// [KAYITLI KOMBİNLER SEKMESİ] — Kaydedilen kombinleri takvime veya klasöre ekleme.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';

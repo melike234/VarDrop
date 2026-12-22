@@ -1,3 +1,4 @@
+// [SAYFA YÖNLENDİRME (ROUTER)] — 18 ekran arası geçişler ve rol bazlı erişim koruması.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vardrop/core/constants/app_roles.dart';

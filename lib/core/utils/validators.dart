@@ -1,3 +1,4 @@
+// [FORM DOĞRULAYICI] — E-posta, şifre ve zorunlu alan giriş kontrolleri.
 /// Form doğrulama yardımcıları (%100 Türkçe hata mesajları).
 class Validators {
   const Validators._();

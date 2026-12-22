@@ -1,3 +1,4 @@
+// [MODERATÖR PANELİ EKRANI] — Onay bekleyen gönderileri ve şikayetleri yönetme.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';

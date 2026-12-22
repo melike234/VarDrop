@@ -1,3 +1,4 @@
+// [ALT MENÜ ÇUBUĞU] — 5 sekmeli alt navigasyon (Keşfet, Takvim, Stil, Stüdyo, Dolabım).
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 

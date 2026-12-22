@@ -1,3 +1,4 @@
+// [GARDIROP İSTATİSTİKLERİ EKRANI] — Halka grafik, kullanım oranı ve parça başı maliyet.
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';

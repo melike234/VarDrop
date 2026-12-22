@@ -1,3 +1,4 @@
+// [STİL SORULARI SEKMESİ] — 1 soru - 1 stilist yanıtı kart listesi.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';

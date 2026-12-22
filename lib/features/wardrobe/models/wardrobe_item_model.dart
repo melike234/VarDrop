@@ -1,3 +1,4 @@
+// [KIYAFET MODELİ] — Kıyafet özellikleri, giyilme sayısı ve parça başı maliyet (CPW).
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 

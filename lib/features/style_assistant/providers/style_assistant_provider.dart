@@ -1,3 +1,4 @@
+// [RENK UYUMU MOTORU] — Renk uyumu skoru ve dolaptan tamamlayıcı parça önerisi.
 import 'package:flutter/foundation.dart';
 import 'package:vardrop/core/utils/error_mapper.dart';
 import 'package:vardrop/features/style_assistant/data/style_request_repository.dart';

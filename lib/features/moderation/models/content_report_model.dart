@@ -1,3 +1,4 @@
+// [İÇERİK ŞİKAYET MODELİ] — Moderatöre bildirilen uygunsuz içerik kaydı.
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// `content_reports` koleksiyonunu temsil eden içerik şikayeti modeli.

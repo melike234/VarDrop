@@ -1,3 +1,4 @@
+// [YENİ LOOKBOOK FORMU] — Parçalı ve ürün linkli Keşfet kombini oluşturma penceresi.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';

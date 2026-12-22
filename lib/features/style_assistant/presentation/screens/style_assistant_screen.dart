@@ -1,3 +1,4 @@
+// [STİL ASİSTANI EKRANI] — Renk Uyumu ve Stil Danışmanına Sor sekmeleri.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/features/style_assistant/presentation/widgets/color_harmony_tab.dart';

@@ -1,3 +1,4 @@
+// [YÜKLENİYOR BİLEŞENİ] — Veri beklenirken gösterilen ortak yükleme göstergesi.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 

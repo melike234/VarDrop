@@ -1,3 +1,4 @@
+// [GİRİŞ VERİTABANI SERVİSİ] — Firebase Auth ve users koleksiyonu işlemleri.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:vardrop/core/constants/app_roles.dart';

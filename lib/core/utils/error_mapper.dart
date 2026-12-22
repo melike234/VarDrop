@@ -1,3 +1,4 @@
+// [HATA ÇEVİRİCİ] — Teknik Firebase ve ağ hatalarını anlaşılır Türkçe mesajlara çevirir.
 import 'package:firebase_auth/firebase_auth.dart';
 
 /// Firebase ve ağ hatalarını kullanıcı dostu Türkçe mesajlara çevirir.

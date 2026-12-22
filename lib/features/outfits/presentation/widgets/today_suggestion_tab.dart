@@ -1,3 +1,4 @@
+// [BUGÜN NE GİYSEM SEKMESİ] — Canlı hava durumu ve gidilecek ortama göre öneri.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';

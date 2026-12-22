@@ -1,3 +1,4 @@
+// [PROFİL VE BİLDİRİMLER EKRANI] — Profil düzenleme, rol kısayolları ve bildirimler.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/constants/app_roles.dart';

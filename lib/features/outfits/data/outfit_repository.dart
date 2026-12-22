@@ -1,3 +1,4 @@
+// [KOMBİN VE TAKVİM SERVİSİ] — outfits ve outfit_schedules Firestore işlemleri.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/core/constants/firestore_paths.dart';
 import 'package:vardrop/features/outfits/models/outfit_model.dart';

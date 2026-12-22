@@ -1,3 +1,4 @@
+// [STİL SORUSU MODELİ] — Kullanıcının stil sorusu ve stil danışmanının yanıtı.
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// `style_requests` koleksiyonunu temsil eden Stil Danışmanına Sor modeli (1 Soru + 1 Yanıt).

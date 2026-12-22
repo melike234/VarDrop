@@ -1,3 +1,4 @@
+// [DOLABIM (GARDIROP) EKRANI] — 2 sütunlu kıyafet ızgarası, arama ve filtreleme.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';

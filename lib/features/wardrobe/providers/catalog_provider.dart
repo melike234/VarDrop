@@ -1,3 +1,4 @@
+// [KATALOG YÖNETİCİSİ] — Uygulama genelindeki kategori, renk ve ortam listelerini tutar.
 import 'package:flutter/foundation.dart';
 import 'package:vardrop/features/wardrobe/data/catalog_repository.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';

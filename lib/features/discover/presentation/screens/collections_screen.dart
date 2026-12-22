@@ -1,3 +1,4 @@
+// [KLASÖRLERİM VE BEĞENDİKLERİM EKRANI] — Özel klasörler, bavul listeleri ve beğeniler.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';

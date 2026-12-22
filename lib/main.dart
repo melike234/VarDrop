@@ -1,3 +1,4 @@
+// [BAŞLANGIÇ NOKTASI] — Firebase'i başlatır ve VarDrop uygulamasını çalıştırır.
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

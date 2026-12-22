@@ -1,3 +1,4 @@
+// [KOMBİN MODELİ] — Üst, alt, dış giyim ve ayakkabıdan oluşan kombin kaydı.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 

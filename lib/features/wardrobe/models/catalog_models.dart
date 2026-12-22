@@ -1,3 +1,4 @@
+// [KATALOG MODELLERİ] — Kategori, renk ve gidilecek ortam (occasion) veri modelleri.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 

@@ -1,3 +1,4 @@
+// [AÇILIŞ (SPLASH) EKRANI] — Oturumu kontrol edip kullanıcıyı doğru ekrana yönlendirir.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 

@@ -1,3 +1,4 @@
+// [KOMBİN YÖNETİCİSİ] — Hava durumu ve gidilecek yere göre kombin öneri motoru.
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:vardrop/core/constants/turkey_cities.dart';

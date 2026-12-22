@@ -1,3 +1,4 @@
+// [KIYAFET KARTI] — 2 sütunlu gardırop ızgarasındaki tekil kıyafet kutusu.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';

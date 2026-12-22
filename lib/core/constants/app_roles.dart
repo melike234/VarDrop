@@ -1,3 +1,4 @@
+// [KULLANICI ROLLERİ] — 4 rolün (user, stylist, moderator, admin) Türkçe adları ve yetki kontrolleri.
 /// VarDrop'un 4 kullanıcı rolü ve Türkçe etiketleri.
 /// Referans: pdd/01-core/04-auth-and-roles.md
 class AppRoles {

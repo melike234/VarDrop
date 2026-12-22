@@ -1,3 +1,4 @@
+// [YÖNETİCİ VE İSTATİSTİK YÖNETİCİSİ] — İstatistik hesaplama, bildirim ve admin işlemleri.
 import 'package:flutter/foundation.dart';
 import 'package:vardrop/core/utils/error_mapper.dart';
 import 'package:vardrop/features/admin_analytics/data/admin_analytics_repository.dart';

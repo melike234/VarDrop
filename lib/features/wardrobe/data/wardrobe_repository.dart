@@ -1,3 +1,4 @@
+// [GARDIROP SERVİSİ] — Kıyafet CRUD ve 'Bugün Giydim' (wear_logs) veritabanı işlemleri.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
 import 'package:vardrop/core/constants/firestore_paths.dart';

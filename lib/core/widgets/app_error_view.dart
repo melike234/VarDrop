@@ -1,3 +1,4 @@
+// [HATA BİLEŞENİ] — Hata durumunda 'Tekrar Dene' butonlu ortak ekran.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 

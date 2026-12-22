@@ -1,3 +1,4 @@
+// [KOMBİN STÜDYOSU EKRANI] — Beni Giydir, Bugün Ne Giysem ve Kayıtlı Kombinler sekmeleri.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/dress_me_tab.dart';

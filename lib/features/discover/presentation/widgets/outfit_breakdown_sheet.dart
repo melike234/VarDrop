@@ -1,3 +1,4 @@
+// [PARÇALARI GÖR ÇEKMECESİ] — Kombindeki parçalar, dolap benzeri ve 'Ürüne Git' linki.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';

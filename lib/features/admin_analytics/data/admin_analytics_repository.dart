@@ -1,3 +1,4 @@
+// [YÖNETİCİ VE İSTATİSTİK SERVİSİ] — Rol atama, hesap yönetimi ve örnek veri yükleme.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/core/constants/firestore_paths.dart';

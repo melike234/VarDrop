@@ -1,3 +1,4 @@
+// [GARDIROP YÖNETİCİSİ] — Kıyafet listesi, arama, filtreleme ve arşiv durumunu yönetir.
 import 'package:flutter/foundation.dart';
 import 'package:vardrop/core/utils/error_mapper.dart';
 import 'package:vardrop/features/wardrobe/data/wardrobe_repository.dart';

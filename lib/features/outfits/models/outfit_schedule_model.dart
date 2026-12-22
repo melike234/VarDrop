@@ -1,3 +1,4 @@
+// [TAKVİM PLANI MODELİ] — Belirli bir güne planlanan kombin kaydı.
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// `outfit_schedules` koleksiyonunu temsil eden takvim planı modeli.

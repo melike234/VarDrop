@@ -1,3 +1,4 @@
+// [KEŞFET VERİTABANI SERVİSİ] — Keşfet akışı, beğeni ve klasör Firestore işlemleri.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/core/constants/firestore_paths.dart';
 import 'package:vardrop/features/discover/models/discover_models.dart';

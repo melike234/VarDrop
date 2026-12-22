@@ -1,3 +1,4 @@
+// [TASARIM SİSTEMİ (WHERING)] — Uygulamanın renk paleti, yazı tipleri ve kart stilleri.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 

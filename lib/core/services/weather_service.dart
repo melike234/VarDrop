@@ -1,3 +1,4 @@
+// [HAVA DURUMU SERVİSİ] — Open-Meteo üzerinden canlı sıcaklık ve yağış bilgisi çeker.
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;

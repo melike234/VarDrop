@@ -1,3 +1,4 @@
+// [HOŞ GELDİN (ONBOARDING) EKRANI] — İlk girişte şehir ve temel tercihleri alır.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/constants/turkey_cities.dart';

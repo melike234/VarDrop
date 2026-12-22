@@ -1,3 +1,4 @@
+// [KEŞFET YÖNETİCİSİ] — Akış, beğenme ve 'Dolabımda Benzeri Var mı?' eşleştirme motoru.
 import 'package:flutter/foundation.dart';
 import 'package:vardrop/core/utils/error_mapper.dart';
 import 'package:vardrop/features/discover/data/discover_repository.dart';

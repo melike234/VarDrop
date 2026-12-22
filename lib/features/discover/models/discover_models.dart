@@ -1,3 +1,4 @@
+// [KEŞFET VE KLASÖR MODELLERİ] — Gönderi, parça listesi, beğeni ve klasör/bavul modelleri.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';

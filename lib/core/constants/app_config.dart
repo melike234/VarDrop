@@ -1,3 +1,4 @@
+// [UYGULAMA AYARLARI] — Cloudinary fotoğraf yükleme ve Open-Meteo API sabitleri.
 /// VarDrop harici servis sabitleri.
 /// Cloudinary için yalnızca Unsigned Upload Preset kullanılır; api_secret istemcide tutulmaz.
 class AppConfig {

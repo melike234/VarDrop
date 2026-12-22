@@ -1,3 +1,4 @@
+// [BOŞ DURUM BİLEŞENİ] — Liste boşken yönlendirici butonla gösterilen ortak ekran.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 

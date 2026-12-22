@@ -1,3 +1,4 @@
+// [MODERASYON YÖNETİCİSİ] — Stilist ve moderatör panellerinin durum yönetimi.
 import 'package:flutter/foundation.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/core/utils/error_mapper.dart';

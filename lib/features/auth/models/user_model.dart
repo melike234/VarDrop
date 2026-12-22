@@ -1,3 +1,4 @@
+// [KULLANICI MODELİ] — Kullanıcının profil, rol, şehir ve aktiflik bilgilerini tutar.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/core/constants/turkey_cities.dart';

@@ -1,3 +1,4 @@
+// [KATALOG SERVİSİ] — Kategori, renk ve ortam listelerini Firestore'dan okur.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/core/constants/firestore_paths.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
