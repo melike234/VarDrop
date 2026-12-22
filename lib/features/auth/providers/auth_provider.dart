@@ -155,6 +155,36 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> updateProfile({
+    required String displayName,
+    required String cityName,
+    required double cityLat,
+    required double cityLon,
+    required List<String> styleTags,
+  }) async {
+    final user = _currentUser;
+    if (user == null || _repository == null) return false;
+
+    _setLoading(true);
+    try {
+      _currentUser = await _repository.updateProfile(
+        user: user,
+        displayName: displayName,
+        cityName: cityName,
+        cityLat: cityLat,
+        cityLon: cityLon,
+        styleTags: styleTags,
+      );
+      _errorMessage = null;
+      return true;
+    } catch (e) {
+      _errorMessage = ErrorMapper.toTurkishMessage(e);
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
   Future<void> signOut() async {
     _setLoading(true);
     try {

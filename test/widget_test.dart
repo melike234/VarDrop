@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/app.dart';
+import 'package:vardrop/features/admin_analytics/providers/admin_analytics_provider.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/moderation/providers/moderation_provider.dart';
@@ -41,6 +42,9 @@ void main() {
           ),
           ChangeNotifierProvider(
             create: (_) => ModerationProvider(firebaseReady: false),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => AdminAnalyticsProvider(firebaseReady: false),
           ),
         ],
         child: const VarDropApp(),

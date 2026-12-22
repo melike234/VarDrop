@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
-import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/whering_bottom_nav.dart';
+import 'package:vardrop/features/admin_analytics/presentation/screens/admin_panel_screen.dart';
+import 'package:vardrop/features/admin_analytics/presentation/screens/analytics_screen.dart';
+import 'package:vardrop/features/admin_analytics/presentation/screens/profile_notifications_screen.dart';
 import 'package:vardrop/features/auth/presentation/screens/account_disabled_screen.dart';
 import 'package:vardrop/features/auth/presentation/screens/login_screen.dart';
 import 'package:vardrop/features/auth/presentation/screens/onboarding_screen.dart';
@@ -20,8 +22,7 @@ import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_det
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_screen.dart';
 
-/// Merkezi GoRouter yapılandırması.
-/// Oturum, pasif hesap, onboarding ve 4 rol (user/stylist/moderator/admin) korumalarını yönetir.
+/// Merkezi GoRouter yapılandırması (18 fonksiyonel ekran + 4 rol koruması).
 class AppRouter {
   AppRouter._();
 
@@ -156,7 +157,6 @@ class AppRouter {
           path: '/collections',
           builder: (context, state) => const CollectionsScreen(),
         ),
-        // Modül 2 alt ekranları (tam ekran açılır)
         GoRoute(
           path: '/wardrobe/new',
           builder: (context, state) => const WardrobeItemFormScreen(),
@@ -173,24 +173,13 @@ class AppRouter {
             editItemId: state.pathParameters['id']!,
           ),
         ),
-        // Modül 6 ve 7 ekran rotaları
         GoRoute(
           path: '/analytics',
-          builder: (context, state) => const _ModulePlaceholderScreen(
-            title: 'İstatistiklerim',
-            icon: Icons.bar_chart_rounded,
-            subtitle:
-                'Gardırop kullanım oranı, renk dağılımı ve Giyim Başına Maliyet Modül 7 ile eklenecek.',
-          ),
+          builder: (context, state) => const AnalyticsScreen(),
         ),
         GoRoute(
           path: '/profile',
-          builder: (context, state) => const _ModulePlaceholderScreen(
-            title: 'Profil & Bildirimler',
-            icon: Icons.notifications_none_rounded,
-            subtitle:
-                'Profil ayarları ve bildirim merkezi Modül 7 ile eklenecek.',
-          ),
+          builder: (context, state) => const ProfileNotificationsScreen(),
         ),
         GoRoute(
           path: '/stylist',
@@ -202,37 +191,9 @@ class AppRouter {
         ),
         GoRoute(
           path: '/admin',
-          builder: (context, state) => const _ModulePlaceholderScreen(
-            title: 'Admin Paneli',
-            icon: Icons.admin_panel_settings_outlined,
-            subtitle: 'Kullanıcı/rol ve katalog yönetimi Modül 7 ile eklenecek.',
-          ),
+          builder: (context, state) => const AdminPanelScreen(),
         ),
       ],
-    );
-  }
-}
-
-class _ModulePlaceholderScreen extends StatelessWidget {
-  const _ModulePlaceholderScreen({
-    required this.title,
-    required this.icon,
-    required this.subtitle,
-  });
-
-  final String title;
-  final IconData icon;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: AppEmptyView(
-        icon: icon,
-        title: title,
-        subtitle: subtitle,
-      ),
     );
   }
 }

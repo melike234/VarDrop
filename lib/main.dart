@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/app.dart';
+import 'package:vardrop/features/admin_analytics/providers/admin_analytics_provider.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/moderation/providers/moderation_provider.dart';
@@ -72,6 +73,15 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(
           create: (_) => ModerationProvider(firebaseReady: firebaseReady),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, AdminAnalyticsProvider>(
+          create: (_) => AdminAnalyticsProvider(firebaseReady: firebaseReady),
+          update: (_, auth, adminProv) {
+            final provider = adminProv ??
+                AdminAnalyticsProvider(firebaseReady: firebaseReady);
+            provider.syncUser(auth.currentUser?.uid);
+            return provider;
+          },
         ),
       ],
       child: const VarDropApp(),

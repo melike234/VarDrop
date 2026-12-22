@@ -104,5 +104,33 @@ class AuthRepository {
     );
   }
 
+  /// Kullanıcının kendi profilini günceller (`role` ve `isActive` alanlarına dokunmaz).
+  Future<UserModel> updateProfile({
+    required UserModel user,
+    required String displayName,
+    required String cityName,
+    required double cityLat,
+    required double cityLon,
+    required List<String> styleTags,
+  }) async {
+    final cleanName = displayName.trim();
+    await _usersCol.doc(user.uid).update({
+      'displayName': cleanName,
+      'cityName': cityName,
+      'cityLat': cityLat,
+      'cityLon': cityLon,
+      'favoriteStyleTags': styleTags,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    return user.copyWith(
+      displayName: cleanName,
+      cityName: cityName,
+      cityLat: cityLat,
+      cityLon: cityLon,
+      favoriteStyleTags: styleTags,
+      updatedAt: DateTime.now(),
+    );
+  }
+
   Future<void> signOut() => _auth.signOut();
 }
