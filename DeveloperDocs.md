@@ -232,7 +232,7 @@ Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 | `fast-web-inspect` Play Store gibi dinamik sayfalarda `fetch failed` döndürüyor | Tier 3 tarayıcı incelemesine geçilir; statik sayfalar için önce `inspect_url.mjs` çalıştırılır. |
 | Open-Meteo isteği zaman aşımına uğruyor | 8 sn timeout sonrası manuel sıcaklık/hava durumu seçici devreye girer. |
 | Cloudinary görsel yükleme hatası | `app_config.dart` içindeki `cloudName` ve Unsigned `uploadPreset` değerlerinin Cloudinary paneliyle eşleştiğini doğrula. |
-| Gradle `PKIX path building failed` (SSL) hatası | Windows sistem sertifikalarını kullanmak için PowerShell'de `$env:JAVA_TOOL_OPTIONS='-Djavax.net.ssl.trustStoreType=Windows-ROOT'` tanımlayıp derlemeyi yeniden çalıştır. |
+| Gradle `PKIX path building failed` (SSL) hatası | Ağ/proxy/antivirüs HTTPS sertifika denetiminden kaynaklanır; farklı bir ağ (ör. telefon hotspot) veya kurum root CA sertifikası JDK `cacerts` deposuna eklenerek derleme tekrar çalıştırılır. |
 
 ---
 
