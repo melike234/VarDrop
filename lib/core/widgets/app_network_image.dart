@@ -1,23 +1,25 @@
-// [GÖRSEL KUTUSU] — İnternet görsellerini önbellekli ve hata korumalı gösterir.
+// [GÖRSEL KUTUSU] — Yüksek çözünürlüklü, yumuşak geçişli ve shimmer yüklemeli görsel bileşeni.
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 
-/// Whering `#F5F5F5` stüdyo kutusu üzerinde güvenli ağ görseli bileşeni.
+/// Yüksek kaliteli (`FilterQuality.high`) ve yumuşak shimmer yüklemeli güvenli ağ görseli.
 class AppNetworkImage extends StatelessWidget {
   const AppNetworkImage({
     super.key,
     required this.imageUrl,
     this.fit = BoxFit.cover,
-    this.borderRadius = 16,
+    this.borderRadius = 12,
     this.fallbackIcon = Icons.checkroom_outlined,
+    this.backgroundColor = AppColors.surfaceCard,
   });
 
   final String imageUrl;
   final BoxFit fit;
   final double borderRadius;
   final IconData fallbackIcon;
+  final Color backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -26,44 +28,33 @@ class AppNetworkImage extends StatelessWidget {
       return _buildFallback();
     }
 
-    // Web platformunda CORS kaynaklı CachedNetworkImage sorunlarını önlemek için Image.network kullanılır.
     final Widget imageWidget = kIsWeb
         ? Image.network(
             trimmed,
             fit: fit,
+            filterQuality: FilterQuality.high,
+            isAntiAlias: true,
             loadingBuilder: (context, child, progress) {
               if (progress == null) return child;
-              return _buildLoading();
+              return const _CalmShimmerBox();
             },
             errorBuilder: (context, error, stackTrace) => _buildFallback(),
           )
         : CachedNetworkImage(
             imageUrl: trimmed,
             fit: fit,
-            placeholder: (context, url) => _buildLoading(),
+            filterQuality: FilterQuality.high,
+            fadeInDuration: const Duration(milliseconds: 220),
+            fadeOutDuration: const Duration(milliseconds: 120),
+            placeholder: (context, url) => const _CalmShimmerBox(),
             errorWidget: (context, url, error) => _buildFallback(),
           );
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: Container(
-        color: AppColors.surfaceTile,
+        color: backgroundColor,
         child: imageWidget,
-      ),
-    );
-  }
-
-  Widget _buildLoading() {
-    return Container(
-      color: AppColors.surfaceTile,
-      alignment: Alignment.center,
-      child: const SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          color: AppColors.inkSecondary,
-        ),
       ),
     );
   }
@@ -71,15 +62,58 @@ class AppNetworkImage extends StatelessWidget {
   Widget _buildFallback() {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceTile,
+        color: AppColors.surfaceWarm,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       alignment: Alignment.center,
       child: Icon(
         fallbackIcon,
-        size: 32,
+        size: 28,
         color: AppColors.inkSecondary,
       ),
+    );
+  }
+}
+
+/// Dönen gri çember yerine göz yormayan yumuşak krem nefes alan iskelet yükleyici.
+class _CalmShimmerBox extends StatefulWidget {
+  const _CalmShimmerBox();
+
+  @override
+  State<_CalmShimmerBox> createState() => _CalmShimmerBoxState();
+}
+
+class _CalmShimmerBoxState extends State<_CalmShimmerBox>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        final color = Color.lerp(
+          AppColors.surfaceWarm,
+          const Color(0xFFE3DDD2),
+          _controller.value,
+        );
+        return Container(color: color);
+      },
     );
   }
 }

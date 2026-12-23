@@ -1,11 +1,13 @@
-// [KOMBİN STÜDYOSU EKRANI] — Beni Giydir, Bugün Ne Giysem ve Kayıtlı Kombinler sekmeleri.
+// [KOMBİN STÜDYOSU EKRANI] — Gidilecek Yere Göre, Beni Giydir ve Takvim sekmeleri.
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
+import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/dress_me_tab.dart';
-import 'package:vardrop/features/outfits/presentation/widgets/saved_outfits_tab.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/today_suggestion_tab.dart';
 
-/// Whering `Stüdyo` ana ekranı: `Dress Me` | `Bugün Ne Giysem?` | `Kombinlerim` sekmeleri.
+/// Sade `Kombinler` ana ekranı:
+/// `Gidilecek Yere Göre` | `Beni Giydir` | `Takvim` + üstte Stil Asistanı kısayolu.
 class StudioScreen extends StatefulWidget {
   const StudioScreen({super.key});
 
@@ -34,36 +36,60 @@ class _StudioScreenState extends State<StudioScreen>
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Stüdyo'),
+        centerTitle: false,
+        title: Text(
+          'Kombinler',
+          style: AppTheme.displaySerif(fontSize: 23, fontWeight: FontWeight.w500),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: TextButton.icon(
+              style: TextButton.styleFrom(
+                backgroundColor: AppColors.surfaceCard,
+                foregroundColor: AppColors.inkPrimary,
+                side: const BorderSide(color: AppColors.borderHairline),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              onPressed: () => context.push('/assistant'),
+              icon: const Icon(Icons.palette_outlined, size: 16),
+              label: const Text(
+                'Stil Asistanı',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              ),
+            ),
+          ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           labelColor: AppColors.inkPrimary,
           unselectedLabelColor: AppColors.inkSecondary,
-          indicatorColor: AppColors.inkPrimary,
-          indicatorWeight: 2.2,
+          indicatorColor: AppColors.brandForest,
+          indicatorWeight: 2,
+          dividerColor: AppColors.borderHairline,
           labelStyle: const TextStyle(
-            fontSize: 13,
+            fontSize: 12.5,
             fontWeight: FontWeight.w700,
           ),
           unselectedLabelStyle: const TextStyle(
-            fontSize: 13,
+            fontSize: 12.5,
             fontWeight: FontWeight.w500,
           ),
           tabs: const [
-            Tab(text: 'Dress Me'),
-            Tab(text: 'Bugün Ne Giysem?'),
-            Tab(text: 'Kombinlerim'),
+            Tab(text: 'Gidilecek Yere Göre'),
+            Tab(text: 'Beni Giydir'),
+            Tab(text: 'Takvim'),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tabController,
-        children: [
-          const DressMeTab(),
-          const TodaySuggestionTab(),
-          SavedOutfitsTab(
-            onSwitchToDressMe: () => _tabController.animateTo(0),
-          ),
+        children: const [
+          TodaySuggestionTab(),
+          DressMeTab(),
+          CalendarScreen(embedded: true),
         ],
       ),
     );

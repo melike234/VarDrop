@@ -131,21 +131,27 @@ class DiscoverScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         centerTitle: false,
-        title: const Text('Keşfet'),
+        title: Text(
+          'Keşfet',
+          style: AppTheme.displaySerif(fontSize: 23, fontWeight: FontWeight.w500),
+        ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: TextButton.icon(
               style: TextButton.styleFrom(
-                backgroundColor: AppColors.surfaceTile,
+                backgroundColor: AppColors.surfaceCard,
                 foregroundColor: AppColors.inkPrimary,
-                shape: const StadiumBorder(),
+                side: const BorderSide(color: AppColors.borderHairline),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               onPressed: () => context.push('/collections'),
               icon: const Icon(Icons.bookmarks_outlined, size: 16),
               label: const Text(
                 'Klasörlerim',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
               ),
             ),
           ),
@@ -244,8 +250,8 @@ class DiscoverScreen extends StatelessWidget {
 
                                   return Container(
                                     decoration: BoxDecoration(
-                                      color: AppColors.background,
-                                      borderRadius: BorderRadius.circular(22),
+                                      color: AppColors.surfaceCard,
+                                      borderRadius: BorderRadius.circular(16),
                                       border: Border.all(
                                         color: AppColors.borderHairline,
                                       ),

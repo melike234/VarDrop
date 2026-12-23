@@ -1,9 +1,9 @@
-// [ALT MENÜ ÇUBUĞU] — 5 sekmeli alt navigasyon (Keşfet, Takvim, Stil, Stüdyo, Dolabım).
+// [ALT MENÜ ÇUBUĞU] — 4 sade ince ikonlu sekme (Dolabım, Kombinler, Keşfet, Profil).
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 
-/// Whering bire bir 5 ikonlu alt navigasyon çubuğu:
-/// 0: Keşfet, 1: Takvim, 2: Stil, 3: Stüdyo, 4: Dolabım (aktifken #00AEFF mavi).
+/// Indyx esintili 4 sade ince çizgili alt navigasyon çubuğu:
+/// 0: Dolabım, 1: Kombinler, 2: Keşfet, 3: Profil.
 class WheringBottomNav extends StatelessWidget {
   const WheringBottomNav({
     super.key,
@@ -16,32 +16,26 @@ class WheringBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = <_NavItemData>[
-      const _NavItemData(
-        label: 'Keşfet',
-        icon: Icons.public_outlined,
-        activeIcon: Icons.public,
-      ),
-      const _NavItemData(
-        label: 'Takvim',
-        icon: Icons.calendar_today_outlined,
-        activeIcon: Icons.calendar_today,
-      ),
-      const _NavItemData(
-        label: 'Stil',
-        icon: Icons.diamond_outlined,
-        activeIcon: Icons.diamond,
-      ),
-      const _NavItemData(
-        label: 'Stüdyo',
-        icon: Icons.auto_awesome_outlined,
-        activeIcon: Icons.auto_awesome,
-      ),
-      const _NavItemData(
+    const items = <_NavItemData>[
+      _NavItemData(
         label: 'Dolabım',
         icon: Icons.checkroom_outlined,
-        activeIcon: Icons.checkroom,
-        activeColor: AppColors.actionBlue,
+        activeIcon: Icons.checkroom_rounded,
+      ),
+      _NavItemData(
+        label: 'Kombinler',
+        icon: Icons.auto_awesome_outlined,
+        activeIcon: Icons.auto_awesome_rounded,
+      ),
+      _NavItemData(
+        label: 'Keşfet',
+        icon: Icons.explore_outlined,
+        activeIcon: Icons.explore_rounded,
+      ),
+      _NavItemData(
+        label: 'Profil',
+        icon: Icons.person_outline_rounded,
+        activeIcon: Icons.person_rounded,
       ),
     ];
 
@@ -55,18 +49,20 @@ class WheringBottomNav extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 62,
+          height: 60,
           child: Row(
             children: List.generate(items.length, (index) {
               final item = items[index];
               final isSelected = index == currentIndex;
               final color = isSelected
-                  ? (item.activeColor ?? AppColors.inkPrimary)
+                  ? AppColors.brandForest
                   : AppColors.inkSecondary;
 
               return Expanded(
                 child: InkWell(
                   onTap: () => onTap(index),
+                  splashColor: AppColors.brandSandSoft.withValues(alpha: 0.4),
+                  highlightColor: Colors.transparent,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -104,11 +100,9 @@ class _NavItemData {
     required this.label,
     required this.icon,
     required this.activeIcon,
-    this.activeColor,
   });
 
   final String label;
   final IconData icon;
   final IconData activeIcon;
-  final Color? activeColor;
 }

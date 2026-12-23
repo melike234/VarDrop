@@ -2,14 +2,14 @@
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 
-/// Ekran 1 — Splash ve Oturum Yönlendirme (Whering Play Store Screen 1 ilhamlı).
+/// Ekran 1 — Sade Editoryal Splash ve Oturum Yönlendirme (Indyx krem zemin).
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.inkPrimary,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -19,29 +19,34 @@ class SplashScreen extends StatelessWidget {
               children: [
                 Text(
                   'VARDROP',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontSize: 40,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.5,
-                        color: AppColors.brandLime,
-                      ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Dolabını yeniden keşfet',
-                  textAlign: TextAlign.center,
                   style: AppTheme.displaySerif(
-                    fontSize: 22,
-                    color: AppColors.background,
+                    fontSize: 38,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 3.2,
+                    color: AppColors.inkPrimary,
                   ),
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  width: 48,
+                  height: 1,
+                  color: AppColors.brandSand,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Dijital gardırobun, sade ve düzenli',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColors.inkSecondary,
+                      ),
                 ),
                 const SizedBox(height: 36),
                 const SizedBox(
-                  width: 26,
-                  height: 26,
+                  width: 22,
+                  height: 22,
                   child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: AppColors.brandLime,
+                    strokeWidth: 2,
+                    color: AppColors.brandForest,
                   ),
                 ),
               ],

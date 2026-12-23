@@ -14,7 +14,9 @@ import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 /// Ekran 9 — Whering Play Store Screen 8 & Web Takvim referanslı
 /// Haftalık Hızlı Plan Şeridi + Açılır Aylık Kombin Takvimi + Valiz Kısayolu.
 class CalendarScreen extends StatefulWidget {
-  const CalendarScreen({super.key});
+  const CalendarScreen({super.key, this.embedded = false});
+
+  final bool embedded;
 
   @override
   State<CalendarScreen> createState() => _CalendarScreenState();
@@ -205,43 +207,46 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        centerTitle: false,
-        title: Row(
-          children: [
-            Icon(weather.iconData, size: 19, color: AppColors.inkPrimary),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                '${weather.temperatureC.round()}°C · ${_selectedDate.day} ${_trMonths[_selectedDate.month - 1]}',
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
+      appBar: widget.embedded
+          ? null
+          : AppBar(
+              centerTitle: false,
+              title: Row(
+                children: [
+                  Icon(weather.iconData, size: 19, color: AppColors.inkPrimary),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      '${weather.temperatureC.round()}°C · ${_selectedDate.day} ${_trMonths[_selectedDate.month - 1]}',
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
               ),
+              actions: [
+                IconButton(
+                  tooltip: 'Valiz & Seyahat Listeleri',
+                  onPressed: () => context.push('/collections'),
+                  icon: const Icon(Icons.luggage_outlined),
+                ),
+                IconButton(
+                  tooltip: _showMonthlyGrid ? 'Haftalık Görünüm' : 'Aylık Takvim',
+                  onPressed: () =>
+                      setState(() => _showMonthlyGrid = !_showMonthlyGrid),
+                  icon: Icon(
+                    _showMonthlyGrid
+                        ? Icons.view_week_outlined
+                        : Icons.calendar_month_rounded,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            tooltip: 'Valiz & Seyahat Listeleri',
-            onPressed: () => context.push('/collections'),
-            icon: const Icon(Icons.luggage_outlined),
-          ),
-          IconButton(
-            tooltip: _showMonthlyGrid ? 'Haftalık Görünüm' : 'Aylık Takvim',
-            onPressed: () =>
-                setState(() => _showMonthlyGrid = !_showMonthlyGrid),
-            icon: Icon(
-              _showMonthlyGrid
-                  ? Icons.view_week_outlined
-                  : Icons.calendar_month_rounded,
-            ),
-          ),
-        ],
-      ),
       body: SafeArea(
+        top: !widget.embedded,
         child: Column(
           children: [
             // 7 Günlük Hızlı Plan Şeridi (Whering Play Store Screen 8)

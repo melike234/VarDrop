@@ -23,7 +23,7 @@ import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_det
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart';
 import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_screen.dart';
 
-/// Merkezi GoRouter yapılandırması (18 fonksiyonel ekran + 4 rol koruması).
+/// Merkezi GoRouter yapılandırması (18 fonksiyonel ekran + 4 sade alt sekme + 4 rol koruması).
 class AppRouter {
   AppRouter._();
 
@@ -96,8 +96,7 @@ class AppRouter {
           path: '/account-disabled',
           builder: (context, state) => const AccountDisabledScreen(),
         ),
-        // Whering 5 ikonlu alt navigasyon kabuğu:
-        // 0: Keşfet, 1: Takvim, 2: Stil, 3: Stüdyo, 4: Dolabım.
+        // 4 sade sekme: 0: Dolabım, 1: Kombinler, 2: Keşfet, 3: Profil.
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
             return Scaffold(
@@ -115,24 +114,8 @@ class AppRouter {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: '/discover',
-                  builder: (context, state) => const DiscoverScreen(),
-                ),
-              ],
-            ),
-            StatefulShellBranch(
-              routes: [
-                GoRoute(
-                  path: '/calendar',
-                  builder: (context, state) => const CalendarScreen(),
-                ),
-              ],
-            ),
-            StatefulShellBranch(
-              routes: [
-                GoRoute(
-                  path: '/assistant',
-                  builder: (context, state) => const StyleAssistantScreen(),
+                  path: '/wardrobe',
+                  builder: (context, state) => const WardrobeScreen(),
                 ),
               ],
             ),
@@ -147,12 +130,28 @@ class AppRouter {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: '/wardrobe',
-                  builder: (context, state) => const WardrobeScreen(),
+                  path: '/discover',
+                  builder: (context, state) => const DiscoverScreen(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: '/profile',
+                  builder: (context, state) => const ProfileNotificationsScreen(),
                 ),
               ],
             ),
           ],
+        ),
+        GoRoute(
+          path: '/calendar',
+          builder: (context, state) => const CalendarScreen(),
+        ),
+        GoRoute(
+          path: '/assistant',
+          builder: (context, state) => const StyleAssistantScreen(),
         ),
         GoRoute(
           path: '/collections',
@@ -177,10 +176,6 @@ class AppRouter {
         GoRoute(
           path: '/analytics',
           builder: (context, state) => const AnalyticsScreen(),
-        ),
-        GoRoute(
-          path: '/profile',
-          builder: (context, state) => const ProfileNotificationsScreen(),
         ),
         GoRoute(
           path: '/stylist',
