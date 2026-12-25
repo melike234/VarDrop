@@ -46,6 +46,15 @@ class DiscoverRepository {
     return items;
   }
 
+  /// Gerçek parça kırılımı (discover_post_items) bulunan gönderi kimliklerini döndürür.
+  Future<Set<String>> fetchPostIdsWithBreakdown() async {
+    final snap = await _postItemsCol.get();
+    return snap.docs
+        .map((d) => (d.data()['postId'] as String?) ?? '')
+        .where((id) => id.isNotEmpty)
+        .toSet();
+  }
+
   Future<List<PostLikeModel>> fetchUserLikes(String userId) async {
     final snap = await _likesCol.where('userId', isEqualTo: userId).get();
     final likes = snap.docs.map(PostLikeModel.fromFirestore).toList()

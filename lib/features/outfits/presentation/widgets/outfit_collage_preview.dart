@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
-import 'package:vardrop/features/discover/presentation/widgets/save_to_collection_sheet.dart';
 import 'package:vardrop/features/outfits/models/outfit_model.dart';
 import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
@@ -285,43 +284,20 @@ class OutfitDetailSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const Divider(height: 1),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                        SaveToCollectionSheet.show(
-                          context,
-                          targetType: 'outfit',
-                          targetId: outfit.id,
-                          previewTitle: outfit.name,
-                          previewImageUrl: outfit.coverImageUrl ?? '',
-                        );
-                      },
-                      icon: const Icon(Icons.bookmark_add_outlined, size: 18),
-                      label: const Text('Klasöre Kaydet'),
-                    ),
-                  ),
-                  if (onSchedule != null) ...[
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                          onSchedule!();
-                        },
-                        icon: const Icon(Icons.calendar_today_outlined, size: 16),
-                        label: const Text('Takvime Ekle'),
-                      ),
-                    ),
-                  ],
-                ],
+            if (onSchedule != null) ...[
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    onSchedule!();
+                  },
+                  icon: const Icon(Icons.calendar_today_outlined, size: 16),
+                  label: const Text('Takvime Ekle'),
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

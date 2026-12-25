@@ -104,48 +104,26 @@ class _ColorHarmonyTabState extends State<ColorHarmonyTab> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 11,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceTile,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(
-                        Icons.auto_awesome_outlined,
-                        size: 18,
-                        color: AppColors.inkPrimary,
-                      ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          '1 ana parça seç; aşağıdan yakışan 1 veya daha fazla parçayı işaretleyip tek tıkla kombin yap.',
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            height: 1.35,
-                            color: AppColors.inkPrimary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Parçanı Seç',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text(
+                      anchorColor.name,
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  '1. Hangi parçayı kombinlemek istiyorsun?',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 SizedBox(
-                  height: 112,
+                  height: 102,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: items.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       final selected = item.id == anchor.id;
@@ -156,13 +134,13 @@ class _ColorHarmonyTabState extends State<ColorHarmonyTab> {
                           _selectedMatchIds.clear();
                         }),
                         child: Container(
-                          width: 88,
-                          padding: const EdgeInsets.all(5),
+                          width: 82,
+                          padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             color: selected
                                 ? AppColors.inkPrimary
-                                : AppColors.surfaceTile,
-                            borderRadius: BorderRadius.circular(14),
+                                : AppColors.surfaceCard,
+                            borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: selected
                                   ? AppColors.inkPrimary
@@ -177,17 +155,19 @@ class _ColorHarmonyTabState extends State<ColorHarmonyTab> {
                                   width: double.infinity,
                                   child: AppNetworkImage(
                                     imageUrl: item.imageUrl,
-                                    borderRadius: 10,
+                                    fit: BoxFit.contain,
+                                    borderRadius: 8,
+                                    backgroundColor: AppColors.surfaceTile,
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 3),
                               Text(
                                 item.title,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 10.5,
+                                  fontSize: 10,
                                   fontWeight: FontWeight.w600,
                                   color: selected
                                       ? AppColors.background
@@ -201,109 +181,91 @@ class _ColorHarmonyTabState extends State<ColorHarmonyTab> {
                     },
                   ),
                 ),
-                const SizedBox(height: 18),
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AppColors.brandLavenderSoft,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                const SizedBox(height: 14),
+                // Tek satırlık sade renk filtresi şeridi
+                SizedBox(
+                  height: 34,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
                     children: [
-                      Text(
-                        '${anchor.title} (${anchorColor.name}) ile yakışan renkler',
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
+                      ChoiceChip(
+                        label: const Text('Tüm Uyumlu Renkler'),
+                        selected: _selectedSwatchColorId == null,
+                        showCheckmark: false,
+                        selectedColor: AppColors.inkPrimary,
+                        backgroundColor: AppColors.surfaceTile,
+                        labelStyle: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: _selectedSwatchColorId == null
+                              ? AppColors.background
+                              : AppColors.inkPrimary,
                         ),
+                        shape: const StadiumBorder(side: BorderSide.none),
+                        onSelected: (_) =>
+                            setState(() => _selectedSwatchColorId = null),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'İstersen bir renge dokunarak aşağıdaki önerileri filtrele',
-                        style: Theme.of(context).textTheme.labelMedium,
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          ChoiceChip(
-                            label: const Text('Tüm Uyumlular'),
-                            selected: _selectedSwatchColorId == null,
-                            showCheckmark: false,
-                            selectedColor: AppColors.inkPrimary,
-                            backgroundColor: AppColors.background,
-                            labelStyle: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                              color: _selectedSwatchColorId == null
-                                  ? AppColors.background
-                                  : AppColors.inkPrimary,
+                      const SizedBox(width: 6),
+                      ...swatches.map((col) {
+                        final sel = _selectedSwatchColorId == col.id;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: GestureDetector(
+                            onTap: () => setState(
+                              () =>
+                                  _selectedSwatchColorId = sel ? null : col.id,
                             ),
-                            shape: const StadiumBorder(side: BorderSide.none),
-                            onSelected: (_) =>
-                                setState(() => _selectedSwatchColorId = null),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: sel
+                                    ? AppColors.inkPrimary
+                                    : AppColors.surfaceTile,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 12,
+                                    height: 12,
+                                    decoration: BoxDecoration(
+                                      color: col.colorValue,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: AppColors.borderHairline,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    col.name,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: sel
+                                          ? AppColors.background
+                                          : AppColors.inkPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                          ...swatches.map((col) {
-                            final sel = _selectedSwatchColorId == col.id;
-                            return GestureDetector(
-                              onTap: () => setState(
-                                () => _selectedSwatchColorId =
-                                    sel ? null : col.id,
-                              ),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: sel
-                                      ? AppColors.inkPrimary
-                                      : AppColors.background,
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      width: 13,
-                                      height: 13,
-                                      decoration: BoxDecoration(
-                                        color: col.colorValue,
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: AppColors.borderHairline,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      col.name,
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w600,
-                                        color: sel
-                                            ? AppColors.background
-                                            : AppColors.inkPrimary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          }),
-                        ],
-                      ),
+                        );
+                      }),
                     ],
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
                 Text(
-                  '2. Dolabından yakışan parçaları seç (${matches.length})',
+                  'Yakışan Parçalar (${matches.length})',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 if (matches.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
@@ -362,7 +324,9 @@ class _ColorHarmonyTabState extends State<ColorHarmonyTab> {
                                     Positioned.fill(
                                       child: AppNetworkImage(
                                         imageUrl: match.imageUrl,
+                                        fit: BoxFit.contain,
                                         borderRadius: 12,
+                                        backgroundColor: AppColors.surfaceTile,
                                       ),
                                     ),
                                     Positioned(

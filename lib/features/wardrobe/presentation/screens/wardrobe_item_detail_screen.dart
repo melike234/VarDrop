@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
-import 'package:vardrop/features/discover/presentation/widgets/save_to_collection_sheet.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
@@ -259,18 +258,6 @@ class WardrobeItemDetailScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.check_circle_outline_rounded, size: 20),
                 label: const Text('Bugün Giydim'),
-              ),
-              const SizedBox(height: 10),
-              OutlinedButton.icon(
-                onPressed: () => SaveToCollectionSheet.show(
-                  context,
-                  targetType: 'wardrobe_item',
-                  targetId: item.id,
-                  previewTitle: item.title,
-                  previewImageUrl: item.imageUrl,
-                ),
-                icon: const Icon(Icons.bookmark_add_outlined, size: 19),
-                label: const Text('Klasöre Kaydet'),
               ),
               const SizedBox(height: 10),
               OutlinedButton.icon(

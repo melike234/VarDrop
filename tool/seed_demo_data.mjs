@@ -537,61 +537,51 @@ async function main() {
   const s2 = sessions.stylist2;
   const discoverPosts = [
     {
-      id: 'seed_post_1', author: s1, title: 'Minimalist Sonbahar Ofis Kombini',
-      description: 'Bej trençkot, beyaz poplin gömlek ve siyah kumaş pantolon ile zahmetsiz şıklık.',
+      id: 'seed_post_1', author: s1, title: 'Ekose Kruvaze Blazer Ofis Stili',
+      description: 'Klasik ekose desenli kruvaze blazer ile zamansız ofis görünümü.',
       imageUrl: HD.lookOffice, occasionId: 'occ_office', season: 'autumn', status: 'approved', likeCount: 24, saveCount: 15,
       items: [
-        { title: 'Bej Kruvaze Trençkot', categoryId: 'cat_outerwear', slotType: 'outerwear', colorId: 'col_beige', brand: 'Mango', productUrl: 'https://shop.mango.com' },
-        { title: 'Beyaz Poplin Gömlek', categoryId: 'cat_shirt', slotType: 'top', colorId: 'col_white', brand: 'Massimo Dutti', productUrl: 'https://www.massimodutti.com' },
-        { title: 'Siyah Kumaş Pantolon', categoryId: 'cat_trousers', slotType: 'bottom', colorId: 'col_black', brand: 'COS', productUrl: 'https://www.cos.com' },
+        { title: 'Ekose Kruvaze Blazer Ceket', categoryId: 'cat_outerwear', slotType: 'outerwear', colorId: 'col_brown', brand: 'H&M', productUrl: 'https://www2.hm.com/tr_tr/index.html' },
       ],
     },
     {
-      id: 'seed_post_2', author: s1, title: 'Hafta Sonu Ekru Triko & Denim',
-      description: 'Yumuşak ekru triko, düz kesim mavi jean ve beyaz sneaker ile gün boyu rahatlık.',
-      imageUrl: HD.lookCasual, occasionId: 'occ_daily', season: 'autumn', status: 'approved', likeCount: 31, saveCount: 19,
+      id: 'seed_post_2', author: s1, title: 'Krem Pelüş Ceket Hafta Sonu Stili',
+      description: 'Yumuşak dokulu krem pelüş ceket ile serin günlerde sıcak ve sade stil.',
+      imageUrl: HD.lookCasual, occasionId: 'occ_daily', season: 'winter', status: 'approved', likeCount: 31, saveCount: 19,
       items: [
-        { title: 'Ekru Yün Triko Kazak', categoryId: 'cat_knit', slotType: 'top', colorId: 'col_cream', brand: 'COS', productUrl: 'https://www.cos.com' },
-        { title: 'Düz Kesim Mavi Jean', categoryId: 'cat_jeans', slotType: 'bottom', colorId: 'col_blue', brand: 'Levi\'s', productUrl: 'https://www.levis.com.tr' },
-        { title: 'Beyaz Deri Sneaker', categoryId: 'cat_shoes', slotType: 'shoes', colorId: 'col_white', brand: 'Veja', productUrl: 'https://www.veja-store.com' },
+        { title: 'Krem Pelüş Kısa Ceket', categoryId: 'cat_outerwear', slotType: 'outerwear', colorId: 'col_cream', brand: 'H&M', productUrl: 'https://www2.hm.com/tr_tr/index.html' },
       ],
     },
     {
-      id: 'seed_post_3', author: s2, title: 'Akşam Yemeği Monokrom Siyah',
-      description: 'Siyah blazer ve minimalist elbise ile zamansız akşam stili.',
+      id: 'seed_post_3', author: s2, title: 'Bordo Saten Akşam Elbisesi',
+      description: 'Akışkan bordo saten elbise ile zahmetsiz akşam yemeği zarafeti.',
       imageUrl: HD.lookEvening, occasionId: 'occ_dinner', season: 'autumn', status: 'approved', likeCount: 42, saveCount: 27,
       items: [
-        { title: 'Siyah Oversize Blazer', categoryId: 'cat_outerwear', slotType: 'outerwear', colorId: 'col_black', brand: 'Zara', productUrl: 'https://www.zara.com' },
-        { title: 'Siyah Minimalist Elbise', categoryId: 'cat_dress', slotType: 'one_piece', colorId: 'col_black', brand: 'Vakko', productUrl: null },
-        { title: 'Siyah Deri Loafer', categoryId: 'cat_shoes', slotType: 'shoes', colorId: 'col_black', brand: 'Desa', productUrl: null },
+        { title: 'Bordo Saten Midi Elbise', categoryId: 'cat_dress', slotType: 'fullbody', colorId: 'col_burgundy', brand: 'H&M', productUrl: 'https://www2.hm.com/tr_tr/index.html' },
       ],
     },
     {
-      id: 'seed_post_4', author: s1, title: 'Editoryal Krem & Taba Uyumu',
-      description: 'Toprak tonlarında sakin ve lüks görünümlü kapsül kombin.',
-      imageUrl: HD.lookMinimal, occasionId: 'occ_office', season: 'spring', status: 'approved', likeCount: 19, saveCount: 12,
+      id: 'seed_post_4', author: s1, title: 'Acı Kahve İkili Kapsül Takım',
+      description: 'Toprak tonlarında tek parça rahatlığı sunan modern acı kahve takım.',
+      imageUrl: HD.lookMinimal, occasionId: 'occ_office', season: 'autumn', status: 'approved', likeCount: 19, saveCount: 12,
       items: [
-        { title: 'Saten Midi Etek', categoryId: 'cat_skirt', slotType: 'bottom', colorId: 'col_beige', brand: 'İpekyol', productUrl: 'https://www.ipekyol.com.tr' },
-        { title: 'Beyaz Pamuklu Tişört', categoryId: 'cat_tshirt', slotType: 'top', colorId: 'col_white', brand: 'COS', productUrl: 'https://www.cos.com' },
-        { title: 'Kahverengi Omuz Çantası', categoryId: 'cat_bag', slotType: 'accessory', colorId: 'col_brown', brand: 'Polène', productUrl: null },
+        { title: 'Acı Kahve Üst & Pantolon Takım', categoryId: 'cat_dress', slotType: 'fullbody', colorId: 'col_brown', brand: 'H&M', productUrl: 'https://www2.hm.com/tr_tr/index.html' },
       ],
     },
     {
-      id: 'seed_post_5', author: s2, title: 'Şehirde Sokak Stili',
-      description: 'Katmanlı sonbahar yürüyüş kombini — hafif yağmur için ideal.',
+      id: 'seed_post_5', author: s2, title: 'Taba Süet Ceket Şehir Stili',
+      description: 'Sıcak taba tonlu süet ceket ile günlük sonbahar sokak stili.',
       imageUrl: HD.lookStreet, occasionId: 'occ_daily', season: 'autumn', status: 'approved', likeCount: 16, saveCount: 8,
       items: [
-        { title: 'Siyah Deri Ceket', categoryId: 'cat_outerwear', slotType: 'outerwear', colorId: 'col_black', brand: 'Mango', productUrl: 'https://shop.mango.com' },
-        { title: 'Beyaz Basic Tişört', categoryId: 'cat_tshirt', slotType: 'top', colorId: 'col_white', brand: 'Uniqlo', productUrl: null },
+        { title: 'Taba Süet Ceket', categoryId: 'cat_outerwear', slotType: 'outerwear', colorId: 'col_camel', brand: 'H&M', productUrl: 'https://www2.hm.com/tr_tr/index.html' },
       ],
     },
     {
-      id: 'seed_post_6', author: s1, title: 'Bahar Davet Şıklığı',
-      description: 'Hafif dokular ve nötr tonlarla zarif davet görünümü.',
+      id: 'seed_post_6', author: s1, title: 'Krem Keten Bahar Elbisesi',
+      description: 'Hafif keten dokusu ve doğal krem tonuyla ferah bahar davet stili.',
       imageUrl: HD.lookSpring, occasionId: 'occ_event', season: 'spring', status: 'approved', likeCount: 28, saveCount: 21,
       items: [
-        { title: 'Bej Midi Etek', categoryId: 'cat_skirt', slotType: 'bottom', colorId: 'col_beige', brand: 'Massimo Dutti', productUrl: 'https://www.massimodutti.com' },
-        { title: 'Ekru Bluz', categoryId: 'cat_shirt', slotType: 'top', colorId: 'col_cream', brand: 'Zara', productUrl: null },
+        { title: 'Krem Keten Midi Elbise', categoryId: 'cat_dress', slotType: 'fullbody', colorId: 'col_cream', brand: 'H&M', productUrl: 'https://www2.hm.com/tr_tr/index.html' },
       ],
     },
     // 2 PENDING posts for Moderator queue!

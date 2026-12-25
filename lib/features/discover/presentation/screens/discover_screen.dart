@@ -12,7 +12,6 @@ import 'package:vardrop/core/widgets/pastel_backdrop.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/models/discover_models.dart';
 import 'package:vardrop/features/discover/presentation/widgets/outfit_breakdown_sheet.dart';
-import 'package:vardrop/features/discover/presentation/widgets/save_to_collection_sheet.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 
@@ -150,10 +149,13 @@ class DiscoverScreen extends StatelessWidget {
                 ),
               ),
               onPressed: () => context.push('/collections'),
-              icon: const Icon(Icons.bookmarks_outlined, size: 16),
-              label: const Text(
-                'Kaydedilenler',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              icon: const Icon(Icons.favorite_border_rounded, size: 16),
+              label: Text(
+                'Beğendiklerim (${discover.likes.length})',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
@@ -341,36 +343,37 @@ class DiscoverScreen extends StatelessWidget {
                                                     borderRadius: 18,
                                                   ),
                                                 ),
-                                                Positioned(
-                                                  right: 10,
-                                                  bottom: 10,
-                                                  child: ElevatedButton.icon(
-                                                    style: ElevatedButton
-                                                        .styleFrom(
-                                                      minimumSize:
-                                                          const Size(124, 36),
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                        horizontal: 14,
+                                                if (discover.hasBreakdown(post.id))
+                                                  Positioned(
+                                                    right: 10,
+                                                    bottom: 10,
+                                                    child: ElevatedButton.icon(
+                                                      style: ElevatedButton
+                                                          .styleFrom(
+                                                        minimumSize:
+                                                            const Size(124, 36),
+                                                        padding: const EdgeInsets
+                                                            .symmetric(
+                                                          horizontal: 14,
+                                                        ),
                                                       ),
-                                                    ),
-                                                    onPressed: () =>
-                                                        _openBreakdown(
-                                                      context,
-                                                      post,
-                                                    ),
-                                                    icon: const Icon(
-                                                      Icons.layers_outlined,
-                                                      size: 16,
-                                                    ),
-                                                    label: const Text(
-                                                      'Parçaları Gör',
-                                                      style: TextStyle(
-                                                        fontSize: 12,
+                                                      onPressed: () =>
+                                                          _openBreakdown(
+                                                        context,
+                                                        post,
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.layers_outlined,
+                                                        size: 16,
+                                                      ),
+                                                      label: const Text(
+                                                        'Parçaları Gör',
+                                                        style: TextStyle(
+                                                          fontSize: 12,
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
-                                                ),
                                               ],
                                             ),
                                           ),
@@ -426,52 +429,6 @@ class DiscoverScreen extends StatelessWidget {
                                                               fontWeight:
                                                                   FontWeight
                                                                       .w700,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  const SizedBox(width: 16),
-                                                  InkWell(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                      999,
-                                                    ),
-                                                    onTap: () =>
-                                                        SaveToCollectionSheet
-                                                            .show(
-                                                      context,
-                                                      targetType:
-                                                          'discover_post',
-                                                      targetId: post.id,
-                                                      previewTitle: post.title,
-                                                      previewImageUrl:
-                                                          post.imageUrl,
-                                                      currentPostSaveCount:
-                                                          post.saveCount,
-                                                    ),
-                                                    child: Padding(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                        vertical: 4,
-                                                        horizontal: 4,
-                                                      ),
-                                                      child: Row(
-                                                        children: [
-                                                          const Icon(
-                                                            Icons
-                                                                .bookmark_add_outlined,
-                                                            size: 21,
-                                                          ),
-                                                          const SizedBox(
-                                                            width: 4,
-                                                          ),
-                                                          Text(
-                                                            '${post.saveCount}',
-                                                            style: AppTheme
-                                                                .telemetryMono(
-                                                              fontSize: 12.5,
                                                             ),
                                                           ),
                                                         ],

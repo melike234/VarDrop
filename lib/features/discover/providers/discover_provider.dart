@@ -27,6 +27,7 @@ class DiscoverProvider extends ChangeNotifier {
   List<SavedCollectionModel> _collections = const [];
   final Map<String, List<DiscoverPostItemModel>> _breakdownCache = {};
   final Map<String, List<String>> _collectionPreviewUrls = {};
+  Set<String> _postsWithBreakdown = {};
 
   String? _selectedOccasionId;
 
@@ -37,6 +38,8 @@ class DiscoverProvider extends ChangeNotifier {
   List<PostLikeModel> get likes => _likes;
   List<SavedCollectionModel> get collections => _collections;
   String? get selectedOccasionId => _selectedOccasionId;
+
+  bool hasBreakdown(String postId) => _postsWithBreakdown.contains(postId);
 
   List<String> previewUrlsForCollection(String collectionId) =>
       _collectionPreviewUrls[collectionId] ?? const [];
@@ -71,6 +74,7 @@ class DiscoverProvider extends ChangeNotifier {
     _collections = const [];
     _breakdownCache.clear();
     _collectionPreviewUrls.clear();
+    _postsWithBreakdown = {};
     _errorMessage = null;
     _selectedOccasionId = null;
     notifyListeners();
@@ -89,10 +93,12 @@ class DiscoverProvider extends ChangeNotifier {
         _repository.fetchApprovedPosts(),
         _repository.fetchUserLikes(uid),
         _repository.fetchUserCollections(uid),
+        _repository.fetchPostIdsWithBreakdown(),
       ]);
       _posts = results[0] as List<DiscoverPostModel>;
       _likes = results[1] as List<PostLikeModel>;
       _collections = results[2] as List<SavedCollectionModel>;
+      _postsWithBreakdown = results[3] as Set<String>;
       _errorMessage = null;
       _prefetchCollectionPreviews(uid);
     } catch (e) {
