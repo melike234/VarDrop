@@ -18,6 +18,7 @@ Herhangi bir modülü geliştirirken aşağıdaki sırayı takip et:
 4. `pdd/01-core/04-auth-and-roles.md` — 4 kullanıcı rolü (`user`, `stylist`, `moderator`, `admin`), yetki matrisi ve `firestore.rules`
 5. `pdd/01-core/05-ui-ux-design-system.md` — Görsel tasarım dili, bileşen kuralları, Loading/Error/Empty durumları
 6. İlgili modül klasörü: `pdd/02-modules/<modul-adi>/` (`core.md`, `roles.md`, `logic.md`, `screens.md`, `prompt.md`)
+7. Güncel tasarım ve UX revizyonları: `pdd/03-changelog-prompts/` (`001` → `004`, özellikle `003-hm-editorial-and-studio-assets.md` ve `004-ux-simplification-and-dedicated-role-workspaces.md`)
 
 ---
 

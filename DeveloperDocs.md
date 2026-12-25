@@ -2,7 +2,7 @@
 
 **VarDrop**, kullanıcıların kendi gardıroplarını dijital olarak yönetebildiği, anlık hava durumu ve gidilecek yere göre kombin önerileri alabildiği, *Dress Me* katmanlı kaydırma stüdyosuyla kombin oluşturup haftalık/aylık takvime planlayabildiği, Keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği **Flutter & Firebase** tabanlı mobil uygulamadır.
 
-Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (Free Tier)** ve hava durumu **Open-Meteo** üzerinden yürütülür. Tüm 7 modül (18 ekran), 16 koleksiyonluk `firestore.rules`, **H&M Editoryal** tasarım sistemi, 62 yerel H&M stüdyo görseli (`assets/wardrobe/`), Türkçe yerelleştirme (`Locale('tr', 'TR')`), `P-x.y`/`AC-x.y` izlenebilirlik etiketleri ve 25 otomatik test tamamlanmıştır.
+Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (veya yerel sıkıştırılmış data URI fallback)**, otomatik konum **GeoJS** ve canlı hava durumu **Open-Meteo** üzerinden yürütülür. Tüm 7 modül (18 ekran), 16 koleksiyonluk `firestore.rules`, **H&M Editoryal** tasarım sistemi, 62 yerel gardırop + 34 Keşfet stüdyo görseli (`assets/wardrobe/`, `assets/discover/`), 81 il aramalı seçici, özel rol çalışma alanları (`stylist`/`moderator`/`admin`), Türkçe yerelleştirme (`Locale('tr', 'TR')`), `P-x.y`/`AC-x.y` izlenebilirlik etiketleri ve 31 otomatik test tamamlanmıştır.
 
 ---
 
@@ -24,6 +24,7 @@ vardrop/
 │   ├── ref_web_calendar_modal.jpg        # Whering Web: Aylık takvim & planlama çekmecesi
 │   └── ref_web_collection_packing.jpg    # Whering Web: Klasör / Valiz 2 sütunlu koleksiyon görünümü
 ├── assets/wardrobe/                      # 62 yerel H&M stüdyo görseli (women/ 39 + men/ 23, 0ms yükleme)
+├── assets/discover/                      # 34 yerel Keşfet stüdyo görseli (look_01..34.jpg, 0ms yükleme)
 ├── README.md                             # Proje genel tanıtımı ve yol haritası
 └── pdd/                                  # Hiyerarşik Prompt Driven Development (PDD) merkezi
     ├── README.md                         # PDD metodolojisi ve ilerleme tablosu
@@ -38,7 +39,8 @@ vardrop/
     └── 03-changelog-prompts/             # Revizyon prompt kayıtları
         ├── 001-whering-design-system.md  # İlk Whering tasarım referansı ve 4 ek özellik revizyonu
         ├── 002-pastel-rose-creme-design.md # Pastel Rose & Creme tasarım ve P-x.y/AC-x.y izlenebilirlik revizyonu
-        └── 003-hm-editorial-and-studio-assets.md # H&M Editoryal tema, 62 stüdyo görseli, TR locale & UX düzeltmeleri
+        ├── 003-hm-editorial-and-studio-assets.md # H&M Editoryal tema, 62 stüdyo görseli, TR locale & UX düzeltmeleri
+        └── 004-ux-simplification-and-dedicated-role-workspaces.md # Flat-lay kolajlar, 81 il, oto hava & özel rol panelleri
 ```
 
 ### Kaynak Sorumluluk Eşlemesi
@@ -182,13 +184,13 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 - **Dosyalar:** **[`StyleRequestModel`](lib/features/style_assistant/models/style_request_model.dart#L4)**, **[`StyleRequestRepository`](lib/features/style_assistant/data/style_request_repository.dart#L6)**, **[`StyleAssistantProvider`](lib/features/style_assistant/providers/style_assistant_provider.dart#L9)**, **[`StyleAssistantScreen`](lib/features/style_assistant/presentation/screens/style_assistant_screen.dart#L7)**, **[`ColorHarmonyTab`](lib/features/style_assistant/presentation/widgets/color_harmony_tab.dart#L14)**, **[`StyleRequestsTab`](lib/features/style_assistant/presentation/widgets/style_requests_tab.dart#L13)**
 - **Davranış:** `colors.compatibleColorIds` renk teorisi matrisiyle uyumlu renk paleti çipleri (*Color Swatches*), dolaptan farklı katman tamamlayıcı eşleştirme, tek dokunuşla *"İkiliyi Kombin Yap"* ve 1 soru + 1 stylist yanıtı (`style_requests`) akışı çalışır.
 
-### 7. Modül 6 — Stylist Stüdyosu ve Moderatör Paneli (Faz 3)
-- **Dosyalar:** **[`ContentReportModel`](lib/features/moderation/models/content_report_model.dart#L4)**, **[`ModerationRepository`](lib/features/moderation/data/moderation_repository.dart#L9)**, **[`ModerationProvider`](lib/features/moderation/providers/moderation_provider.dart#L10)**, **[`StylistStudioScreen`](lib/features/moderation/presentation/screens/stylist_studio_screen.dart#L13)**, **[`CreateLookbookSheet`](lib/features/moderation/presentation/widgets/create_lookbook_sheet.dart#L12)**, **[`ModeratorPanelScreen`](lib/features/moderation/presentation/screens/moderator_panel_screen.dart#L12)**
-- **Davranış:** Stylist rolü `status: 'pending'` (Admin doğrudan `'approved'`) parçalı Lookbook yayınlar ve açık stil taleplerini yanıtlayıp bildirim üretir. Moderatör onay kuyruğunu ve kullanıcı şikayetlerini (`firestore.rules` alan kısıtına bire bir uygun) yönetir.
+### 7. Modül 6 — Özel Stilist Stüdyosu ve Moderatör Paneli (Faz 3 & Revizyon 004)
+- **Dosyalar:** **[`ContentReportModel`](lib/features/moderation/models/content_report_model.dart#L4)**, **[`StylistStudioCatalog`](lib/features/moderation/models/stylist_studio_catalog.dart#L17)**, **[`ModerationRepository`](lib/features/moderation/data/moderation_repository.dart#L9)**, **[`ModerationProvider`](lib/features/moderation/providers/moderation_provider.dart#L10)**, **[`StylistStudioScreen`](lib/features/moderation/presentation/screens/stylist_studio_screen.dart#L17)**, **[`CreateLookbookSheet`](lib/features/moderation/presentation/widgets/create_lookbook_sheet.dart#L14)**, **[`ModeratorPanelScreen`](lib/features/moderation/presentation/screens/moderator_panel_screen.dart#L14)**
+- **Davranış:** `stylist` giriş yapınca doğrudan **`Stilist Stüdyosu`** (`Sorular | Gardırop | Paylaşımlar`) açılır; kullanıcının attığı parçalar veya 8 kategorili Stüdyo Gardırobu üzerinden görsel parça seçerek stil sorularını yanıtlar ve `pending` kombin paylaşır. `moderator` giriş yapınca doğrudan **`Moderatör Paneli`** açılır; onay kuyruğunda opsiyonel reddetme notu ile inceleme yapar ve `⚠️` / `👎` (`Olumsuz Geri Bildirim`) şikayetlerini yönetir.
 
-### 8. Modül 7 — Gardırop İstatistikleri, Profil/Bildirimler ve Admin Paneli (Faz 3)
-- **Dosyalar:** **[`NotificationModel`](lib/features/admin_analytics/models/notification_model.dart#L4)**, **[`WardrobeAnalyticsSummary`](lib/features/admin_analytics/models/analytics_summary.dart#L17)**, **[`AdminAnalyticsRepository`](lib/features/admin_analytics/data/admin_analytics_repository.dart#L10)**, **[`AdminAnalyticsProvider`](lib/features/admin_analytics/providers/admin_analytics_provider.dart#L10)**, **[`AnalyticsScreen`](lib/features/admin_analytics/presentation/screens/analytics_screen.dart#L14)**, **[`ProfileNotificationsScreen`](lib/features/admin_analytics/presentation/screens/profile_notifications_screen.dart#L13)**, **[`AdminPanelScreen`](lib/features/admin_analytics/presentation/screens/admin_panel_screen.dart#L13)**
-- **Davranış:** Whering *My Stats* ekranı (kullanım oranı çubuğu, dolap değeri, ort. CPW, `#00AEFF` açılır halka grafik, en çok giyilen 3 parça ve unutulanlar), bildirim merkezi + profil/şehir düzenleme ve Admin rol/aktiflik yönetimi, katalog CRUD + tek tıkla katalog/örnek Keşfet yükleyici ve canlı sistem özeti tamamlanmıştır.
+### 8. Modül 7 — Gardırop İstatistikleri, Editoryal Profil ve Özel Yönetici Paneli (Faz 3 & Revizyon 004)
+- **Dosyalar:** **[`NotificationModel`](lib/features/admin_analytics/models/notification_model.dart#L4)**, **[`WardrobeAnalyticsSummary`](lib/features/admin_analytics/models/analytics_summary.dart#L17)**, **[`TurkeyCityPickerSheet`](lib/core/widgets/turkey_city_picker_sheet.dart#L7)**, **[`AdminAnalyticsRepository`](lib/features/admin_analytics/data/admin_analytics_repository.dart#L10)**, **[`AdminAnalyticsProvider`](lib/features/admin_analytics/providers/admin_analytics_provider.dart#L10)**, **[`AnalyticsScreen`](lib/features/admin_analytics/presentation/screens/analytics_screen.dart#L14)**, **[`ProfileNotificationsScreen`](lib/features/admin_analytics/presentation/screens/profile_notifications_screen.dart#L19)**, **[`AdminPanelScreen`](lib/features/admin_analytics/presentation/screens/admin_panel_screen.dart#L15)**
+- **Davranış:** Gardırop İstatistikleri ekranı (kullanım oranı, dolap değeri, ort. CPW, halka grafik), sade editoryal **`Profil`** (`Hesabım | Bildirimler`, `Profili Düzenle` alt çekmecesinde 81 il aramalı şehir seçici) ve `admin` girişinde doğrudan açılan **`Yönetici Paneli`** (`Sistem Özeti | Kullanıcılar | Kataloglar` + diğer panellere geçiş menüsü `⊞`) tamamlanmıştır.
 
 ---
 
@@ -202,9 +204,9 @@ flutter analyze
 flutter test
 ```
 
-- **Doğrulanan Sonuç (`2026-12-25`):**
-  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, `5.6s`)
-  - `flutter test`: **26/26 test geçti** (`All tests passed!`)
+- **Doğrulanan Sonuç (`2026-12-26`):**
+  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`)
+  - `flutter test`: **31/31 test geçti** (`All tests passed!`)
 
 | Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
 |---|---:|---|
@@ -213,6 +215,7 @@ flutter test
 | **[`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart#L1)** | 1 | `AC-6.2` — Stylist gönderilerinin `pending`, Admin gönderilerinin `approved` başlaması (RBAC kontratı) |
 | **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | `AC-3.2` — Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
 | **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.5` / `AC-0.1` — H&M Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `WheringBottomNav` |
+| **[`test/role_routing_and_cities_test.dart`](test/role_routing_and_cities_test.dart#L1)** | 5 | `AC-0.9` / `AC-6.3` — 81 il (Malatya dahil) & Türkçe arama, 8 kategorili Stüdyo Kataloğu, çoklu görsel stil sorusu ve `👎` şikayet etiketi |
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | `AC-1.2` / `AC-1.3` — Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | `AC-1.2` / `AC-1.5` — Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
 | **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 5 | `AC-2.2` — Giyim Başına Maliyet (`costPerWear`), çoklu seçimli kategori/mevsim/ortam/renk ve favori filtreleme |
