@@ -171,7 +171,7 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ### 4. Modül 3 — *Dress Me* Kombin Stüdyosu, Open-Meteo "Bugün Ne Giysem?" ve Takvim (Faz 3)
 - **Dosyalar:** **[`WeatherService`](lib/core/services/weather_service.dart#L100)**, **[`OutfitModel`](lib/features/outfits/models/outfit_model.dart#L5)**, **[`OutfitScheduleModel`](lib/features/outfits/models/outfit_schedule_model.dart#L4)**, **[`OutfitRepository`](lib/features/outfits/data/outfit_repository.dart#L7)**, **[`OutfitProvider`](lib/features/outfits/providers/outfit_provider.dart#L25)**, **[`StudioScreen`](lib/features/outfits/presentation/screens/studio_screen.dart#L8)**, **[`DressMeTab`](lib/features/outfits/presentation/widgets/dress_me_tab.dart#L14)**, **[`TodaySuggestionTab`](lib/features/outfits/presentation/widgets/today_suggestion_tab.dart#L15)**, **[`CalendarScreen`](lib/features/outfits/presentation/screens/calendar_screen.dart#L15)**
-- **Davranış:** Open-Meteo anlık hava durumu + gidilecek yer + renk uyumu ile kombin önerisi (`👍/👎` + `#C8FF00` Kaydet & Bugüne Planla), *Dress Me* 3/4 katmanlı kaydırma + Sabitle (Pin) + Zarla Karıştır, 7 günlük hızlı plan şeridi + açılır aylık takvim + bavul (Valiz) kısayolu ve atomik *"Giyildi İşaretle"* (`outfit_schedules`, `outfits`, `wardrobe_items`, `wear_logs`) çalışır.
+- **Davranış:** Open-Meteo + GeoJS otomatik konum/hava durumu algılama + gidilecek yer + renk uyumu ile kombin önerisi (`👍/👎` + Kaydet & Bugüne Planla), **`ManualOutfitPickerSheet`** ile dolaptan doğrudan çoklu parça seçerek kombin oluşturma/planlama, *Dress Me* 3/4 katmanlı kaydırma + Sabitle (Pin) + Zarla Karıştır, 7 günlük hızlı plan şeridi + açılır aylık takvim + yalnızca Valiz Listelerini açan valiz kısayolu ve atomik *"Giyildi İşaretle"* (`outfit_schedules`, `outfits`, `wardrobe_items`, `wear_logs`) çalışır.
 - **Sınırlar:** Ağ kesintisinde Open-Meteo 8 sn içinde manuel hava durumu ön ayarlarına (*Sıcak / Ilık / Serin / Yağmurlu / Soğuk*) düşer. Android NDK `28.2.13676358` kurulumu da tamamlanmıştır.
 
 ### 5. Modül 4 — Keşfet Akışı, "Parçaları Gör", Dolap Eşleştirme ve Klasörler / Valizler (Faz 3)
@@ -203,8 +203,8 @@ flutter test
 ```
 
 - **Doğrulanan Sonuç (`2026-12-25`):**
-  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, `7.5s`)
-  - `flutter test`: **25/25 test geçti** (`All tests passed!`)
+  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, `5.6s`)
+  - `flutter test`: **26/26 test geçti** (`All tests passed!`)
 
 | Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
 |---|---:|---|
@@ -215,7 +215,7 @@ flutter test
 | **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.5` / `AC-0.1` — H&M Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `WheringBottomNav` |
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | `AC-1.2` / `AC-1.3` — Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | `AC-1.2` / `AC-1.5` — Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
-| **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 4 | `AC-2.2` — Giyim Başına Maliyet (`costPerWear`) hesaplama, arama/marka/kategori/mevsim/ortam/favori filtreleme |
+| **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 5 | `AC-2.2` — Giyim Başına Maliyet (`costPerWear`), çoklu seçimli kategori/mevsim/ortam/renk ve favori filtreleme |
 | **[`test/wardrobe_match_test.dart`](test/wardrobe_match_test.dart#L1)** | 3 | `AC-4.2` — "Dolabımda Benzeri Var mı?" (*exact / similar / none*) eşleştirmesi ve ürün linki kontrolü |
 | **[`test/widget_test.dart`](test/widget_test.dart#L1)** | 1 | `AC-1.2` / `AC-1.5` — Oturumsuz kullanıcının Türkçe `LoginScreen` ekranına yönlendirilmesi |
 

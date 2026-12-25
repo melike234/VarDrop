@@ -111,15 +111,23 @@ class OutfitProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> refreshWeather() async {
+  Future<void> refreshWeather({bool autoDetectLocation = true}) async {
     _isWeatherLoading = true;
     notifyListeners();
     try {
-      _weather = await _weatherService.fetchCurrentWeather(
-        cityName: _cityName,
-        latitude: _cityLat,
-        longitude: _cityLon,
-      );
+      if (autoDetectLocation) {
+        _weather = await _weatherService.fetchAutoWeather(
+          fallbackCityName: _cityName,
+          fallbackLatitude: _cityLat,
+          fallbackLongitude: _cityLon,
+        );
+      } else {
+        _weather = await _weatherService.fetchCurrentWeather(
+          cityName: _cityName,
+          latitude: _cityLat,
+          longitude: _cityLon,
+        );
+      }
     } finally {
       _isWeatherLoading = false;
       notifyListeners();

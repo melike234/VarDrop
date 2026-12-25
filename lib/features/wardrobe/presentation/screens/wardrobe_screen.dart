@@ -29,6 +29,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   final _searchController = TextEditingController();
   int _selectedSegment = 0; // 0: Parçalar, 1: Kombinler, 2: Klasörler
   int _gridColumns = 3; // Indyx varsayılan 3 sütun; tek tıkla 2 sütuna geçer.
+  bool _showArchived = false; // Sezon dışı arşivlenen parçaları aç/kapat.
 
   @override
   void dispose() {
@@ -39,6 +40,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   void _openFilterSheet() {
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
@@ -129,10 +131,40 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                     onTap: () => context.push('/analytics'),
                   ),
                   const SizedBox(width: 6),
-                  _HeaderCircleButton(
-                    icon: Icons.palette_outlined,
-                    tooltip: 'Stil Asistanı',
-                    onTap: () => context.push('/assistant'),
+                  Tooltip(
+                    message: 'Stil Asistanı',
+                    child: InkWell(
+                      onTap: () => context.push('/assistant'),
+                      borderRadius: BorderRadius.circular(999),
+                      child: Container(
+                        height: 36,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceCard,
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: AppColors.borderHairline),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.auto_fix_high_outlined,
+                              size: 16,
+                              color: AppColors.inkPrimary,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              'Stil',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.inkPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 6),
                   _HeaderCircleButton(
@@ -311,7 +343,12 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             )
           else
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(12, 2, 12, 88),
+              padding: EdgeInsets.fromLTRB(
+                12,
+                2,
+                12,
+                wardrobe.archivedItems.isEmpty ? 88 : 16,
+              ),
               sliver: SliverGrid(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: _gridColumns,
@@ -335,6 +372,90 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                 ),
               ),
             ),
+          if (!wardrobe.isLoading && wardrobe.archivedItems.isNotEmpty) ...[
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  14,
+                  8,
+                  14,
+                  _showArchived ? 8 : 88,
+                ),
+                child: InkWell(
+                  onTap: () => setState(() => _showArchived = !_showArchived),
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 11,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceCard,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.borderHairline),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.inventory_2_outlined,
+                          size: 18,
+                          color: AppColors.inkSecondary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Arşivlenenler (${wardrobe.archivedItems.length})',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.inkPrimary,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          _showArchived
+                              ? Icons.expand_less_rounded
+                              : Icons.expand_more_rounded,
+                          size: 20,
+                          color: AppColors.inkSecondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (_showArchived)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 88),
+                sliver: SliverGrid(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: _gridColumns,
+                    mainAxisSpacing: 8,
+                    crossAxisSpacing: 8,
+                    childAspectRatio: _gridColumns == 3 ? 0.76 : 0.78,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final item = wardrobe.archivedItems[index];
+                      return Opacity(
+                        opacity: 0.72,
+                        child: WardrobeItemCard(
+                          item: item,
+                          colorModel: catalog.colorById(item.colorId),
+                          categoryName:
+                              catalog.categoryById(item.categoryId).name,
+                          compact: _gridColumns == 3,
+                          onTap: () => context.push('/wardrobe/${item.id}'),
+                          onToggleFavorite: () => wardrobe.toggleFavorite(item),
+                        ),
+                      );
+                    },
+                    childCount: wardrobe.archivedItems.length,
+                  ),
+                ),
+              ),
+          ],
         ],
       ),
     );

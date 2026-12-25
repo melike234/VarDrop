@@ -110,5 +110,20 @@ void main() {
       );
       expect(schoolItems.map((e) => e.id), ['2']);
     });
+
+    test('supports multi-select categories, seasons, occasions and colors', () {
+      final bothCats = WardrobeProvider.filterItems(
+        items: sampleItems,
+        categoryIds: {'cat_coat', 'cat_jeans'},
+      );
+      expect(bothCats.map((e) => e.id), ['1', '2']);
+
+      final multiColorAndSeason = WardrobeProvider.filterItems(
+        items: sampleItems,
+        colorIds: {'col_beige', 'col_black'},
+        seasons: {AppSeasons.autumn, AppSeasons.winter},
+      );
+      expect(multiColorAndSeason.map((e) => e.id), ['1']);
+    });
   });
 }

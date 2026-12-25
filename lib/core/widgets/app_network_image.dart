@@ -1,4 +1,5 @@
 // [GÖRSEL KUTUSU] — Yüksek çözünürlüklü, yumuşak geçişli ve shimmer yüklemeli görsel bileşeni.
+import 'dart:convert';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -28,35 +29,38 @@ class AppNetworkImage extends StatelessWidget {
       return _buildFallback();
     }
 
-    final Widget imageWidget = trimmed.startsWith('assets/')
-        ? Image.asset(
-            trimmed,
-            fit: fit,
-            filterQuality: FilterQuality.high,
-            isAntiAlias: true,
-            errorBuilder: (context, error, stackTrace) => _buildFallback(),
-          )
-        : kIsWeb
-            ? Image.network(
+    final Widget imageWidget = trimmed.startsWith('data:image/')
+        ? _buildDataUriImage(trimmed)
+        : trimmed.startsWith('assets/')
+            ? Image.asset(
                 trimmed,
                 fit: fit,
                 filterQuality: FilterQuality.high,
                 isAntiAlias: true,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return const _CalmShimmerBox();
-                },
                 errorBuilder: (context, error, stackTrace) => _buildFallback(),
               )
-            : CachedNetworkImage(
-                imageUrl: trimmed,
-                fit: fit,
-                filterQuality: FilterQuality.high,
-                fadeInDuration: const Duration(milliseconds: 220),
-                fadeOutDuration: const Duration(milliseconds: 120),
-                placeholder: (context, url) => const _CalmShimmerBox(),
-                errorWidget: (context, url, error) => _buildFallback(),
-              );
+            : kIsWeb
+                ? Image.network(
+                    trimmed,
+                    fit: fit,
+                    filterQuality: FilterQuality.high,
+                    isAntiAlias: true,
+                    loadingBuilder: (context, child, progress) {
+                      if (progress == null) return child;
+                      return const _CalmShimmerBox();
+                    },
+                    errorBuilder: (context, error, stackTrace) =>
+                        _buildFallback(),
+                  )
+                : CachedNetworkImage(
+                    imageUrl: trimmed,
+                    fit: fit,
+                    filterQuality: FilterQuality.high,
+                    fadeInDuration: const Duration(milliseconds: 220),
+                    fadeOutDuration: const Duration(milliseconds: 120),
+                    placeholder: (context, url) => const _CalmShimmerBox(),
+                    errorWidget: (context, url, error) => _buildFallback(),
+                  );
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
@@ -65,6 +69,23 @@ class AppNetworkImage extends StatelessWidget {
         child: imageWidget,
       ),
     );
+  }
+
+  Widget _buildDataUriImage(String dataUri) {
+    try {
+      final commaIdx = dataUri.indexOf(',');
+      if (commaIdx == -1) return _buildFallback();
+      final bytes = base64Decode(dataUri.substring(commaIdx + 1));
+      return Image.memory(
+        bytes,
+        fit: fit,
+        filterQuality: FilterQuality.high,
+        isAntiAlias: true,
+        errorBuilder: (context, error, stackTrace) => _buildFallback(),
+      );
+    } catch (_) {
+      return _buildFallback();
+    }
   }
 
   Widget _buildFallback() {

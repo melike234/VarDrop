@@ -8,9 +8,12 @@ import 'package:vardrop/core/widgets/app_network_image.dart';
 import 'package:vardrop/features/discover/models/discover_models.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 
-/// Ekran 11 — Klasörlerim, Valiz / Seyahat Listeleri ve Beğendiklerim (Whering Mallorca Düzeni).
+/// Ekran 11 — Klasörlerim, Valiz Listelerim ve Beğendiklerim.
+/// [packingOnly] true olduğunda (Takvim'deki valiz ikonundan açılınca) yalnızca Valiz Listelerini gösterir.
 class CollectionsScreen extends StatefulWidget {
-  const CollectionsScreen({super.key});
+  const CollectionsScreen({super.key, this.packingOnly = false});
+
+  final bool packingOnly;
 
   @override
   State<CollectionsScreen> createState() => _CollectionsScreenState();
@@ -18,85 +21,64 @@ class CollectionsScreen extends StatefulWidget {
 
 class _CollectionsScreenState extends State<CollectionsScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
+  TabController? _tabController;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    if (!widget.packingOnly) {
+      _tabController = TabController(length: 3, vsync: this)
+        ..addListener(() {
+          if (mounted) setState(() {});
+        });
+    }
   }
 
   @override
   void dispose() {
-    _tabController.dispose();
+    _tabController?.dispose();
     super.dispose();
   }
 
-  Future<void> _openCreateDialog(DiscoverProvider discover) async {
+  Future<void> _openCreateDialog(
+    DiscoverProvider discover, {
+    required bool isPacking,
+  }) async {
     final ctrl = TextEditingController();
-    var colType = 'lookbook';
 
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          title: const Text('Yeni Klasör veya Valiz'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: ctrl,
-                decoration: const InputDecoration(
-                  hintText: 'Örn. Ofis Kombinlerim / Antalya Valizi',
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: ChoiceChip(
-                      label: const Text('Klasör'),
-                      selected: colType == 'lookbook',
-                      showCheckmark: false,
-                      onSelected: (_) =>
-                          setDialogState(() => colType = 'lookbook'),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: ChoiceChip(
-                      label: const Text('Valiz / Seyahat'),
-                      selected: colType == 'packing_list',
-                      showCheckmark: false,
-                      onSelected: (_) =>
-                          setDialogState(() => colType = 'packing_list'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+      builder: (ctx) => AlertDialog(
+        title: Text(isPacking ? 'Yeni Valiz Listesi' : 'Yeni Klasör'),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          decoration: InputDecoration(
+            hintText: isPacking
+                ? 'Örn. Antalya Tatili Valizi'
+                : 'Örn. Ofis Kombinlerim',
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Vazgeç'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text(
-                'Oluştur',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text(
+              'Oluştur',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
       ),
     );
 
     if (ok != true || ctrl.text.trim().isEmpty || !mounted) return;
     await discover.createCollection(
       name: ctrl.text.trim(),
-      collectionType: colType,
+      collectionType: isPacking ? 'packing_list' : 'lookbook',
     );
   }
 
@@ -108,131 +90,167 @@ class _CollectionsScreenState extends State<CollectionsScreen>
     );
   }
 
+  Widget _buildCollectionGrid({
+    required DiscoverProvider discover,
+    required List<SavedCollectionModel> items,
+    required bool isPacking,
+  }) {
+    if (items.isEmpty) {
+      return AppEmptyView(
+        icon: isPacking ? Icons.luggage_outlined : Icons.folder_open_outlined,
+        title: isPacking ? 'Henüz valiz listen yok' : 'Henüz klasörün yok',
+        subtitle: isPacking
+            ? 'Seyahatlerin için götüreceğin kıyafet ve kombinleri tek valiz listesinde topla.'
+            : 'Beğendiğin kombinleri ve kendi parçalarını özel klasörlerde düzenle.',
+        actionLabel: isPacking ? '+ Valiz Listesi Oluştur' : '+ Klasör Oluştur',
+        onAction: () => _openCreateDialog(discover, isPacking: isPacking),
+      );
+    }
+
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
+      itemCount: items.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 12,
+        childAspectRatio: 0.82,
+      ),
+      itemBuilder: (context, index) {
+        final col = items[index];
+        return GestureDetector(
+          onTap: () => _openCollectionDetail(col),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: AppNetworkImage(
+                        imageUrl: col.coverImageUrl ?? '',
+                        borderRadius: 16,
+                        fallbackIcon: isPacking
+                            ? Icons.luggage_outlined
+                            : Icons.folder_outlined,
+                      ),
+                    ),
+                    Positioned(
+                      top: 4,
+                      right: 4,
+                      child: IconButton(
+                        icon: const Icon(
+                          Icons.delete_outline_rounded,
+                          size: 18,
+                        ),
+                        onPressed: () => discover.deleteCollection(col.id),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                col.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                '${col.itemCount} kayıtlı öğe',
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final discover = context.watch<DiscoverProvider>();
+    final folders =
+        discover.collections.where((c) => !c.isPackingList).toList();
+    final packingLists =
+        discover.collections.where((c) => c.isPackingList).toList();
+
+    if (widget.packingOnly) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(title: const Text('Valiz Listelerim')),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () => _openCreateDialog(discover, isPacking: true),
+          backgroundColor: AppColors.inkPrimary,
+          foregroundColor: AppColors.background,
+          shape: const CircleBorder(),
+          tooltip: 'Yeni Valiz Listesi',
+          child: const Icon(Icons.add_rounded),
+        ),
+        body: _buildCollectionGrid(
+          discover: discover,
+          items: packingLists,
+          isPacking: true,
+        ),
+      );
+    }
+
+    final currentTab = _tabController?.index ?? 0;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Kaydedilenler & Valizler'),
+        title: const Text('Kaydedilenler'),
         bottom: TabBar(
           controller: _tabController,
           labelColor: AppColors.inkPrimary,
           unselectedLabelColor: AppColors.inkSecondary,
           indicatorColor: AppColors.inkPrimary,
+          labelPadding: const EdgeInsets.symmetric(horizontal: 6),
+          labelStyle: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+          ),
+          unselectedLabelStyle: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
           tabs: [
-            Tab(text: 'Klasörler (${discover.collections.length})'),
-            Tab(text: 'Beğendiklerim (${discover.likes.length})'),
+            Tab(text: 'Klasörler (${folders.length})'),
+            Tab(text: 'Valizler (${packingLists.length})'),
+            Tab(text: 'Beğeniler (${discover.likes.length})'),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _openCreateDialog(discover),
-        backgroundColor: AppColors.inkPrimary,
-        foregroundColor: AppColors.background,
-        shape: const CircleBorder(),
-        tooltip: 'Yeni Klasör / Valiz',
-        child: const Icon(Icons.add_rounded),
-      ),
+      floatingActionButton: currentTab == 2
+          ? null
+          : FloatingActionButton(
+              onPressed: () => _openCreateDialog(
+                discover,
+                isPacking: currentTab == 1,
+              ),
+              backgroundColor: AppColors.inkPrimary,
+              foregroundColor: AppColors.background,
+              shape: const CircleBorder(),
+              tooltip: currentTab == 1 ? 'Yeni Valiz Listesi' : 'Yeni Klasör',
+              child: const Icon(Icons.add_rounded),
+            ),
       body: TabBarView(
         controller: _tabController,
         children: [
-          discover.collections.isEmpty
-              ? AppEmptyView(
-                  icon: Icons.luggage_outlined,
-                  title: 'Henüz klasör veya valiz listen yok',
-                  subtitle:
-                      'Hem kendi dolap parçalarını/kombinlerini hem de Keşfet kombinlerini aynı klasörde toplayabilirsin.',
-                  actionLabel: '+ Klasör / Valiz Oluştur',
-                  onAction: () => _openCreateDialog(discover),
-                )
-              : GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
-                  itemCount: discover.collections.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 14,
-                    crossAxisSpacing: 12,
-                    childAspectRatio: 0.82,
-                  ),
-                  itemBuilder: (context, index) {
-                    final col = discover.collections[index];
-                    return GestureDetector(
-                      onTap: () => _openCollectionDetail(col),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Stack(
-                              children: [
-                                Positioned.fill(
-                                  child: AppNetworkImage(
-                                    imageUrl: col.coverImageUrl ?? '',
-                                    borderRadius: 18,
-                                    fallbackIcon: col.isPackingList
-                                        ? Icons.luggage_outlined
-                                        : Icons.folder_outlined,
-                                  ),
-                                ),
-                                Positioned(
-                                  top: 8,
-                                  left: 8,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 4,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: col.isPackingList
-                                          ? AppColors.brandLime
-                                          : AppColors.background
-                                              .withValues(alpha: 0.92),
-                                      borderRadius: BorderRadius.circular(999),
-                                    ),
-                                    child: Text(
-                                      col.isPackingList ? 'Valiz' : 'Klasör',
-                                      style: const TextStyle(
-                                        fontSize: 10.5,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Positioned(
-                                  top: 4,
-                                  right: 4,
-                                  child: IconButton(
-                                    icon: const Icon(
-                                      Icons.delete_outline_rounded,
-                                      size: 18,
-                                    ),
-                                    onPressed: () =>
-                                        discover.deleteCollection(col.id),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            col.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            '${col.itemCount} kayıtlı öğe',
-                            style: Theme.of(context).textTheme.labelMedium,
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+          _buildCollectionGrid(
+            discover: discover,
+            items: folders,
+            isPacking: false,
+          ),
+          _buildCollectionGrid(
+            discover: discover,
+            items: packingLists,
+            isPacking: true,
+          ),
           discover.likes.isEmpty
               ? const AppEmptyView(
                   icon: Icons.favorite_border_rounded,
@@ -259,7 +277,7 @@ class _CollectionsScreenState extends State<CollectionsScreen>
                             width: double.infinity,
                             child: AppNetworkImage(
                               imageUrl: like.postImageUrl,
-                              borderRadius: 18,
+                              borderRadius: 16,
                             ),
                           ),
                         ),

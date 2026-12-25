@@ -7,6 +7,7 @@ import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
 import 'package:vardrop/features/outfits/models/outfit_schedule_model.dart';
+import 'package:vardrop/features/outfits/presentation/widgets/manual_outfit_picker_sheet.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
@@ -60,13 +61,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   void _openPlanSheet(OutfitProvider outfitProv) {
+    // Kayıtlı kombin yoksa doğrudan dolaptan parça seçerek planlama açılır.
     if (outfitProv.outfits.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Önce Stüdyo sekmesinden en az 1 kombin kaydetmelisin.'),
-        ),
-      );
-      context.go('/studio');
+      ManualOutfitPickerSheet.show(context, scheduleDate: _selectedDate);
       return;
     }
 
@@ -75,120 +72,135 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setModalState) => Padding(
-          padding: EdgeInsets.fromLTRB(
-            20,
-            16,
-            20,
-            MediaQuery.of(ctx).viewInsets.bottom + 24,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                '${DateFormat('dd.MM.yyyy').format(_selectedDate)} İçin Kombin Seç',
-                style: Theme.of(ctx).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: 118,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: outfitProv.outfits.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 10),
-                  itemBuilder: (ctx, idx) {
-                    final o = outfitProv.outfits[idx];
-                    final sel = chosenOutfit.id == o.id;
-                    return GestureDetector(
-                      onTap: () => setModalState(() => chosenOutfit = o),
-                      child: Container(
-                        width: 104,
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceTile,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: sel
-                                ? AppColors.inkPrimary
-                                : Colors.transparent,
-                            width: 2,
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: SizedBox(
-                                width: double.infinity,
-                                child: AppNetworkImage(
-                                  imageUrl: o.coverImageUrl ?? '',
-                                  borderRadius: 10,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              o.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+        builder: (ctx, setModalState) => SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              20,
+              14,
+              20,
+              MediaQuery.of(ctx).viewInsets.bottom + 20,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.borderHairline,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '${DateFormat('dd.MM.yyyy').format(_selectedDate)} İçin Kombin Planla',
+                  style: Theme.of(ctx).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.of(ctx).pop();
+                    ManualOutfitPickerSheet.show(
+                      context,
+                      scheduleDate: _selectedDate,
                     );
                   },
+                  icon: const Icon(Icons.checkroom_outlined, size: 18),
+                  label: const Text('Dolabımdan Parça Seçerek Oluştur'),
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: noteCtrl,
-                decoration: const InputDecoration(
-                  hintText: 'Günlük not (örn. Sunum günü, opsiyonel)',
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.actionIndigo,
-                        foregroundColor: AppColors.background,
+                const SizedBox(height: 14),
+                Text(
+                  'veya Kayıtlı Kombinlerinden Seç',
+                  style: Theme.of(ctx).textTheme.labelMedium?.copyWith(
+                        color: AppColors.inkPrimary,
+                        fontWeight: FontWeight.w700,
                       ),
-                      onPressed: () {
-                        Navigator.of(ctx).pop();
-                        context.push('/collections');
-                      },
-                      child: const Text('Klasöre Ekle'),
-                    ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 118,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: outfitProv.outfits.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    itemBuilder: (ctx, idx) {
+                      final o = outfitProv.outfits[idx];
+                      final sel = chosenOutfit.id == o.id;
+                      return GestureDetector(
+                        onTap: () => setModalState(() => chosenOutfit = o),
+                        child: Container(
+                          width: 104,
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceTile,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: sel
+                                  ? AppColors.inkPrimary
+                                  : Colors.transparent,
+                              width: 2,
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  child: AppNetworkImage(
+                                    imageUrl: o.coverImageUrl ?? '',
+                                    borderRadius: 10,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                o.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        Navigator.of(ctx).pop();
-                        await outfitProv.scheduleOutfitForDate(
-                          outfit: chosenOutfit,
-                          date: _selectedDate,
-                          note: noteCtrl.text,
-                        );
-                      },
-                      child: const Text('Takvime Ekle'),
-                    ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: noteCtrl,
+                  decoration: const InputDecoration(
+                    hintText: 'Günlük not (örn. Sunum günü, opsiyonel)',
                   ),
-                ],
-              ),
-            ],
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () async {
+                    Navigator.of(ctx).pop();
+                    await outfitProv.scheduleOutfitForDate(
+                      outfit: chosenOutfit,
+                      date: _selectedDate,
+                      note: noteCtrl.text,
+                    );
+                  },
+                  child: const Text('Seçili Kombini Takvime Ekle'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -229,8 +241,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ),
               actions: [
                 IconButton(
-                  tooltip: 'Valiz & Seyahat Listeleri',
-                  onPressed: () => context.push('/collections'),
+                  tooltip: 'Valiz Listelerim',
+                  onPressed: () => context.push('/collections?mode=packing'),
                   icon: const Icon(Icons.luggage_outlined),
                 ),
                 IconButton(
@@ -249,6 +261,40 @@ class _CalendarScreenState extends State<CalendarScreen> {
         top: !widget.embedded,
         child: Column(
           children: [
+            if (widget.embedded)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 12, 2),
+                child: Row(
+                  children: [
+                    Text(
+                      '${_selectedDate.day} ${_trMonths[_selectedDate.month - 1]}',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const Spacer(),
+                    TextButton.icon(
+                      onPressed: () =>
+                          context.push('/collections?mode=packing'),
+                      icon: const Icon(Icons.luggage_outlined, size: 17),
+                      label: const Text(
+                        'Valizler',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip:
+                          _showMonthlyGrid ? 'Haftalık Görünüm' : 'Aylık Takvim',
+                      onPressed: () =>
+                          setState(() => _showMonthlyGrid = !_showMonthlyGrid),
+                      icon: Icon(
+                        _showMonthlyGrid
+                            ? Icons.view_week_outlined
+                            : Icons.calendar_month_rounded,
+                        size: 20,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             // 7 Günlük Hızlı Plan Şeridi (Whering Play Store Screen 8)
             SizedBox(
               height: 82,

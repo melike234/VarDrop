@@ -1,5 +1,6 @@
 // P-7.2 / P-0.2 · [PROFİL VE BİLDİRİMLER EKRANI] — Profil düzenleme, rol kısayolları ve bildirimler.
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/core/constants/turkey_cities.dart';
@@ -85,69 +86,14 @@ class _ProfileNotificationsScreenState
             unselectedLabelColor: AppColors.inkSecondary,
             indicatorColor: AppColors.brandForest,
             tabs: [
-              Tab(text: 'Bildirimler (${adminProv.unreadCount})'),
               const Tab(text: 'Profil & Ayarlar'),
+              Tab(text: 'Bildirimler (${adminProv.unreadCount})'),
             ],
           ),
         ),
         body: PastelBackdrop(
           child: TabBarView(
           children: [
-            adminProv.isLoading
-                ? const AppLoadingView(message: 'Bildirimler yükleniyor...')
-                : adminProv.notifications.isEmpty
-                    ? const AppEmptyView(
-                        icon: Icons.notifications_none_rounded,
-                        title: 'Henüz bildirim yok',
-                        subtitle:
-                            'Stil talebi yanıtları, Lookbook onayları ve hesap güncellemeleri burada görünür.',
-                      )
-                    : RefreshIndicator(
-                        color: AppColors.inkPrimary,
-                        onRefresh: adminProv.loadNotifications,
-                        child: ListView.separated(
-                          padding: const EdgeInsets.all(16),
-                          itemCount: adminProv.notifications.length,
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: 10),
-                          itemBuilder: (context, index) {
-                            final n = adminProv.notifications[index];
-                            return ListTile(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              tileColor: n.isRead
-                                  ? AppColors.surfaceTile
-                                  : AppColors.brandLavenderSoft,
-                              leading: Icon(
-                                n.isRead
-                                    ? Icons.notifications_none_rounded
-                                    : Icons.notifications_active_outlined,
-                                color: AppColors.inkPrimary,
-                              ),
-                              title: Text(
-                                n.title,
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: n.isRead
-                                      ? FontWeight.w600
-                                      : FontWeight.w800,
-                                ),
-                              ),
-                              subtitle: Text(n.body),
-                              trailing: IconButton(
-                                icon: const Icon(
-                                  Icons.close_rounded,
-                                  size: 18,
-                                ),
-                                onPressed: () =>
-                                    adminProv.deleteNotification(n.id),
-                              ),
-                              onTap: () => adminProv.markAsRead(n),
-                            );
-                          },
-                        ),
-                      ),
             SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Form(
@@ -174,6 +120,40 @@ class _ProfileNotificationsScreenState
                         ],
                       ),
                     ),
+                    if (auth.hasAnyRole([
+                      AppRoles.stylist,
+                      AppRoles.moderator,
+                      AppRoles.admin,
+                    ])) ...[
+                      const SizedBox(height: 14),
+                      if (auth.hasAnyRole([AppRoles.stylist, AppRoles.admin]))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: ElevatedButton.icon(
+                            onPressed: () => context.push('/stylist'),
+                            icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+                            label: const Text('Stilist Stüdyosu'),
+                          ),
+                        ),
+                      if (auth.hasAnyRole([AppRoles.moderator, AppRoles.admin]))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: ElevatedButton.icon(
+                            onPressed: () => context.push('/moderator'),
+                            icon: const Icon(Icons.shield_outlined, size: 18),
+                            label: const Text('Moderatör Paneli'),
+                          ),
+                        ),
+                      if (auth.role == AppRoles.admin)
+                        ElevatedButton.icon(
+                          onPressed: () => context.push('/admin'),
+                          icon: const Icon(
+                            Icons.admin_panel_settings_outlined,
+                            size: 18,
+                          ),
+                          label: const Text('Yönetici Paneli'),
+                        ),
+                    ],
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _nameCtrl,
@@ -185,6 +165,9 @@ class _ProfileNotificationsScreenState
                       initialValue: _city,
                       decoration: const InputDecoration(
                         prefixIcon: Icon(Icons.location_on_outlined, size: 19),
+                        helperText:
+                            'Hava durumu konumundan otomatik algılanır; bu şehir çevrimdışı yedek olarak saklanır.',
+                        helperMaxLines: 2,
                       ),
                       items: TurkeyCities.all
                           .map(
@@ -255,6 +238,61 @@ class _ProfileNotificationsScreenState
                 ),
               ),
             ),
+            adminProv.isLoading
+                ? const AppLoadingView(message: 'Bildirimler yükleniyor...')
+                : adminProv.notifications.isEmpty
+                    ? const AppEmptyView(
+                        icon: Icons.notifications_none_rounded,
+                        title: 'Henüz bildirim yok',
+                        subtitle:
+                            'Stil talebi yanıtları, Lookbook onayları ve hesap güncellemeleri burada görünür.',
+                      )
+                    : RefreshIndicator(
+                        color: AppColors.inkPrimary,
+                        onRefresh: adminProv.loadNotifications,
+                        child: ListView.separated(
+                          padding: const EdgeInsets.all(16),
+                          itemCount: adminProv.notifications.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: 10),
+                          itemBuilder: (context, index) {
+                            final n = adminProv.notifications[index];
+                            return ListTile(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              tileColor: n.isRead
+                                  ? AppColors.surfaceTile
+                                  : AppColors.brandLavenderSoft,
+                              leading: Icon(
+                                n.isRead
+                                    ? Icons.notifications_none_rounded
+                                    : Icons.notifications_active_outlined,
+                                color: AppColors.inkPrimary,
+                              ),
+                              title: Text(
+                                n.title,
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: n.isRead
+                                      ? FontWeight.w600
+                                      : FontWeight.w800,
+                                ),
+                              ),
+                              subtitle: Text(n.body),
+                              trailing: IconButton(
+                                icon: const Icon(
+                                  Icons.close_rounded,
+                                  size: 18,
+                                ),
+                                onPressed: () =>
+                                    adminProv.deleteNotification(n.id),
+                              ),
+                              onTap: () => adminProv.markAsRead(n),
+                            );
+                          },
+                        ),
+                      ),
           ],
         ),
         ),

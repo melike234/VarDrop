@@ -34,11 +34,27 @@ class _DressMeTabState extends State<DressMeTab> {
   final Set<String> _pinnedSlots = {};
 
   final Map<String, PageController> _controllers = {
-    SlotTypes.outerwear: PageController(viewportFraction: 0.54),
-    SlotTypes.top: PageController(viewportFraction: 0.54),
-    SlotTypes.bottom: PageController(viewportFraction: 0.54),
-    SlotTypes.shoes: PageController(viewportFraction: 0.54),
+    SlotTypes.outerwear: PageController(),
+    SlotTypes.top: PageController(),
+    SlotTypes.bottom: PageController(),
+    SlotTypes.shoes: PageController(),
   };
+
+  void _stepSlot(String slot, int delta, int length) {
+    if (length <= 1) return;
+    final current = (_slotIndices[slot] ?? 0).clamp(0, length - 1);
+    final next = (current + delta + length) % length;
+    _slotIndices[slot] = next;
+    final ctrl = _controllers[slot];
+    if (ctrl != null && ctrl.hasClients) {
+      ctrl.animateToPage(
+        next,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+      );
+    }
+    setState(() {});
+  }
 
   @override
   void dispose() {
@@ -130,6 +146,7 @@ class _DressMeTabState extends State<DressMeTab> {
 
     final confirmed = await showModalBottomSheet<bool>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
@@ -318,108 +335,161 @@ class _DressMeTabState extends State<DressMeTab> {
         ),
         Expanded(
           child: ListView.separated(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
             itemCount: visibleSlots.length,
             separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (context, rowIdx) {
               final slot = visibleSlots[rowIdx];
               final items = groups[slot]!;
               final pinned = _pinnedSlots.contains(slot);
+              final canStep = items.length > 1;
 
               return SizedBox(
-                height: 136,
-                child: PageView.builder(
-                  controller: _controllers[slot],
-                  itemCount: items.length,
-                  onPageChanged: (idx) {
-                    setState(() => _slotIndices[slot] = idx);
-                  },
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    final isCenter =
-                        (_slotIndices[slot] ?? 0).clamp(0, items.length - 1) ==
-                            index;
-
-                    return AnimatedScale(
-                      scale: isCenter ? 1.0 : 0.88,
-                      duration: const Duration(milliseconds: 200),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Stack(
-                          children: [
-                            Positioned.fill(
-                              child: AppNetworkImage(
-                                imageUrl: item.imageUrl,
-                                borderRadius: 18,
+                height: 144,
+                child: Row(
+                  children: [
+                    IconButton(
+                      onPressed:
+                          canStep ? () => _stepSlot(slot, -1, items.length) : null,
+                      icon: Icon(
+                        Icons.chevron_left_rounded,
+                        size: 24,
+                        color: canStep
+                            ? AppColors.inkPrimary
+                            : AppColors.borderHairline,
+                      ),
+                    ),
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _controllers[slot],
+                        itemCount: items.length,
+                        onPageChanged: (idx) {
+                          setState(() => _slotIndices[slot] = idx);
+                        },
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceTile,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: pinned
+                                    ? AppColors.inkPrimary
+                                    : AppColors.borderHairline,
+                                width: pinned ? 1.6 : 1,
                               ),
                             ),
-                            Positioned(
-                              bottom: 8,
-                              left: 8,
-                              right: 8,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.background
-                                      .withValues(alpha: 0.9),
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                                child: Text(
-                                  item.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
+                            clipBehavior: Clip.antiAlias,
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      12,
+                                      8,
+                                      12,
+                                      28,
+                                    ),
+                                    child: AppNetworkImage(
+                                      imageUrl: item.imageUrl,
+                                      fit: BoxFit.contain,
+                                      borderRadius: 8,
+                                      backgroundColor: AppColors.surfaceTile,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
-                            if (isCenter)
-                              Positioned(
-                                top: 6,
-                                right: 6,
-                                child: Material(
-                                  color: pinned
-                                      ? AppColors.inkPrimary
-                                      : AppColors.background
+                                Positioned(
+                                  top: 6,
+                                  left: 8,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 7,
+                                      vertical: 2.5,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.background
                                           .withValues(alpha: 0.9),
-                                  shape: const CircleBorder(),
-                                  child: InkWell(
-                                    customBorder: const CircleBorder(),
-                                    onTap: () {
-                                      setState(() {
-                                        if (pinned) {
-                                          _pinnedSlots.remove(slot);
-                                        } else {
-                                          _pinnedSlots.add(slot);
-                                        }
-                                      });
-                                    },
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(6),
-                                      child: Icon(
-                                        pinned
-                                            ? Icons.push_pin_rounded
-                                            : Icons.push_pin_outlined,
-                                        size: 16,
-                                        color: pinned
-                                            ? AppColors.brandLime
-                                            : AppColors.inkPrimary,
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      SlotTypes.labelOf(slot),
+                                      style: const TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.inkSecondary,
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                          ],
-                        ),
+                                Positioned(
+                                  bottom: 6,
+                                  left: 10,
+                                  right: 10,
+                                  child: Text(
+                                    item.title,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.inkPrimary,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 6,
+                                  right: 6,
+                                  child: Material(
+                                    color: pinned
+                                        ? AppColors.inkPrimary
+                                        : AppColors.background
+                                            .withValues(alpha: 0.92),
+                                    shape: const CircleBorder(),
+                                    child: InkWell(
+                                      customBorder: const CircleBorder(),
+                                      onTap: () {
+                                        setState(() {
+                                          if (pinned) {
+                                            _pinnedSlots.remove(slot);
+                                          } else {
+                                            _pinnedSlots.add(slot);
+                                          }
+                                        });
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(6),
+                                        child: Icon(
+                                          pinned
+                                              ? Icons.push_pin_rounded
+                                              : Icons.push_pin_outlined,
+                                          size: 15,
+                                          color: pinned
+                                              ? AppColors.background
+                                              : AppColors.inkPrimary,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
+                    ),
+                    IconButton(
+                      onPressed:
+                          canStep ? () => _stepSlot(slot, 1, items.length) : null,
+                      icon: Icon(
+                        Icons.chevron_right_rounded,
+                        size: 24,
+                        color: canStep
+                            ? AppColors.inkPrimary
+                            : AppColors.borderHairline,
+                      ),
+                    ),
+                  ],
                 ),
               );
             },

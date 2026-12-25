@@ -27,6 +27,7 @@ class _TodaySuggestionTabState extends State<TodaySuggestionTab> {
   void _openWeatherSwitcher(OutfitProvider outfitProv) {
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -42,16 +43,16 @@ class _TodaySuggestionTabState extends State<TodaySuggestionTab> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Hava Durumu Seçimi',
+                    'Otomatik Konum & Hava',
                     style: Theme.of(ctx).textTheme.titleMedium,
                   ),
                   TextButton.icon(
                     onPressed: () {
                       Navigator.of(ctx).pop();
-                      outfitProv.refreshWeather();
+                      outfitProv.refreshWeather(autoDetectLocation: true);
                     },
-                    icon: const Icon(Icons.refresh_rounded, size: 17),
-                    label: const Text('Canlı Güncelle'),
+                    icon: const Icon(Icons.my_location_rounded, size: 17),
+                    label: const Text('Konumu Algıla'),
                   ),
                 ],
               ),
@@ -135,62 +136,58 @@ class _TodaySuggestionTabState extends State<TodaySuggestionTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Üst Hava Durumu Hap Rozeti + Takvim Kısayolu (Play Store Screen 7)
-          Row(
-            children: [
-              Expanded(
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(999),
-                  onTap: () => _openWeatherSwitcher(outfitProv),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
+          // Üst Hava Durumu Hap Rozeti (Takvim zaten üst sekmede mevcut)
+          InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: () => _openWeatherSwitcher(outfitProv),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 10,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceTile,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                children: [
+                  if (outfitProv.isWeatherLoading)
+                    const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.inkPrimary,
+                      ),
+                    )
+                  else
+                    Icon(
+                      weather.iconData,
+                      size: 18,
+                      color: AppColors.inkPrimary,
                     ),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceTile,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          weather.iconData,
-                          size: 18,
-                          color: AppColors.inkPrimary,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            '${weather.badgeText} · ${weather.conditionLabel}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        const Icon(
-                          Icons.expand_more_rounded,
-                          size: 18,
-                          color: AppColors.inkSecondary,
-                        ),
-                      ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      outfitProv.isWeatherLoading
+                          ? 'Konum ve hava durumu algılanıyor...'
+                          : '${weather.badgeText} · ${weather.conditionLabel}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
+                  const Icon(
+                    Icons.my_location_rounded,
+                    size: 16,
+                    color: AppColors.inkSecondary,
+                  ),
+                ],
               ),
-              const SizedBox(width: 8),
-              IconButton.filledTonal(
-                style: IconButton.styleFrom(
-                  backgroundColor: AppColors.surfaceTile,
-                  foregroundColor: AppColors.inkPrimary,
-                ),
-                tooltip: 'Takvime Git',
-                onPressed: () => context.go('/calendar'),
-                icon: const Icon(Icons.calendar_today_outlined, size: 18),
-              ),
-            ],
+            ),
           ),
           const SizedBox(height: 14),
           Text(

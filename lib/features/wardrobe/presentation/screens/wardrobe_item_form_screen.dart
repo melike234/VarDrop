@@ -1,4 +1,5 @@
 // [KIYAFET EKLE / DÜZENLE EKRANI] — Fotoğraf, kategori, renk, mevsim, fiyat ve link formu.
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -43,7 +44,11 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
   final List<String> _seasons = [AppSeasons.spring, AppSeasons.autumn];
   final List<String> _occasionIds = [DefaultCatalogs.occasions.first.id];
   String? _imagePublicId;
+  String? _pickedDataUri;
   bool _isUploadingPhoto = false;
+
+  String get _effectiveImageUrl =>
+      _pickedDataUri ?? _imageUrlController.text.trim();
 
   bool get _isEdit => widget.editItemId != null;
 
@@ -89,20 +94,32 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
     try {
       final picked = await _picker.pickImage(
         source: source,
-        maxWidth: 1080,
-        imageQuality: 80,
+        maxWidth: 720,
+        imageQuality: 78,
       );
       if (picked == null || !mounted) return;
 
       setState(() => _isUploadingPhoto = true);
-      final result = await _cloudinary.uploadImage(picked);
-      if (!mounted) return;
-      setState(() {
-        _imageUrlController.text = result.secureUrl;
-        _imagePublicId = result.publicId;
-      });
+
+      if (_cloudinary.isConfigured) {
+        final result = await _cloudinary.uploadImage(picked);
+        if (!mounted) return;
+        setState(() {
+          _imageUrlController.text = result.secureUrl;
+          _imagePublicId = result.publicId;
+        });
+      } else {
+        // Cloudinary yapılandırılmamışsa seçilen fotoğrafı doğrudan sıkıştırılmış data URI olarak kaydet.
+        final bytes = await picked.readAsBytes();
+        if (!mounted) return;
+        setState(() {
+          _pickedDataUri = 'data:image/jpeg;base64,${base64Encode(bytes)}';
+          _imageUrlController.clear();
+          _imagePublicId = null;
+        });
+      }
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Fotoğraf başarıyla yüklendi.')),
+        const SnackBar(content: Text('Fotoğraf başarıyla seçildi.')),
       );
     } catch (e) {
       if (!mounted) return;
@@ -116,7 +133,7 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    if (_imageUrlController.text.trim().isEmpty) {
+    if (_effectiveImageUrl.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Lütfen bir fotoğraf yükleyin veya görsel seçin.'),
@@ -148,7 +165,7 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
         colorId: _colorId,
         seasons: List<String>.from(_seasons),
         occasionIds: List<String>.from(_occasionIds),
-        imageUrl: _imageUrlController.text.trim(),
+        imageUrl: _effectiveImageUrl,
         imagePublicId: _imagePublicId,
         brand: _brandController.text.trim(),
         price: parsedPrice,
@@ -162,6 +179,10 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
           const SnackBar(content: Text('Kıyafet güncellendi.')),
         );
         context.pop();
+      } else if (wardrobe.errorMessage != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(wardrobe.errorMessage!)),
+        );
       }
     } else {
       final draft = WardrobeItemModel(
@@ -173,7 +194,7 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
         colorId: _colorId,
         seasons: List<String>.from(_seasons),
         occasionIds: List<String>.from(_occasionIds),
-        imageUrl: _imageUrlController.text.trim(),
+        imageUrl: _effectiveImageUrl,
         imagePublicId: _imagePublicId,
         brand: _brandController.text.trim(),
         price: parsedPrice,
@@ -186,6 +207,10 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
           const SnackBar(content: Text('Kıyafet dolabına eklendi.')),
         );
         context.pop();
+      } else if (wardrobe.errorMessage != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(wardrobe.errorMessage!)),
+        );
       }
     }
   }
@@ -194,7 +219,7 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
   Widget build(BuildContext context) {
     final catalog = context.watch<CatalogProvider>();
     final wardrobe = context.watch<WardrobeProvider>();
-    final previewUrl = _imageUrlController.text.trim();
+    final previewUrl = _effectiveImageUrl;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -286,7 +311,7 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
                 const SizedBox(height: 10),
                 TextFormField(
                   controller: _imageUrlController,
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (_) => setState(() => _pickedDataUri = null),
                   decoration: const InputDecoration(
                     hintText: 'veya doğrudan görsel URL\'si yapıştır...',
                     prefixIcon: Icon(Icons.link_rounded, size: 19),
@@ -311,6 +336,7 @@ class _WardrobeItemFormScreenState extends State<WardrobeItemFormScreen> {
                         ),
                         onPressed: () {
                           setState(() {
+                            _pickedDataUri = null;
                             _imageUrlController.text = sample['url']!;
                             if (_titleController.text.trim().isEmpty) {
                               _titleController.text = sample['label']!;

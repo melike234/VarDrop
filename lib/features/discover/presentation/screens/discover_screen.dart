@@ -23,6 +23,7 @@ class DiscoverScreen extends StatelessWidget {
   void _openBreakdown(BuildContext context, DiscoverPostModel post) {
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(

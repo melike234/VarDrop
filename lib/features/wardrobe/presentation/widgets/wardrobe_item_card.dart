@@ -48,8 +48,9 @@ class WardrobeItemCard extends StatelessWidget {
                   Positioned.fill(
                     child: AppNetworkImage(
                       imageUrl: item.imageUrl,
+                      fit: BoxFit.contain,
                       borderRadius: 0,
-                      backgroundColor: AppColors.surfaceCard,
+                      backgroundColor: AppColors.surfaceTile,
                     ),
                   ),
                   Positioned(

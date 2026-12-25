@@ -59,6 +59,10 @@ class WardrobeItemDetailScreen extends StatelessWidget {
         const SnackBar(content: Text('Kıyafet dolabından silindi.')),
       );
       context.pop();
+    } else if (context.read<WardrobeProvider>().errorMessage != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.read<WardrobeProvider>().errorMessage!)),
+      );
     }
   }
 
@@ -238,14 +242,20 @@ class WardrobeItemDetailScreen extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: () async {
                   final ok = await wardrobe.markWornToday(item);
-                  if (!context.mounted || !ok) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        '"${item.title}" bugün giyildi olarak kaydedildi!',
+                  if (!context.mounted) return;
+                  if (ok) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          '"${item.title}" bugün giyildi olarak kaydedildi!',
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  } else if (wardrobe.errorMessage != null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(wardrobe.errorMessage!)),
+                    );
+                  }
                 },
                 icon: const Icon(Icons.check_circle_outline_rounded, size: 20),
                 label: const Text('Bugün Giydim'),
@@ -267,16 +277,22 @@ class WardrobeItemDetailScreen extends StatelessWidget {
                 onPressed: () async {
                   final nextArchived = !item.isArchived;
                   final ok = await wardrobe.toggleArchive(item);
-                  if (!context.mounted || !ok) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        nextArchived
-                            ? 'Parça Arşivlenenler bölümüne taşındı.'
-                            : 'Parça tekrar aktif dolabına alındı.',
+                  if (!context.mounted) return;
+                  if (ok) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          nextArchived
+                              ? 'Parça Arşivlenenler bölümüne taşındı.'
+                              : 'Parça tekrar aktif dolabına alındı.',
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  } else if (wardrobe.errorMessage != null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(wardrobe.errorMessage!)),
+                    );
+                  }
                 },
                 icon: Icon(
                   item.isArchived

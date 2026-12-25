@@ -55,7 +55,7 @@ class _StudioScreenState extends State<StudioScreen>
                 ),
               ),
               onPressed: () => context.push('/assistant'),
-              icon: const Icon(Icons.palette_outlined, size: 16),
+              icon: const Icon(Icons.auto_fix_high_outlined, size: 16),
               label: const Text(
                 'Stil Asistanı',
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
@@ -79,7 +79,7 @@ class _StudioScreenState extends State<StudioScreen>
             fontWeight: FontWeight.w500,
           ),
           tabs: const [
-            Tab(text: 'Gidilecek Yere Göre'),
+            Tab(text: 'Öneri'),
             Tab(text: 'Beni Giydir'),
             Tab(text: 'Takvim'),
           ],

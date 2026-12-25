@@ -21,12 +21,12 @@ class WardrobeProvider extends ChangeNotifier {
   String? _errorMessage;
   List<WardrobeItemModel> _allItems = const [];
 
-  // Filtre durumları
+  // Filtre durumları (çoklu seçim destekli)
   String _searchQuery = '';
-  String? _selectedCategoryId;
-  String? _selectedSeason;
-  String? _selectedOccasionId;
-  String? _selectedColorId;
+  Set<String> _selectedCategoryIds = {};
+  Set<String> _selectedSeasons = {};
+  Set<String> _selectedOccasionIds = {};
+  Set<String> _selectedColorIds = {};
   bool _favoritesOnly = false;
 
   bool get isLoading => _isLoading;
@@ -35,18 +35,18 @@ class WardrobeProvider extends ChangeNotifier {
   List<WardrobeItemModel> get allItems => _allItems;
 
   String get searchQuery => _searchQuery;
-  String? get selectedCategoryId => _selectedCategoryId;
-  String? get selectedSeason => _selectedSeason;
-  String? get selectedOccasionId => _selectedOccasionId;
-  String? get selectedColorId => _selectedColorId;
+  Set<String> get selectedCategoryIds => Set.unmodifiable(_selectedCategoryIds);
+  Set<String> get selectedSeasons => Set.unmodifiable(_selectedSeasons);
+  Set<String> get selectedOccasionIds => Set.unmodifiable(_selectedOccasionIds);
+  Set<String> get selectedColorIds => Set.unmodifiable(_selectedColorIds);
   bool get favoritesOnly => _favoritesOnly;
 
   bool get hasActiveFilters =>
       _searchQuery.isNotEmpty ||
-      _selectedCategoryId != null ||
-      _selectedSeason != null ||
-      _selectedOccasionId != null ||
-      _selectedColorId != null ||
+      _selectedCategoryIds.isNotEmpty ||
+      _selectedSeasons.isNotEmpty ||
+      _selectedOccasionIds.isNotEmpty ||
+      _selectedColorIds.isNotEmpty ||
       _favoritesOnly;
 
   List<WardrobeItemModel> get activeItems =>
@@ -61,33 +61,65 @@ class WardrobeProvider extends ChangeNotifier {
     return filterItems(
       items: activeItems,
       searchQuery: _searchQuery,
-      categoryId: _selectedCategoryId,
-      season: _selectedSeason,
-      occasionId: _selectedOccasionId,
-      colorId: _selectedColorId,
+      categoryIds: _selectedCategoryIds,
+      seasons: _selectedSeasons,
+      occasionIds: _selectedOccasionIds,
+      colorIds: _selectedColorIds,
       favoritesOnly: _favoritesOnly,
     );
   }
 
   /// Birim testleriyle doğrulanabilen saf filtreleme fonksiyonu.
+  /// Aynı grup içinde (örn. birden fazla kategori/renk) VEYA, gruplar arası VE mantığı uygular.
   static List<WardrobeItemModel> filterItems({
     required List<WardrobeItemModel> items,
     String searchQuery = '',
     String? categoryId,
+    Set<String> categoryIds = const {},
     String? season,
+    Set<String> seasons = const {},
     String? occasionId,
+    Set<String> occasionIds = const {},
     String? colorId,
+    Set<String> colorIds = const {},
     bool favoritesOnly = false,
   }) {
     final q = searchQuery.trim().toLowerCase();
+    final effectiveCategories = {
+      ...categoryIds,
+      ?categoryId,
+    };
+    final effectiveSeasons = {
+      ...seasons,
+      ?season,
+    };
+    final effectiveOccasions = {
+      ...occasionIds,
+      ?occasionId,
+    };
+    final effectiveColors = {
+      ...colorIds,
+      ?colorId,
+    };
+
     return items.where((item) {
       if (favoritesOnly && !item.isFavorite) return false;
-      if (categoryId != null && item.categoryId != categoryId) return false;
-      if (season != null && !item.seasons.contains(season)) return false;
-      if (occasionId != null && !item.occasionIds.contains(occasionId)) {
+      if (effectiveCategories.isNotEmpty &&
+          !effectiveCategories.contains(item.categoryId)) {
         return false;
       }
-      if (colorId != null && item.colorId != colorId) return false;
+      if (effectiveSeasons.isNotEmpty &&
+          !item.seasons.any(effectiveSeasons.contains)) {
+        return false;
+      }
+      if (effectiveOccasions.isNotEmpty &&
+          !item.occasionIds.any(effectiveOccasions.contains)) {
+        return false;
+      }
+      if (effectiveColors.isNotEmpty &&
+          !effectiveColors.contains(item.colorId)) {
+        return false;
+      }
       if (q.isNotEmpty) {
         final inTitle = item.title.toLowerCase().contains(q);
         final inBrand = (item.brand ?? '').toLowerCase().contains(q);
@@ -130,7 +162,7 @@ class WardrobeProvider extends ChangeNotifier {
   }
 
   void selectCategory(String? categoryId) {
-    _selectedCategoryId = categoryId;
+    _selectedCategoryIds = categoryId == null ? {} : {categoryId};
     notifyListeners();
   }
 
@@ -139,23 +171,27 @@ class WardrobeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setAdvancedFilters({
-    String? season,
-    String? occasionId,
-    String? colorId,
+  void setFilters({
+    Set<String>? categoryIds,
+    Set<String>? seasons,
+    Set<String>? occasionIds,
+    Set<String>? colorIds,
+    bool? favoritesOnly,
   }) {
-    _selectedSeason = season;
-    _selectedOccasionId = occasionId;
-    _selectedColorId = colorId;
+    if (categoryIds != null) _selectedCategoryIds = Set<String>.from(categoryIds);
+    if (seasons != null) _selectedSeasons = Set<String>.from(seasons);
+    if (occasionIds != null) _selectedOccasionIds = Set<String>.from(occasionIds);
+    if (colorIds != null) _selectedColorIds = Set<String>.from(colorIds);
+    if (favoritesOnly != null) _favoritesOnly = favoritesOnly;
     notifyListeners();
   }
 
   void resetFilters({bool notify = true}) {
     _searchQuery = '';
-    _selectedCategoryId = null;
-    _selectedSeason = null;
-    _selectedOccasionId = null;
-    _selectedColorId = null;
+    _selectedCategoryIds = {};
+    _selectedSeasons = {};
+    _selectedOccasionIds = {};
+    _selectedColorIds = {};
     _favoritesOnly = false;
     if (notify) notifyListeners();
   }
