@@ -59,15 +59,24 @@ class AppRouter {
           if (authProvider.role == AppRoles.stylist) {
             return '/stylist';
           }
+          if (authProvider.role == AppRoles.moderator) {
+            return '/moderator';
+          }
+          if (authProvider.role == AppRoles.admin) {
+            return '/admin';
+          }
           return '/wardrobe';
         }
 
-        // Stilist rolü tüketici ekranları yerine doğrudan kendi stüdyosunda çalışır.
-        if (authProvider.role == AppRoles.stylist &&
-            (location == '/wardrobe' ||
-                location == '/studio' ||
-                location == '/discover')) {
-          return '/stylist';
+        // Özel roller tüketici ekranları yerine doğrudan kendi çalışma panellerinde açılır.
+        final isConsumerTab = location == '/wardrobe' ||
+            location == '/studio' ||
+            location == '/discover' ||
+            location == '/profile';
+        if (isConsumerTab) {
+          if (authProvider.role == AppRoles.stylist) return '/stylist';
+          if (authProvider.role == AppRoles.moderator) return '/moderator';
+          if (authProvider.role == AppRoles.admin) return '/admin';
         }
 
         // Rol bazlı rota koruması (04-auth-and-roles.md Bölüm 5).

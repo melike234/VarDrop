@@ -321,8 +321,8 @@ class DiscoverScreen extends StatelessWidget {
                                                   post,
                                                 ),
                                                 icon: const Icon(
-                                                  Icons.flag_outlined,
-                                                  size: 18,
+                                                  Icons.report_problem_outlined,
+                                                  size: 19,
                                                   color: AppColors.inkSecondary,
                                                 ),
                                               ),
@@ -432,6 +432,61 @@ class DiscoverScreen extends StatelessWidget {
                                                             ),
                                                           ),
                                                         ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 14),
+                                                  InkWell(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                      999,
+                                                    ),
+                                                    onTap: () async {
+                                                      final already =
+                                                          discover.isDisliked(
+                                                        post.id,
+                                                      );
+                                                      if (already) return;
+                                                      final ok = await discover
+                                                          .dislikePost(post);
+                                                      if (!context.mounted) {
+                                                        return;
+                                                      }
+                                                      ScaffoldMessenger.of(
+                                                        context,
+                                                      ).showSnackBar(
+                                                        SnackBar(
+                                                          content: Text(
+                                                            ok
+                                                                ? 'Geri bildirimin alındı — gönderi moderatör incelemesine iletildi.'
+                                                                : 'Geri bildirim gönderilemedi.',
+                                                          ),
+                                                        ),
+                                                      );
+                                                    },
+                                                    child: Padding(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                        vertical: 4,
+                                                        horizontal: 6,
+                                                      ),
+                                                      child: Icon(
+                                                        discover.isDisliked(
+                                                          post.id,
+                                                        )
+                                                            ? Icons
+                                                                .thumb_down_rounded
+                                                            : Icons
+                                                                .thumb_down_outlined,
+                                                        size: 19,
+                                                        color:
+                                                            discover.isDisliked(
+                                                          post.id,
+                                                        )
+                                                                ? AppColors
+                                                                    .error
+                                                                : AppColors
+                                                                    .inkSecondary,
                                                       ),
                                                     ),
                                                   ),

@@ -28,6 +28,7 @@ class DiscoverProvider extends ChangeNotifier {
   final Map<String, List<DiscoverPostItemModel>> _breakdownCache = {};
   final Map<String, List<String>> _collectionPreviewUrls = {};
   Set<String> _postsWithBreakdown = {};
+  final Set<String> _dislikedPostIds = {};
 
   String? _selectedOccasionId;
 
@@ -40,6 +41,7 @@ class DiscoverProvider extends ChangeNotifier {
   String? get selectedOccasionId => _selectedOccasionId;
 
   bool hasBreakdown(String postId) => _postsWithBreakdown.contains(postId);
+  bool isDisliked(String postId) => _dislikedPostIds.contains(postId);
 
   List<String> previewUrlsForCollection(String collectionId) =>
       _collectionPreviewUrls[collectionId] ?? const [];
@@ -75,6 +77,7 @@ class DiscoverProvider extends ChangeNotifier {
     _breakdownCache.clear();
     _collectionPreviewUrls.clear();
     _postsWithBreakdown = {};
+    _dislikedPostIds.clear();
     _errorMessage = null;
     _selectedOccasionId = null;
     notifyListeners();
@@ -121,6 +124,22 @@ class DiscoverProvider extends ChangeNotifier {
 
   void invalidateBreakdownCache(String postId) {
     _breakdownCache.remove(postId);
+  }
+
+  /// Kullanıcı gönderiyi beğenmediğinde (👎) olumsuz geri bildirimi kaydeder
+  /// ve moderatör incelemesi için `content_reports` kuyruğuna düşürür.
+  Future<bool> dislikePost(DiscoverPostModel post) async {
+    if (_dislikedPostIds.contains(post.id)) return true;
+    final ok = await reportPost(
+      post: post,
+      reason: 'low_quality',
+      details: 'Kullanıcı gönderiyi beğenmedi (👎) — moderatör incelemesi.',
+    );
+    if (ok) {
+      _dislikedPostIds.add(post.id);
+      notifyListeners();
+    }
+    return ok;
   }
 
   Future<void> toggleLike(DiscoverPostModel post) async {

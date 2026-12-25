@@ -31,6 +31,8 @@ class ContentReportModel {
 
   String get reasonLabel {
     switch (reason) {
+      case 'low_quality':
+        return 'Olumsuz Geri Bildirim (👎)';
       case 'inappropriate':
         return 'Uygunsuz İçerik';
       case 'spam':

@@ -1,6 +1,7 @@
 // [MODERATÖR PANELİ EKRANI] — Onay bekleyen gönderileri ve şikayetleri yönetme.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_loading_view.dart';
@@ -26,24 +27,97 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
     });
   }
 
+  Future<void> _confirmReject(
+    ModerationProvider mod,
+    dynamic post,
+  ) async {
+    final noteCtrl = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Gönderiyi Reddet'),
+        content: TextField(
+          controller: noteCtrl,
+          maxLines: 2,
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Reddetme nedeni (opsiyonel)',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text(
+              'Reddet',
+              style: TextStyle(
+                color: AppColors.error,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    final note = noteCtrl.text.trim();
+    await mod.reviewPendingPost(
+      post: post,
+      newStatus: 'rejected',
+      note: note.isEmpty ? null : note,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final mod = context.watch<ModerationProvider>();
     final discover = context.read<DiscoverProvider>();
-    final reviewerUid = context.watch<AuthProvider>().currentUser?.uid ?? '';
+    final auth = context.watch<AuthProvider>();
+    final reviewerUid = auth.currentUser?.uid ?? '';
+    final isStandaloneMod = auth.role == AppRoles.moderator;
 
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: const Text('Moderatör Paneli'),
+          centerTitle: false,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Moderatör Paneli',
+                style: AppTheme.displaySerif(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              if (isStandaloneMod)
+                Text(
+                  auth.currentUser?.displayName ?? '',
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
+            ],
+          ),
           actions: [
             IconButton(
               tooltip: 'Yenile',
               onPressed: mod.loadModerationQueues,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(Icons.refresh_rounded, size: 20),
             ),
+            if (isStandaloneMod)
+              IconButton(
+                tooltip: 'Çıkış Yap',
+                onPressed: () => auth.signOut(),
+                icon: const Icon(
+                  Icons.logout_rounded,
+                  size: 20,
+                  color: AppColors.error,
+                ),
+              ),
           ],
           bottom: TabBar(
             labelColor: AppColors.inkPrimary,
@@ -129,13 +203,8 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
                                     children: [
                                       Expanded(
                                         child: OutlinedButton(
-                                          onPressed: () async {
-                                            await mod.reviewPendingPost(
-                                              post: post,
-                                              newStatus: 'rejected',
-                                              note: 'Topluluk kurallarına uygun değil.',
-                                            );
-                                          },
+                                          onPressed: () =>
+                                              _confirmReject(mod, post),
                                           child: const Text(
                                             'Reddet',
                                             style: TextStyle(
