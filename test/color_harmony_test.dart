@@ -1,3 +1,4 @@
+// P-5.1 · AC-5.2 — Renk uyumu çipleri ve farklı katman eşleştirme birim testleri.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/features/style_assistant/providers/style_assistant_provider.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';

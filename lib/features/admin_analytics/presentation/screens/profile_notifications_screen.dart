@@ -1,4 +1,4 @@
-// [PROFİL VE BİLDİRİMLER EKRANI] — Profil düzenleme, rol kısayolları ve bildirimler.
+// P-7.2 / P-0.2 · [PROFİL VE BİLDİRİMLER EKRANI] — Profil düzenleme, rol kısayolları ve bildirimler.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
@@ -7,6 +7,7 @@ import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/utils/validators.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_loading_view.dart';
+import 'package:vardrop/core/widgets/pastel_backdrop.dart';
 import 'package:vardrop/features/admin_analytics/providers/admin_analytics_provider.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 
@@ -82,14 +83,15 @@ class _ProfileNotificationsScreenState
           bottom: TabBar(
             labelColor: AppColors.inkPrimary,
             unselectedLabelColor: AppColors.inkSecondary,
-            indicatorColor: AppColors.inkPrimary,
+            indicatorColor: AppColors.brandForest,
             tabs: [
               Tab(text: 'Bildirimler (${adminProv.unreadCount})'),
               const Tab(text: 'Profil & Ayarlar'),
             ],
           ),
         ),
-        body: TabBarView(
+        body: PastelBackdrop(
+          child: TabBarView(
           children: [
             adminProv.isLoading
                 ? const AppLoadingView(message: 'Bildirimler yükleniyor...')
@@ -254,6 +256,7 @@ class _ProfileNotificationsScreenState
               ),
             ),
           ],
+        ),
         ),
       ),
     );

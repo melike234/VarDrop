@@ -1,4 +1,4 @@
-// [BOŞ DURUM BİLEŞENİ] — Liste boşken yönlendirici butonla gösterilen ortak ekran.
+// P-0.2 · [BOŞ DURUM BİLEŞENİ] — Liste boşken yönlendirici butonla gösterilen ortak ekran.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 
@@ -28,15 +28,33 @@ class AppEmptyView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 64,
-              height: 64,
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceTile,
+              width: 82,
+              height: 82,
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.surfaceCard,
+                    AppColors.brandSandSoft.withValues(alpha: 0.72),
+                  ],
+                ),
+                border: Border.all(
+                  color: AppColors.brandSand.withValues(alpha: 0.75),
+                  width: 1.2,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.brandForest.withValues(alpha: 0.22),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
               ),
-              child: Icon(icon, size: 30, color: AppColors.inkPrimary),
+              child: Icon(icon, size: 32, color: AppColors.inkPrimary),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
             Text(
               title,
               textAlign: TextAlign.center,
@@ -51,9 +69,19 @@ class AppEmptyView extends StatelessWidget {
                   ),
             ),
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 20),
-              SizedBox(
-                width: 220,
+              const SizedBox(height: 22),
+              Container(
+                width: 224,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.brandForest.withValues(alpha: 0.34),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
                 child: ElevatedButton(
                   onPressed: onAction,
                   child: Text(actionLabel!),

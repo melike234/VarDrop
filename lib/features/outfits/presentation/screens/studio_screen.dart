@@ -1,7 +1,8 @@
-// [KOMBİN STÜDYOSU EKRANI] — Gidilecek Yere Göre, Beni Giydir ve Takvim sekmeleri.
+// P-3.3 / P-0.2 · [KOMBİN STÜDYOSU EKRANI] — Gidilecek Yere Göre, Beni Giydir ve Takvim sekmeleri.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
+import 'package:vardrop/core/widgets/pastel_backdrop.dart';
 import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/dress_me_tab.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/today_suggestion_tab.dart';
@@ -84,13 +85,15 @@ class _StudioScreenState extends State<StudioScreen>
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: const [
-          TodaySuggestionTab(),
-          DressMeTab(),
-          CalendarScreen(embedded: true),
-        ],
+      body: PastelBackdrop(
+        child: TabBarView(
+          controller: _tabController,
+          children: const [
+            TodaySuggestionTab(),
+            DressMeTab(),
+            CalendarScreen(embedded: true),
+          ],
+        ),
       ),
     );
   }

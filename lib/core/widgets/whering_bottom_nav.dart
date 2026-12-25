@@ -1,4 +1,4 @@
-// [ALT MENÜ ÇUBUĞU] — 4 sade ince ikonlu sekme (Dolabım, Kombinler, Keşfet, Profil).
+// P-0.1 · [ALT MENÜ ÇUBUĞU] — 4 sade ince ikonlu sekme (Dolabım, Kombinler, Keşfet, Profil).
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 
@@ -66,12 +66,26 @@ class WheringBottomNav extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        isSelected ? item.activeIcon : item.icon,
-                        size: 22,
-                        color: color,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOutCubic,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.brandSandSoft
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Icon(
+                          isSelected ? item.activeIcon : item.icon,
+                          size: 20,
+                          color: color,
+                        ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 2),
                       Text(
                         item.label,
                         maxLines: 1,

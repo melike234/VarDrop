@@ -1,3 +1,4 @@
+// P-7.1 · AC-7.2 — Gardırop istatistik özeti (kullanım oranı, toplam değer, CPW) birim testleri.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/features/admin_analytics/models/analytics_summary.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';

@@ -1,3 +1,4 @@
+// P-2.1 · AC-2.2 — WardrobeItemModel (CPW) ve filtreleme birim testleri.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';

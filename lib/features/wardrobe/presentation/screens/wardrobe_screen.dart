@@ -1,4 +1,4 @@
-// [DOLABIM (GARDIROP) EKRANI] — Indyx tarzı sade üst bar, küçük hava durumu, 3 sekme ve 3/2 sütunlu ızgara.
+// P-2.3 / P-0.2 · [DOLABIM (GARDIROP) EKRANI] — Pastel Rose & Creme üst bar, hava durumu, 3 sekme ve 3/2 sütunlu ızgara.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -7,6 +7,7 @@ import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_error_view.dart';
 import 'package:vardrop/core/widgets/app_loading_view.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
+import 'package:vardrop/core/widgets/pastel_backdrop.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/saved_outfits_tab.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
@@ -62,17 +63,21 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/wardrobe/new'),
         backgroundColor: AppColors.brandForest,
-        foregroundColor: AppColors.surfaceCard,
-        elevation: 1.5,
-        mini: false,
+        foregroundColor: AppColors.inkPrimary,
+        elevation: 4,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: AppColors.surfaceCard.withValues(alpha: 0.7),
+            width: 1,
+          ),
         ),
         tooltip: 'Kıyafet Ekle',
         child: const Icon(Icons.add_rounded, size: 26),
       ),
-      body: SafeArea(
-        child: Column(
+      body: PastelBackdrop(
+        child: SafeArea(
+          child: Column(
           children: [
             // Üst Bar: VARDROP + küçük sade hava durumu simgesi + 3 ince yuvarlak ikon
             Padding(
@@ -196,6 +201,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                       : _buildCollectionsPreviewTab(discover),
             ),
           ],
+        ),
         ),
       ),
     );

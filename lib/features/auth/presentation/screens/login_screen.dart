@@ -1,9 +1,10 @@
-// [GİRİŞ EKRANI] — E-posta, şifre ve 10 hazır test hesabı seçici ile oturum açma ekranı.
+// P-1.3 / P-0.2 · [GİRİŞ EKRANI] — E-posta, şifre ve 10 hazır test hesabı seçici ile oturum açma ekranı.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/utils/validators.dart';
+import 'package:vardrop/core/widgets/pastel_backdrop.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 
 /// Ekran 2 — Sade Editoryal Giriş Ekranı + 10 Hazır Çoklu-Rol Test Hesabı Seçici.
@@ -209,8 +210,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: SingleChildScrollView(
+      body: PastelBackdrop(
+        child: SafeArea(
+          child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(22, 34, 22, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -381,7 +383,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: const Text(
                       'Kayıt Ol',
                       style: TextStyle(
-                        color: AppColors.brandForest,
+                        color: AppColors.actionIndigo,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -390,6 +392,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ],
           ),
+        ),
         ),
       ),
     );

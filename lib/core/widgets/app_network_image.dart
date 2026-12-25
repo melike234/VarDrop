@@ -109,7 +109,7 @@ class _CalmShimmerBoxState extends State<_CalmShimmerBox>
       builder: (context, _) {
         final color = Color.lerp(
           AppColors.surfaceWarm,
-          const Color(0xFFE3DDD2),
+          const Color(0xFFF7DDE3),
           _controller.value,
         );
         return Container(color: color);

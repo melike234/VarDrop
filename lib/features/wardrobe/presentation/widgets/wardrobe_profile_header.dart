@@ -49,7 +49,7 @@ class WardrobeProfileHeader extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     AppColors.brandLavenderSoft,
-                    Color(0xFFD5C5FA),
+                    Color(0xFFF6CCD7),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,

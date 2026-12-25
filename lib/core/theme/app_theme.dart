@@ -1,46 +1,46 @@
-// [TASARIM SİSTEMİ (INDYX SADE)] — Sıcak krem zemin, saf beyaz kartlar ve koyu yeşil/siyah net vurgular.
+// P-0.1 · [TASARIM SİSTEMİ (PASTEL ROSE & CREME)] — İnci krem zemin, saf beyaz kartlar ve zarif pastel gül vurgular.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// VarDrop Sade Editoryal (Indyx ilhamlı) tasarım token'ları.
-/// Göz yormayan sıcak krem zemin, saf beyaz kartlar ve koyu orman yeşili/kömür vurgular.
+/// VarDrop Pastel Rose & Creme editoryal tasarım token'ları.
+/// Yumuşak krem zemin, pürüzsüz beyaz kartlar, zarif pastel gül ve şampanya/lila dokunuşlar.
 class AppColors {
   const AppColors._();
 
-  static const Color background = Color(0xFFF7F5F0);
+  static const Color background = Color(0xFFFFFBF8);
   static const Color surfaceCard = Color(0xFFFFFFFF);
   static const Color surfaceTile = Color(0xFFFFFFFF);
-  static const Color surfaceWarm = Color(0xFFEFECE5);
+  static const Color surfaceWarm = Color(0xFFFDEFF2);
 
-  static const Color inkPrimary = Color(0xFF1C1C1C);
-  static const Color inkSecondary = Color(0xFF6E6A63);
+  static const Color inkPrimary = Color(0xFF462E35);
+  static const Color inkSecondary = Color(0xFF8F727A);
 
-  static const Color brandForest = Color(0xFF1B3B36);
-  static const Color brandSand = Color(0xFFC5BBB0);
-  static const Color brandSandSoft = Color(0xFFEAE4D8);
+  static const Color brandForest = Color(0xFFF0AAB9);
+  static const Color brandSand = Color(0xFFF4CCD6);
+  static const Color brandSandSoft = Color(0xFFFCE6EB);
 
-  // Geriye dönük uyumlu sakin token eşlemeleri (neon yok, yüksek kontrast korunur).
+  // Geriye dönük uyumlu Pastel Rose & Creme token eşlemeleri.
   static const Color brandLime = brandSandSoft;
-  static const Color brandLavender = brandForest;
-  static const Color brandLavenderSoft = Color(0xFFEDE8DF);
+  static const Color brandLavender = Color(0xFFDCC9EC);
+  static const Color brandLavenderSoft = Color(0xFFF4ECFA);
   static const Color actionBlue = brandForest;
-  static const Color actionIndigo = Color(0xFF2F4F4A);
+  static const Color actionIndigo = Color(0xFFD9879C);
 
-  static const Color borderHairline = Color(0xFFE6E1D6);
-  static const Color like = Color(0xFFB8332A);
-  static const Color success = Color(0xFF1B5E3F);
-  static const Color successSoft = Color(0xFFE4F0E8);
-  static const Color warning = Color(0xFFA66321);
-  static const Color error = Color(0xFFB3261E);
-  static const Color errorSoft = Color(0xFFF9E6E5);
+  static const Color borderHairline = Color(0xFFF1E0E4);
+  static const Color like = Color(0xFFEB7D99);
+  static const Color success = Color(0xFF569E7E);
+  static const Color successSoft = Color(0xFFEAF6F0);
+  static const Color warning = Color(0xFFD79B5E);
+  static const Color error = Color(0xFFD86C78);
+  static const Color errorSoft = Color(0xFFFCEEEF);
 
   static const List<Color> chartPalette = [
-    Color(0xFF1B3B36),
-    Color(0xFFB58454),
-    Color(0xFF6B4C3B),
-    Color(0xFF4E709D),
-    Color(0xFF5B6748),
-    Color(0xFFC5BBB0),
+    Color(0xFFF0AAB9),
+    Color(0xFFDCC9EC),
+    Color(0xFFF5C9AE),
+    Color(0xFFB8DAC8),
+    Color(0xFFD9879C),
+    Color(0xFFE3CBD0),
   ];
 }
 
@@ -83,7 +83,7 @@ class AppTheme {
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: const ColorScheme.light(
         primary: AppColors.brandForest,
-        onPrimary: AppColors.surfaceCard,
+        onPrimary: AppColors.inkPrimary,
         secondary: AppColors.brandSand,
         onSecondary: AppColors.inkPrimary,
         tertiary: AppColors.brandSandSoft,
@@ -181,7 +181,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.brandForest,
-          foregroundColor: AppColors.surfaceCard,
+          foregroundColor: AppColors.inkPrimary,
           disabledBackgroundColor: AppColors.surfaceWarm,
           disabledForegroundColor: AppColors.inkSecondary,
           elevation: 0,

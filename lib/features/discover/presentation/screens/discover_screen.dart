@@ -1,4 +1,4 @@
-// [KEŞFET EKRANI] — Pinterest tarzı onaylı kombin akışı, beğenme ve kaydetme.
+// P-4.3 / P-0.2 · [KEŞFET EKRANI] — Onaylı kombin akışı, beğenme, Parçaları Gör ve kaydetme.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -8,6 +8,7 @@ import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_error_view.dart';
 import 'package:vardrop/core/widgets/app_loading_view.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
+import 'package:vardrop/core/widgets/pastel_backdrop.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/models/discover_models.dart';
 import 'package:vardrop/features/discover/presentation/widgets/outfit_breakdown_sheet.dart';
@@ -157,8 +158,9 @@ class DiscoverScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Column(
+      body: PastelBackdrop(
+        child: SafeArea(
+          child: Column(
           children: [
             SizedBox(
               height: 44,
@@ -512,6 +514,7 @@ class DiscoverScreen extends StatelessWidget {
                             ),
             ),
           ],
+        ),
         ),
       ),
     );
