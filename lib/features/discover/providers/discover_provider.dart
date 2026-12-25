@@ -26,6 +26,7 @@ class DiscoverProvider extends ChangeNotifier {
   List<PostLikeModel> _likes = const [];
   List<SavedCollectionModel> _collections = const [];
   final Map<String, List<DiscoverPostItemModel>> _breakdownCache = {};
+  final Map<String, List<String>> _collectionPreviewUrls = {};
 
   String? _selectedOccasionId;
 
@@ -36,6 +37,9 @@ class DiscoverProvider extends ChangeNotifier {
   List<PostLikeModel> get likes => _likes;
   List<SavedCollectionModel> get collections => _collections;
   String? get selectedOccasionId => _selectedOccasionId;
+
+  List<String> previewUrlsForCollection(String collectionId) =>
+      _collectionPreviewUrls[collectionId] ?? const [];
 
   List<DiscoverPostModel> get filteredPosts {
     if (_selectedOccasionId == null) return _posts;
@@ -66,6 +70,7 @@ class DiscoverProvider extends ChangeNotifier {
     _likes = const [];
     _collections = const [];
     _breakdownCache.clear();
+    _collectionPreviewUrls.clear();
     _errorMessage = null;
     _selectedOccasionId = null;
     notifyListeners();
@@ -89,6 +94,7 @@ class DiscoverProvider extends ChangeNotifier {
       _likes = results[1] as List<PostLikeModel>;
       _collections = results[2] as List<SavedCollectionModel>;
       _errorMessage = null;
+      _prefetchCollectionPreviews(uid);
     } catch (e) {
       _errorMessage = ErrorMapper.toTurkishMessage(e);
     } finally {
@@ -202,15 +208,45 @@ class DiscoverProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> _prefetchCollectionPreviews(String uid) async {
+    if (!_firebaseReady || _repository == null) return;
+    final nonEmpty = _collections.where((c) => c.itemCount > 0).toList();
+    if (nonEmpty.isEmpty) return;
+
+    await Future.wait(
+      nonEmpty.map((col) async {
+        try {
+          final items = await _repository.fetchCollectionItems(
+            collectionId: col.id,
+            userId: uid,
+          );
+          _collectionPreviewUrls[col.id] = items
+              .map((i) => i.previewImageUrl)
+              .where((u) => u.trim().isNotEmpty)
+              .take(4)
+              .toList();
+        } catch (_) {}
+      }),
+    );
+    notifyListeners();
+  }
+
   Future<List<SavedCollectionItemModel>> fetchCollectionItems(
     String collectionId,
   ) async {
     final uid = _activeUserId;
     if (uid == null || !_firebaseReady || _repository == null) return const [];
-    return _repository.fetchCollectionItems(
+    final items = await _repository.fetchCollectionItems(
       collectionId: collectionId,
       userId: uid,
     );
+    _collectionPreviewUrls[collectionId] = items
+        .map((i) => i.previewImageUrl)
+        .where((u) => u.trim().isNotEmpty)
+        .take(4)
+        .toList();
+    notifyListeners();
+    return items;
   }
 
   Future<bool> saveToCollection({
@@ -245,6 +281,14 @@ class DiscoverProvider extends ChangeNotifier {
                 : c,
           )
           .toList();
+
+      if (previewImageUrl.trim().isNotEmpty) {
+        final prev = List<String>.from(
+          _collectionPreviewUrls[collection.id] ?? const [],
+        );
+        prev.insert(0, previewImageUrl);
+        _collectionPreviewUrls[collection.id] = prev.take(4).toList();
+      }
 
       if (targetType == 'discover_post') {
         _posts = _posts

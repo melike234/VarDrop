@@ -152,7 +152,7 @@ class DiscoverScreen extends StatelessWidget {
               onPressed: () => context.push('/collections'),
               icon: const Icon(Icons.bookmarks_outlined, size: 16),
               label: const Text(
-                'Klasörlerim',
+                'Kaydedilenler',
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
               ),
             ),

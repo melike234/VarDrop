@@ -5,10 +5,11 @@ import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/pastel_backdrop.dart';
 import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/dress_me_tab.dart';
+import 'package:vardrop/features/outfits/presentation/widgets/saved_outfits_tab.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/today_suggestion_tab.dart';
 
 /// Sade `Kombinler` ana ekranı:
-/// `Gidilecek Yere Göre` | `Beni Giydir` | `Takvim` + üstte Stil Asistanı kısayolu.
+/// `Kayıtlılar` | `Öneri` | `Beni Giydir` | `Takvim` + üstte Stil Asistanı kısayolu.
 class StudioScreen extends StatefulWidget {
   const StudioScreen({super.key});
 
@@ -23,7 +24,7 @@ class _StudioScreenState extends State<StudioScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
   }
 
   @override
@@ -70,15 +71,17 @@ class _StudioScreenState extends State<StudioScreen>
           indicatorColor: AppColors.brandForest,
           indicatorWeight: 2,
           dividerColor: AppColors.borderHairline,
+          labelPadding: const EdgeInsets.symmetric(horizontal: 6),
           labelStyle: const TextStyle(
-            fontSize: 12.5,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
           ),
           unselectedLabelStyle: const TextStyle(
-            fontSize: 12.5,
+            fontSize: 12,
             fontWeight: FontWeight.w500,
           ),
           tabs: const [
+            Tab(text: 'Kayıtlılar'),
             Tab(text: 'Öneri'),
             Tab(text: 'Beni Giydir'),
             Tab(text: 'Takvim'),
@@ -88,10 +91,13 @@ class _StudioScreenState extends State<StudioScreen>
       body: PastelBackdrop(
         child: TabBarView(
           controller: _tabController,
-          children: const [
-            TodaySuggestionTab(),
-            DressMeTab(),
-            CalendarScreen(embedded: true),
+          children: [
+            SavedOutfitsTab(
+              onSwitchToDressMe: () => _tabController.animateTo(2),
+            ),
+            const TodaySuggestionTab(),
+            const DressMeTab(),
+            const CalendarScreen(embedded: true),
           ],
         ),
       ),

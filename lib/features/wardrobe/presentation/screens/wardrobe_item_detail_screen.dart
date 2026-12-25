@@ -270,7 +270,7 @@ class WardrobeItemDetailScreen extends StatelessWidget {
                   previewImageUrl: item.imageUrl,
                 ),
                 icon: const Icon(Icons.bookmark_add_outlined, size: 19),
-                label: const Text('Klasöre / Valize Kaydet'),
+                label: const Text('Klasöre Kaydet'),
               ),
               const SizedBox(height: 10),
               OutlinedButton.icon(

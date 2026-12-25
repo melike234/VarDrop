@@ -56,7 +56,6 @@ class SaveToCollectionSheet extends StatefulWidget {
 class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
   bool _creatingNew = false;
   final _nameCtrl = TextEditingController();
-  String _newType = 'lookbook';
 
   @override
   void dispose() {
@@ -70,7 +69,7 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
 
     final created = await provider.createCollection(
       name: name,
-      collectionType: _newType,
+      collectionType: 'lookbook',
     );
     if (!mounted || created == null) return;
 
@@ -123,7 +122,7 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Klasöre veya Valize Kaydet',
+                  'Klasöre Kaydet',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 TextButton.icon(
@@ -141,49 +140,8 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
               TextField(
                 controller: _nameCtrl,
                 decoration: const InputDecoration(
-                  hintText: 'Örn. Ofis Kombinlerim veya Antalya Valizi',
+                  hintText: 'Örn. Ofis İlhamları, Yaz Kombinleri',
                 ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: ChoiceChip(
-                      label: const Text('Kombin Klasörü'),
-                      selected: _newType == 'lookbook',
-                      showCheckmark: false,
-                      selectedColor: AppColors.inkPrimary,
-                      backgroundColor: AppColors.surfaceTile,
-                      labelStyle: TextStyle(
-                        fontSize: 12,
-                        color: _newType == 'lookbook'
-                            ? AppColors.background
-                            : AppColors.inkPrimary,
-                      ),
-                      shape: const StadiumBorder(side: BorderSide.none),
-                      onSelected: (_) => setState(() => _newType = 'lookbook'),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: ChoiceChip(
-                      label: const Text('Valiz / Seyahat'),
-                      selected: _newType == 'packing_list',
-                      showCheckmark: false,
-                      selectedColor: AppColors.inkPrimary,
-                      backgroundColor: AppColors.surfaceTile,
-                      labelStyle: TextStyle(
-                        fontSize: 12,
-                        color: _newType == 'packing_list'
-                            ? AppColors.background
-                            : AppColors.inkPrimary,
-                      ),
-                      shape: const StadiumBorder(side: BorderSide.none),
-                      onSelected: (_) =>
-                          setState(() => _newType = 'packing_list'),
-                    ),
-                  ),
-                ],
               ),
               const SizedBox(height: 12),
               ElevatedButton(
@@ -195,7 +153,7 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
             ] else if (collections.isEmpty) ...[
               const SizedBox(height: 14),
               Text(
-                'Henüz bir klasör veya valiz listen yok. Yeni bir tane oluşturarak başlayabilirsin.',
+                'Henüz bir klasörün yok. Yeni bir klasör oluşturarak kaydedebilirsin.',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: AppColors.inkSecondary,
                     ),
@@ -203,7 +161,7 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
               const SizedBox(height: 14),
               ElevatedButton(
                 onPressed: () => setState(() => _creatingNew = true),
-                child: const Text('+ İlk Klasörünü / Valizini Oluştur'),
+                child: const Text('+ İlk Klasörünü Oluştur'),
               ),
             ] else ...[
               const SizedBox(height: 10),
@@ -239,7 +197,7 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
                         ),
                       ),
                       subtitle: Text(
-                        '${col.isPackingList ? 'Valiz Listesi' : 'Klasör'} · ${col.itemCount} öğe',
+                        '${col.itemCount} öğe',
                         style: const TextStyle(fontSize: 12),
                       ),
                       trailing: const Icon(Icons.add_circle_outline_rounded),

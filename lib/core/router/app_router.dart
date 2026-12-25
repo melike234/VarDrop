@@ -155,9 +155,7 @@ class AppRouter {
         ),
         GoRoute(
           path: '/collections',
-          builder: (context, state) => CollectionsScreen(
-            packingOnly: state.uri.queryParameters['mode'] == 'packing',
-          ),
+          builder: (context, state) => const CollectionsScreen(),
         ),
         GoRoute(
           path: '/wardrobe/new',

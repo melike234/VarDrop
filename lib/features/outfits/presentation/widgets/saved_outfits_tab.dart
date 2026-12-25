@@ -3,13 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
-import 'package:vardrop/core/widgets/app_network_image.dart';
 import 'package:vardrop/features/discover/presentation/widgets/save_to_collection_sheet.dart';
 import 'package:vardrop/features/outfits/models/outfit_model.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/manual_outfit_picker_sheet.dart';
+import 'package:vardrop/features/outfits/presentation/widgets/outfit_collage_preview.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
+import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
+import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
 /// Stüdyo > Kombinlerim sekmesi (Kayıtlı/Favori kombinleri listeleme ve tek tıkla takvime bağlama).
 class SavedOutfitsTab extends StatelessWidget {
@@ -81,6 +83,7 @@ class SavedOutfitsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final outfitProv = context.watch<OutfitProvider>();
+    final wardrobe = context.watch<WardrobeProvider>();
     final catalog = context.watch<CatalogProvider>();
     final outfits = outfitProv.outfits;
 
@@ -120,25 +123,38 @@ class SavedOutfitsTab extends StatelessWidget {
               final occName = outfit.occasionId != null
                   ? (catalog.occasionById(outfit.occasionId!)?.name ?? '')
                   : AppSeasons.labelOf(outfit.season);
+              final pieces = outfit.itemIds
+                  .map(wardrobe.findById)
+                  .whereType<WardrobeItemModel>()
+                  .toList();
 
-              return Container(
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceTile,
-                  borderRadius: BorderRadius.circular(18),
+              return GestureDetector(
+                onTap: () => OutfitDetailSheet.show(
+                  context,
+                  outfit: outfit,
+                  onSchedule: () => _pickDateAndSchedule(context, outfit),
                 ),
-                padding: const EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: AppNetworkImage(
-                              imageUrl: outfit.coverImageUrl ?? '',
-                              borderRadius: 14,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceCard,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.borderHairline),
+                  ),
+                  padding: const EdgeInsets.all(8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: Stack(
+                          children: [
+                            Positioned.fill(
+                              child: OutfitCollagePreview(
+                                items: pieces,
+                                fallbackImageUrl: outfit.coverImageUrl,
+                                borderRadius: 10,
+                                padding: 5,
+                              ),
                             ),
-                          ),
                           Positioned(
                             top: 6,
                             right: 6,
@@ -262,6 +278,7 @@ class SavedOutfitsTab extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
               );
             },
           ),

@@ -6,18 +6,15 @@ import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_error_view.dart';
 import 'package:vardrop/core/widgets/app_loading_view.dart';
-import 'package:vardrop/core/widgets/app_network_image.dart';
 import 'package:vardrop/core/widgets/pastel_backdrop.dart';
-import 'package:vardrop/features/discover/providers/discover_provider.dart';
-import 'package:vardrop/features/outfits/presentation/widgets/saved_outfits_tab.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
 import 'package:vardrop/features/wardrobe/presentation/widgets/wardrobe_filter_sheet.dart';
 import 'package:vardrop/features/wardrobe/presentation/widgets/wardrobe_item_card.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
-/// Ekran 4 — Indyx Sade Dijital Gardırop (`Dolabım`):
-/// Üstte `VARDROP` + küçük hava durumu simgesi + `Parçalar | Kombinler | Klasörler`.
+/// Ekran 4 — Sade Dijital Gardırop (`Dolabım`):
+/// Doğrudan arama, çoklu filtre, 3/2 sütunlu kıyafet ızgarası ve katlanabilir Arşivlenenler.
 class WardrobeScreen extends StatefulWidget {
   const WardrobeScreen({super.key});
 
@@ -27,8 +24,7 @@ class WardrobeScreen extends StatefulWidget {
 
 class _WardrobeScreenState extends State<WardrobeScreen> {
   final _searchController = TextEditingController();
-  int _selectedSegment = 0; // 0: Parçalar, 1: Kombinler, 2: Klasörler
-  int _gridColumns = 3; // Indyx varsayılan 3 sütun; tek tıkla 2 sütuna geçer.
+  int _gridColumns = 3; // Varsayılan 3 sütun; tek tıkla 2 sütuna geçer.
   bool _showArchived = false; // Sezon dışı arşivlenen parçaları aç/kapat.
 
   @override
@@ -54,7 +50,6 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   Widget build(BuildContext context) {
     final wardrobe = context.watch<WardrobeProvider>();
     final outfit = context.watch<OutfitProvider>();
-    final discover = context.watch<DiscoverProvider>();
     final catalog = context.watch<CatalogProvider>();
 
     final items = wardrobe.filteredActiveItems;
@@ -176,57 +171,11 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               ),
             ),
 
-            // Indyx 3'lü Üst Sekme Çubuğu: Parçalar | Kombinler | Klasörler
-            Container(
-              decoration: const BoxDecoration(
-                border: Border(
-                  top: BorderSide(color: AppColors.borderHairline),
-                  bottom: BorderSide(color: AppColors.borderHairline),
-                ),
-              ),
-              child: Row(
-                children: [
-                  _SegmentTab(
-                    title: 'PARÇALAR',
-                    count: wardrobe.activeItems.length,
-                    selected: _selectedSegment == 0,
-                    onTap: () => setState(() => _selectedSegment = 0),
-                  ),
-                  Container(
-                    width: 1,
-                    height: 44,
-                    color: AppColors.borderHairline,
-                  ),
-                  _SegmentTab(
-                    title: 'KOMBİNLER',
-                    count: outfit.outfits.length,
-                    selected: _selectedSegment == 1,
-                    onTap: () => setState(() => _selectedSegment = 1),
-                  ),
-                  Container(
-                    width: 1,
-                    height: 44,
-                    color: AppColors.borderHairline,
-                  ),
-                  _SegmentTab(
-                    title: 'KLASÖRLER',
-                    count: discover.collections.length,
-                    selected: _selectedSegment == 2,
-                    onTap: () => setState(() => _selectedSegment = 2),
-                  ),
-                ],
-              ),
-            ),
+            const Divider(height: 1),
 
-            // İçerik Alanı
+            // İçerik Alanı — Doğrudan kıyafet ızgarası
             Expanded(
-              child: _selectedSegment == 0
-                  ? _buildItemsTab(wardrobe, catalog, items)
-                  : _selectedSegment == 1
-                      ? SavedOutfitsTab(
-                          onSwitchToDressMe: () => context.go('/studio'),
-                        )
-                      : _buildCollectionsPreviewTab(discover),
+              child: _buildItemsTab(wardrobe, catalog, items),
             ),
           ],
         ),
@@ -460,93 +409,6 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       ),
     );
   }
-
-  Widget _buildCollectionsPreviewTab(DiscoverProvider discover) {
-    final collections = discover.collections;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 90),
-      children: [
-        OutlinedButton.icon(
-          onPressed: () => context.push('/collections'),
-          icon: const Icon(Icons.bookmarks_outlined, size: 18),
-          label: const Text('Tüm Klasörlerim, Bavul Listeleri & Beğendiklerim'),
-        ),
-        const SizedBox(height: 14),
-        if (collections.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: 40),
-            child: AppEmptyView(
-              icon: Icons.folder_open_outlined,
-              title: 'Henüz klasör yok',
-              subtitle:
-                  'Beğendiğin kombinleri veya kıyafetlerini klasörlerde toplayabilirsin.',
-            ),
-          )
-        else
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: collections.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 0.9,
-            ),
-            itemBuilder: (context, index) {
-              final col = collections[index];
-              return GestureDetector(
-                onTap: () => context.push('/collections'),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceCard,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.borderHairline),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: AppNetworkImage(
-                          imageUrl: col.coverImageUrl ?? '',
-                          borderRadius: 0,
-                          fallbackIcon: col.isPackingList
-                              ? Icons.luggage_outlined
-                              : Icons.folder_outlined,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              col.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '${col.itemCount} öğe · ${col.isPackingList ? 'Bavul' : 'Klasör'}',
-                              style: Theme.of(context).textTheme.labelMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-      ],
-    );
-  }
 }
 
 class _HeaderCircleButton extends StatelessWidget {
@@ -616,61 +478,6 @@ class _SquareIconButton extends StatelessWidget {
             icon,
             size: 19,
             color: isActive ? AppColors.surfaceCard : AppColors.inkPrimary,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SegmentTab extends StatelessWidget {
-  const _SegmentTab({
-    required this.title,
-    required this.count,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String title;
-  final int count;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          height: 44,
-          color: selected ? AppColors.brandSandSoft : AppColors.background,
-          alignment: Alignment.center,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  letterSpacing: 0.6,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected
-                      ? AppColors.inkPrimary
-                      : AppColors.inkSecondary,
-                ),
-              ),
-              Text(
-                '($count)',
-                style: TextStyle(
-                  fontSize: 10.5,
-                  color: selected
-                      ? AppColors.inkPrimary
-                      : AppColors.inkSecondary,
-                ),
-              ),
-            ],
           ),
         ),
       ),

@@ -1,6 +1,5 @@
 // [KOMBİN TAKVİMİ EKRANI] — 7 günlük hızlı şerit ve aylık kombin planlayıcı.
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
@@ -8,7 +7,9 @@ import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
 import 'package:vardrop/features/outfits/models/outfit_schedule_model.dart';
 import 'package:vardrop/features/outfits/presentation/widgets/manual_outfit_picker_sheet.dart';
+import 'package:vardrop/features/outfits/presentation/widgets/outfit_collage_preview.dart';
 import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
+import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
@@ -241,11 +242,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ),
               actions: [
                 IconButton(
-                  tooltip: 'Valiz Listelerim',
-                  onPressed: () => context.push('/collections?mode=packing'),
-                  icon: const Icon(Icons.luggage_outlined),
-                ),
-                IconButton(
                   tooltip: _showMonthlyGrid ? 'Haftalık Görünüm' : 'Aylık Takvim',
                   onPressed: () =>
                       setState(() => _showMonthlyGrid = !_showMonthlyGrid),
@@ -271,15 +267,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const Spacer(),
-                    TextButton.icon(
-                      onPressed: () =>
-                          context.push('/collections?mode=packing'),
-                      icon: const Icon(Icons.luggage_outlined, size: 17),
-                      label: const Text(
-                        'Valizler',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                    ),
                     IconButton(
                       tooltip:
                           _showMonthlyGrid ? 'Haftalık Görünüm' : 'Aylık Takvim',
@@ -505,22 +492,35 @@ class _CalendarScreenState extends State<CalendarScreen> {
     OutfitScheduleModel schedule,
     OutfitProvider outfitProv,
   ) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceTile,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 84,
-            height: 84,
-            child: AppNetworkImage(
-              imageUrl: schedule.coverImageUrl ?? '',
-              borderRadius: 14,
+    final linkedOutfit = outfitProv.findOutfitById(schedule.outfitId);
+    final wardrobe = context.watch<WardrobeProvider>();
+    final pieces = (linkedOutfit?.itemIds ?? const <String>[])
+        .map(wardrobe.findById)
+        .whereType<WardrobeItemModel>()
+        .toList();
+
+    return GestureDetector(
+      onTap: linkedOutfit == null
+          ? null
+          : () => OutfitDetailSheet.show(context, outfit: linkedOutfit),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceTile,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 84,
+              height: 84,
+              child: OutfitCollagePreview(
+                items: pieces,
+                fallbackImageUrl: schedule.coverImageUrl,
+                borderRadius: 14,
+                padding: 4,
+              ),
             ),
-          ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -591,6 +591,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 }
