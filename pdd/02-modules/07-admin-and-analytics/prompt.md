@@ -1,22 +1,28 @@
 # Modül 7 — Uygulama Promptu (`07-admin-and-analytics/prompt.md`)
 
-## Görev
+**Amaç:** Gardırop İstatistikleri (*Cost-Per-Wear*, kullanım oranı, halka grafik), Profil & Bildirim Merkezi ve Admin Rol/Katalog Yönetim Panelini geliştirmek.
 
-`pdd/00-master-prompt.md`, `pdd/01-core/*` ve bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md` dokümanlarına bire bir uyarak **Modül 7 (Whering Gardırop İstatistikleri, Profil & Bildirim Merkezi ve Admin Paneli)** modülünü uygula.
+**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
-## Üretilecek Dosyalar
+## Promptlar
 
-1. `lib/features/admin_analytics/models/notification_model.dart`
-2. `lib/features/admin_analytics/models/analytics_summary.dart`
-3. `lib/features/admin_analytics/data/admin_analytics_repository.dart`
-4. `lib/features/admin_analytics/providers/admin_analytics_provider.dart`
-5. `lib/features/admin_analytics/presentation/screens/analytics_screen.dart`
-6. `lib/features/admin_analytics/presentation/screens/profile_notifications_screen.dart`
-7. `lib/features/admin_analytics/presentation/screens/admin_panel_screen.dart`
-8. `test/analytics_summary_test.dart`
+### P-7.1 – Bildirim, Analitik Özet Modelleri ve Admin/Analitik Deposu
+`NotificationModel`, `WardrobeAnalyticsSummary` (kullanım oranı, toplam dolap değeri, ortalama CPW, en çok giyilen 3 parça ve hiç giyilmeyenler), `AdminAnalyticsRepository` ve `AdminAnalyticsProvider` sınıflarını oluştur.
+
+### P-7.2 – Gardırop İstatistikleri ve Profil/Bildirim Ekranları
+`AnalyticsScreen` (`fl_chart` halka grafik, `Space Mono` metrikler) ve `ProfileNotificationsScreen` (`PastelBackdrop` üzerinde Bildirimler + Profil/Şehir/Stil ayarları) ekranlarını geliştir.
+
+### P-7.3 – Admin Paneli ve Analitik Birim Testleri
+`AdminPanelScreen` (kullanıcı rol/aktiflik yönetimi, katalog CRUD, tek tıkla katalog/örnek Keşfet yükleyici, canlı sistem özeti) ve `test/analytics_summary_test.dart` testlerini uygula.
 
 ## Kabul Kriterleri
 
-- [ ] `flutter analyze` 0 hata ile geçer.
-- [ ] `WardrobeAnalyticsSummary` (kullanım oranı, toplam değer, ortalama CPW, en çok/hiç giyilmeyenler) birim testleri `flutter test` ile geçer.
-- [ ] Bildirim okuma/işaretleme, profil/şehir güncelleme ve Admin rol/katalog yönetimi canlı Firestore ile çalışır.
+- [x] **AC-7.1** `flutter analyze` 0 hata ile geçer.
+- [x] **AC-7.2** `WardrobeAnalyticsSummary` birim testleri (`test/analytics_summary_test.dart`) `flutter test` ile geçer.
+- [x] **AC-7.3** Bildirim okuma/işaretleme, profil/şehir güncelleme ve Admin rol/katalog yönetimi canlı Firestore ile çalışır.
+
+## Kapsam Dışı
+- PDF/Excel rapor dışa aktarma.
+
+## Çıktılar
+`lib/features/admin_analytics/*`, `test/analytics_summary_test.dart`

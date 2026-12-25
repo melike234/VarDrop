@@ -1,37 +1,41 @@
 # 05 — UI/UX Tasarım Sistemi ve Ekran Standartları (Design System)
 
-Bu doküman, **VarDrop** uygulamasının **`whering.co`** ve **Google Play (`com.whering.app`)** resmi mobil ekranlarından çıkarılan **Whering bire bir tasarım dilini**, renk token'larını, tipografi hiyerarşisini, 5'li alt navigasyonunu, bileşen kurallarını, zorunlu **Loading / Error / Empty** durumlarını ve responsive standartlarını tanımlar. Tüm ekranlar **%100 Türkçe** arayüzle bu tasarım sistemine uyar.
+Bu doküman, **VarDrop** uygulamasının **Pastel Rose & Creme Editoryal** tasarım dilini, merkezi renk token'larını (`lib/core/theme/app_theme.dart`), zarif pastel arka plan desenini (`PastelBackdrop`), tipografi hiyerarşisini, 4'lü alt navigasyonunu, zorunlu **Loading / Error / Empty** durumlarını ve responsive standartlarını tanımlar. Tüm ekranlar **%100 Türkçe** arayüzle bu tasarım sistemine uyar.
 
 ---
 
-## 1. Tasarım Dili: Whering Bire Bir Dijital Gardırop & Stil Stüdyosu
+## 1. Tasarım Dili: Pastel Rose & Creme Editoryal Stüdyo
 
-Kıyafet fotoğraflarının ön plana çıkması için arayüz **saf beyaz zemin, çerçevesiz `#F5F5F5` stüdyo kutuları, keskin kömür siyahı tipografi** ve Whering'in imzası olan **canlı Lime + Lavanta + Mavi** işlevsel vurguları üzerine kurulur:
-- **Çerçevesiz 2 Sütunlu Stüdyo Kutuları:** Dolabım ekranında kıyafet kartları kalın kenarlıklar yerine `#F5F5F5` geniş 2 sütunlu kare kutular içinde sergilenir.
-- **Sıfır Emoji, Net İkonografi:** Arayüzde emoji kullanılmaz; ince çizgili vektör ikonlar (Material Symbols / Lucide tarzı) kullanılır.
-- **Esnek Merkezi Token Yapısı:** Tüm renkler `lib/core/theme/app_theme.dart` üzerinden tek merkezden yönetilir; istenirse tek yerden kolayca güncellenebilir.
-- **5 İkonlu Alt Navigasyon:** `Keşfet · Takvim · Stil · Stüdyo · Dolabım` (Dolabım aktifken `#00AEFF` mavi).
+Kıyafet fotoğraflarının temiz ve ferah görünmesi için arayüz **inci krem zemin, saf beyaz kartlar, yumuşak erik-kakao tipografi, pastel gül vurgular** ve düz görünümü kıran **düşük kontrastlı butik arka plan deseni** üzerine kurulur:
+- **Ferah 3/2 Sütunlu Gardırop Izgarası:** `Dolabım` ekranında kıyafet kartları varsayılan 3 sütunlu (tek dokunuşla 2 sütunlu) saf beyaz kartlar ve ince pastel gül-krem kenarlıklarla sergilenir.
+- **Zarif Pastel Arka Plan Dokusu (`PastelBackdrop`):** Ana ekranlarda (`Dolabım`, `Kombinler`, `Keşfet`, `Profil`, `Giriş`) inci krem → pudra gül → şampanya geçişli zemin, yumuşak köşe suluboya haleleri (`#F7CBD6`, `#F6E2D6`, `#E9DEF4`) ve düşük opaklıklı (%10–16) art-deco kemer + inci nokta + 4 köşeli yıldız çizgi motifi yer alır.
+- **Sıfır Emoji, İnce Vektör İkonografi:** Arayüzde emoji kullanılmaz; ince çizgili Material Rounded/Outlined vektör ikonlar kullanılır.
+- **Esnek Merkezi Token Yapısı:** Tüm renkler `lib/core/theme/app_theme.dart` (`AppColors`) üzerinden tek merkezden yönetilir.
+- **4 İkonlu Alt Navigasyon (`WheringBottomNav`):** `Dolabım · Kombinler · Keşfet · Profil` — aktif sekme ikonu animasyonlu yumuşak pudra pembe hap (`#FCE6EB`) içinde vurgulanır.
 
 ---
 
-## 2. Renk Paleti (Whering Bire Bir — Material 3 Light Theme)
+## 2. Renk Paleti (Pastel Rose & Creme — Material 3 Light Theme)
 
-| Token | Hex Kodu | Kullanım Yeri |
+| Token (`AppColors`) | Hex Kodu | Kullanım Yeri |
 |---|---|---|
-| `background` | `#FFFFFF` | Ana sayfa arka planı, kart içleri, Bottom Sheet'ler |
-| `surfaceTile` | `#F5F5F5` | Gardırop kıyafet kutuları ve görsel alanları (çerçevesiz stüdyo grisi) |
-| `inkPrimary` | `#242424` | Ana metinler, koyu filtre butonları, zar (`Karıştır`) butonu, koyu açılış kartları |
-| `inkSecondary` | `#6E6E77` | Alt başlıklar, `@kullaniciadi`, tarih ve ikincil açıklamalar |
-| `brandLime` | `#C8FF00` | Ana aksiyon butonları (`Kaydet`, `Takvime Ekle`, `Takip Et`), aktif takvim günü, `X kez giyildi` rozetleri |
-| `brandLavender` | `#A891EA` | Splash, Profil ve `İstatistiklerim` üst başlık şeritleri (açık ton `#E3D8FF`), vurgu kartları |
-| `actionBlue` | `#00AEFF` | Dolabım `+` yuvarlak FAB, aktif Dolabım sekmesi, istatistik açılır başlığı |
-| `actionIndigo` | `#5E548E` | İkincil butonlar (`Klasöre Ekle`, `Başka Öner`) |
-| `borderHairline` | `#EAEAEA` | İnce 1px ayırıcılar ve alt menü çizgisi |
-| `like` | `#E11D48` | Beğeni/favori kalp ikonu |
-| `success` | `#15803D` | Başarılı işlem & **"Dolabında benzeri var"** rozeti (`#DCFCE7` zemin) |
-| `warning` | `#D97706` | Onay bekleyen gönderi (`pending`) ve uyarılar |
-| `error` | `#DC2626` | Hata mesajları, silme ve şikayet aksiyonları |
-| `chartColors` | `#F28C38`, `#C8FF00`, `#F46AC2`, `#00B4F0`, `#A891EA` | Kullanım çubuğu ve gardırop dağılım grafikleri |
+| `background` | `#FFFBF8` | Ana sayfa inci krem taban rengi ve alt menü zemini |
+| `surfaceCard` / `surfaceTile` | `#FFFFFF` | Kart içleri, kıyafet kutuları, form alanları, Bottom Sheet öğeleri |
+| `surfaceWarm` | `#FDEFF2` | Yumuşak pudra-gül ikincil yüzey, shimmer tabanı ve devre dışı butonlar |
+| `inkPrimary` | `#462E35` | Ana metinler, başlıklar, pastel gül buton üzeri yüksek kontrastlı metin/ikonlar |
+| `inkSecondary` | `#8F727A` | Alt başlıklar, ipucu metinleri, pasif sekmeler ve ikincil açıklamalar |
+| `brandForest` *(ana marka)* | `#F0AAB9` | Ana aksiyon butonları (`İlk Parçanı Ekle`, `Kaydet`), Dolabım `+` FAB, aktif sekme göstergesi |
+| `brandSand` | `#F4CCD6` | İkincil pastel toz gül vurgular ve ince çerçeveler |
+| `brandSandSoft` / `brandLime` | `#FCE6EB` | Aktif alt menü hapı, seçili `PARÇALAR` üst sekmesi, `X kez giyildi` rozetleri |
+| `brandLavender` | `#DCC9EC` | Yumuşak lila sisi grafik/ikincil vurgular |
+| `brandLavenderSoft` | `#F4ECFA` | Profil/Keşfet avatar ve yumuşak vurgu rozeti zemini |
+| `actionIndigo` | `#D9879C` | Metin linkleri (`Kayıt Ol`) ve derinleştirilmiş gül ikincil aksiyonlar |
+| `borderHairline` | `#F1E0E4` | İnce 1px kart kenarlıkları, ayırıcılar ve alt menü üst çizgisi |
+| `like` | `#EB7D99` | Beğeni/favori kalp ikonu |
+| `success` / `successSoft` | `#569E7E` / `#EAF6F0` | Başarılı işlem & **"Dolabında benzeri var"** rozeti |
+| `warning` | `#D79B5E` | Onay bekleyen gönderi (`pending`) ve uyarılar |
+| `error` / `errorSoft` | `#D86C78` / `#FCEEEF` | Hata mesajları, silme ve şikayet aksiyonları |
+| `chartPalette` | `#F0AAB9`, `#DCC9EC`, `#F5C9AE`, `#B8DAC8`, `#D9879C`, `#E3CBD0` | Kullanım çubuğu ve gardırop dağılım grafikleri |
 
 ---
 
@@ -40,18 +44,18 @@ Kıyafet fotoğraflarının ön plana çıkması için arayüz **saf beyaz zemin
 ### Tipografi Hiyerarşisi
 | Rol | Font | Boyut / Kalınlık | Kullanım |
 |---|---|---|---|
-| `displaySerif` | `Fraunces` | `28–36sp` / Regular (400) | Açılış/Giriş ekranı ve editoryal başlık vurguları *(Whering Recoleta karşılığı)* |
-| `headlineMedium` | `Manrope` | `22sp` / Bold (700) | Ekran ana başlıkları (*Dolabım*, *Keşfet*, *Stüdyo*) |
-| `titleMedium` | `Manrope` | `16sp` / SemiBold (600) | Bölüm başlıkları, Bottom Sheet başlıkları |
+| `displaySerif` | `Fraunces` | `22–34sp` / Regular–Medium | `VARDROP` marka başlığı, `Kombinler`/`Keşfet` üst başlıkları |
+| `headlineMedium` | `Manrope` | `21sp` / Bold (700) | Ekran ana başlıkları |
+| `titleMedium` | `Manrope` | `15.5sp` / SemiBold (600) | Bölüm başlıkları, Bottom Sheet ve boş durum başlıkları |
 | `bodyLarge` | `Manrope` | `15sp` / Medium (500) | Kart başlıkları, buton metinleri |
 | `bodyMedium` | `Manrope` | `14sp` / Regular (400) | Açıklamalar, form metinleri |
 | `labelMedium` | `Manrope` | `12sp` / Medium (500) | Filtre çipleri, kategori/renk etiketleri |
-| `telemetryMono` | `Space Mono` | `12–16sp` / Regular (400) | Giyilme sayısı (`44 kez`), `₺45 / giyim`, oranlar (`%65`), tarihler (`20/03/26`) |
+| `telemetryMono` | `Space Mono` | `12.5–16sp` / Regular (400) | Giyilme sayısı (`44 kez`), `₺45 / giyim`, oranlar (`%65`), tarihler |
 
-### Boşluk ve Köşe Yuvarlaklığı (8px Sistemi)
-- **Sayfa Kenar Boşluğu:** `16dp`
-- **Bölümler Arası Boşluk:** `20dp` — **Izgara Boşluğu:** `12dp`
-- **Köşe Yuvarlaklıkları:** Stüdyo kutuları `16dp`, Buton ve Form Alanları `14dp`, Hap Butonlar/Çipler `999dp` (pill), Bottom Sheet üst köşeleri `24dp`.
+### Boşluk, Derinlik ve Köşe Yuvarlaklığı
+- **Sayfa Kenar Boşluğu:** `16dp` · **Izgara Boşluğu:** `10–12dp`
+- **Köşe Yuvarlaklıkları:** Kartlar `14–16dp`, Buton ve Form Alanları `12–14dp`, FAB `16dp` (yarı saydam inci kenarlıklı), Hap Butonlar/Çipler `999dp`, Bottom Sheet üst köşeleri `20–24dp`.
+- **Yumuşak Derinlik:** Boş durum simgesi pastel gradyan halka + yumuşak gül gölgesi (`alpha: 0.22`), ana CTA butonları hafif pastel gül gölgesi (`alpha: 0.34`) ile düz görünümden ayrılır.
 
 ---
 
@@ -59,33 +63,31 @@ Kıyafet fotoğraflarının ön plana çıkması için arayüz **saf beyaz zemin
 
 Her veri çeken ekran aşağıdaki 3 ortak widget'ı (`lib/core/widgets/`) kullanmak zorundadır:
 
-1. **Yükleniyor (`AppLoadingView`):** Veri Firestore veya Open-Meteo'dan gelirken ortalanmış yükleme göstergesi ve kısa Türkçe metin (*"Dolabın yükleniyor..."*). Boş beyaz ekran asla gösterilmez.
+1. **Yükleniyor (`AppLoadingView`):** Veri Firestore veya Open-Meteo'dan gelirken ortalanmış yükleme göstergesi ve kısa Türkçe metin (*"Dolabın yükleniyor..."*). Boş ekran gösterilmez.
 2. **Hata (`AppErrorView`):** Bağlantı veya yetki hatasında anlaşılır Türkçe açıklama + **"Tekrar Dene"** butonu.
-3. **Boş Durum (`AppEmptyView`):** Liste boşsa temiz vektör ikon, kısa yönlendirici mesaj ve doğrudan aksiyon butonu (CTA):
-   - Boş gardırop → *"Dolabın henüz boş"* + **"İlk Kıyafetini Ekle"**
+3. **Boş Durum (`AppEmptyView`):** Pastel halka ikon, kısa yönlendirici mesaj ve doğrudan aksiyon butonu (CTA):
+   - Boş gardırop → *"Dolabın henüz boş"* + **"İlk Parçanı Ekle"**
    - Boş klasör/valiz → *"Bu listede henüz kayıt yok"* + **"Parça veya Keşfet Ekle"**
    - Boş takvim günü → *"Bu gün için kombin planlanmadı"* + **"Kombin Planla"**
 4. **İşlem Geri Bildirimi:** Ekleme, düzenleme, silme, beğenme ve klasöre kaydetme işlemlerinde kısa `SnackBar` bildirimi gösterilir; gönderim sürerken buton devre dışı bırakılarak çift kayıt önlenir.
 
 ---
 
-## 5. Özellik Bazlı Bileşen Desenleri (Whering Referanslı)
+## 5. Özellik Bazlı Bileşen Desenleri
 
-- **Dolabım & Profil (`Dolabım`):** Lavanta üst profil bandı, yuvarlak avatar, sağ üstte 3 kısayol (**Klasörlerim/Valizler**, **İstatistiklerim**, **Bildirimler**) + `⋮` menü; 4'lü metrik sekmeleri (`Parçalar | Kombinler | Klasörler | Beğeniler`); yatay yuvarlak kategori çemberleri; katlanabilir **`Arşivlenenler (N)`** satırı; `Ara` + Favori + Filtre satırı; **2 sütunlu** `#F5F5F5` kıyafet ızgarası ve sağ altta `#00AEFF` yuvarlak `+` FAB.
-- **"Bugün Ne Giysem?" (`Stüdyo`):** Üstte Open-Meteo sıcaklık rozeti (`17°C | İstanbul`) + gidilecek yer hap çipleri (`Ofis`, `Okul`, `Davet`, `Spor`, `Günlük`); ortada kaydırılabilir kombin öneri kartları; altta `#C8FF00` **`Kaydet / Takvime Ekle`** + yuvarlak **`👍 / 👎`** geri bildirim butonları.
-- **Dress Me Kombin Stüdyosu (`Stüdyo`):** Solda `#242424` filtre butonu, sağda `#C8FF00` **`Kaydet`**; 3 yatay kaydırılabilir katman şeridi (Üst/Dış Giyim, Alt, Ayakkabı) + sağ üst **Sabitle (Pin)** ikonu; altta katman düzeni seçici ve siyah **Zar (`Karıştır`)** butonu.
-- **Haftalık & Aylık Takvim (`Takvim`):** Üstte hava durumu/tarih + bavul (Valiz) ve takvim görünümü kısayolları; yatay 7 günlük hızlı şerit (aktif gün `#C8FF00` yuvarlatılmış kare) + gidilecek yer etiketi; aylık 7 sütunlu modal ve yan yana `#5E548E` **`Klasöre Ekle`** + `#C8FF00` **`Takvime Ekle`** butonları.
-- **Keşfet, "Parçaları Gör" & Klasörler / Valizler (`Keşfet`):** Whering sosyal kombin kartı, köşede **`Parçaları Gör`** hap butonu (Bottom Sheet'te her parça için **`Dolabında benzeri var`** rozeti + opsiyonel **`Ürüne Git ↗`** linki); **`Kombin Klasörü`** veya **`Valiz / Seyahat`** türünde isimlendirilebilir 2 sütunlu koleksiyonlar.
-- **İstatistiklerim (`İstatistiklerim`):** Lavanta üst şerit altında `Space Mono` metrikler: turuncu kullanım çubuğu, açılır `#00AEFF` **`Dolabımda Neler Var?`** halka grafiği (`fl_chart`), 3'lü **`En Çok Giyilenler`** (`#C8FF00` `X kez giyildi` + **`₺ / giyim` Cost-Per-Wear**) ve *Hiç Giyilmeyenler*.
+- **Dolabım (`WardrobeScreen` — `/wardrobe`):** `PastelBackdrop` üzerinde üstte `VARDROP` serif başlık + küçük hava durumu hapı + 3 yuvarlak kısayol (**İstatistiklerim**, **Stil Asistanı**, **Takvim**); altında 3'lü üst sekme (`PARÇALAR | KOMBİNLER | KLASÖRLER`); arama + 3/2 sütun değiştirici + filtre butonu; katlanabilir `Arşivlenenler (N)` satırı ve sağ altta `#F0AAB9` pastel gül `+` FAB.
+- **Kombinler (`StudioScreen` — `/studio`):** `PastelBackdrop` üzerinde üstte `Kombinler` başlığı + `Stil Asistanı` kısayolu ve 3 sekme: **Gidilecek Yere Göre** (Open-Meteo hava durumu + ortam çipleri + kombin önerisi), **Beni Giydir** (*Dress Me* 3/4 katmanlı kaydırma + Sabitle/Pin + Karıştır), **Takvim** (haftalık 7 günlük şerit + aylık takvim + valiz kısayolu).
+- **Keşfet (`DiscoverScreen` — `/discover`):** `PastelBackdrop` üzerinde ortam filtre çipleri, üstte `Klasörlerim` kısayolu, onaylı sosyal kombin kartları, **`Parçaları Gör`** çekmecesi (*"Dolabımda Benzeri Var mı?"* + opsiyonel **`Ürüne Git ↗`**), beğeni, klasöre/valize kaydetme ve şikayet akışı.
+- **Profil & Bildirimler (`ProfileNotificationsScreen` — `/profile`):** `PastelBackdrop` üzerinde 2 sekme (`Bildirimler` | `Profil & Ayarlar`), şehir/stil etiketi düzenleme, rol bazlı panel kısayolları ve güvenli çıkış.
+- **İstatistiklerim (`AnalyticsScreen` — `/analytics`):** `Space Mono` metrikler, kullanım oranı çubuğu, kategori halka grafiği (`fl_chart`), en çok giyilenler (`X kez giyildi` + `₺ / giyim` Cost-Per-Wear) ve hiç giyilmeyenler.
 
 ---
 
 ## 6. Responsive Tasarım ve Taşma (Overflow) Kuralları
 
-Uygulama hem küçük (360×640) hem büyük (430×932+) ekranlarda **sıfır `RenderFlex overflow`** verecek şekilde kodlanır:
+Uygulama hem küçük (`360×640`) hem büyük (`430×932+`) ekranlarda **sıfır `RenderFlex overflow`** verecek şekilde kodlanır:
 
 1. Tüm form ekranları `SafeArea` + `SingleChildScrollView` ile sarılır (klavye açıldığında taşma olmaz).
 2. Kart başlıkları ve satır metinleri her zaman `Expanded` / `Flexible` içinde `maxLines` ve `TextOverflow.ellipsis` kullanır.
-3. Filtre çipleri ve kategori çemberleri yatay `ListView` veya `Wrap` bileşeniyle yerleştirilir; sabit genişlikli kırılgan düzenler kullanılmaz.
-4. Görseller sabit oranlı (`AspectRatio`) ve `CachedNetworkImage` ile yüklenir; kırık link veya yavaş ağda zarif bir placeholder/hata ikonu gösterilir.
-5. `RoleGuard` ile korunan rol panelleri Profil `⋮` menüsünde aktif rol rozetiyle (*Üye / Stil Danışmanı / Moderatör / Yönetici*) temizce ayrılır.
+3. Filtre çipleri ve kategori çemberleri yatay `ListView` veya `Wrap` bileşeniyle yerleştirilir.
+4. Görseller sabit oranlı (`AspectRatio`) ve `AppNetworkImage` (`CachedNetworkImage` + pastel shimmer) ile yüklenir; kırık link veya yavaş ağda zarif bir placeholder/hata ikonu gösterilir.

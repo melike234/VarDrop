@@ -2,7 +2,7 @@
 
 **VarDrop**, kullanıcıların kendi gardıroplarını dijital olarak yönetebildiği, anlık hava durumu ve gidilecek yere göre kombin önerileri alabildiği, *Dress Me* katmanlı kaydırma stüdyosuyla kombin oluşturup haftalık/aylık takvime planlayabildiği, Keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği **Flutter & Firebase** tabanlı mobil uygulamadır.
 
-Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmektedir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (Free Tier)** ve hava durumu **Open-Meteo** üzerinden yürütülür. Şu an **Faz 0** (repo kurulumu) ve **Faz 1** (5 çekirdek PDD dokümanı) tamamlanmış, Whering tasarım referansları arşivlenmiştir; Flutter uygulama kodu Faz 2 itibarıyla üretilecektir.
+Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (Free Tier)** ve hava durumu **Open-Meteo** üzerinden yürütülür. Tüm 7 modül (18 ekran), 16 koleksiyonluk `firestore.rules`, Pastel Rose & Creme tasarım sistemi + `PastelBackdrop`, `P-x.y`/`AC-x.y` izlenebilirlik etiketleri ve 25 otomatik test tamamlanmıştır.
 
 ---
 
@@ -32,9 +32,11 @@ vardrop/
     │   ├── 02-architecture-rules.md      # Sade Feature-First mimari, Provider, GoRouter, servisler
     │   ├── 03-database-schema.md         # 16 Cloud Firestore koleksiyonu, ER ilişkileri, indeksler
     │   ├── 04-auth-and-roles.md          # 4 rol (user/stylist/moderator/admin) ve firestore.rules
-    │   └── 05-ui-ux-design-system.md     # Whering tasarım dili, renk/tipografi, 4 durum kuralları
+    │   └── 05-ui-ux-design-system.md     # Pastel Rose & Creme tasarım dili, PastelBackdrop, 4 durum kuralları
+    ├── 02-modules/                       # 7 modülün PDD dosyaları (core/roles/logic/screens/prompt + P-x.y/AC-x.y)
     └── 03-changelog-prompts/             # Revizyon prompt kayıtları
-        └── 001-whering-design-system.md  # Whering tasarım sistemi ve 4 ek özellik revizyonu
+        ├── 001-whering-design-system.md  # İlk Whering tasarım referansı ve 4 ek özellik revizyonu
+        └── 002-pastel-rose-creme-design.md # Pastel Rose & Creme tasarım, PastelBackdrop ve izlenebilirlik revizyonu
 ```
 
 ### Kaynak Sorumluluk Eşlemesi
@@ -53,7 +55,7 @@ vardrop/
 
 ```mermaid
 flowchart LR
-    UI["Flutter UI (18 Ekran, 5'li Alt Menü)"] --> Prov["Provider (ChangeNotifier Durum Yönetimi)"]
+    UI["Flutter UI (18 Ekran, 4'lü Alt Menü, PastelBackdrop)"] --> Prov["Provider (ChangeNotifier Durum Yönetimi)"]
     UI --> Router["GoRouter (Oturum & Rol Korumalı Yönlendirme)"]
     Prov --> Data["Feature Data / Servis Katmanı"]
     Data --> Auth["Firebase Auth"]
@@ -76,9 +78,9 @@ flowchart LR
 - **Bağlam / Gerekçe:** Yalnızca UI'da buton gizlemek gerçek güvenlik sağlamaz; 4 rolün (`user`, `stylist`, `moderator`, `admin`) sunucu tarafında da doğrulanması zorunludur.
 - **Karar:** İstemcide `RoleGuard` + `GoRouter.redirect`, sunucuda ise `firestore.rules` sahiplik, aktiflik, rol yükseltme engeli ve sayaç (±1) koruması birlikte uygulanır.
 
-#### Whering Bire Bir Görsel Kimlik ve Seçici Özellik Kapsamı
-- **Bağlam / Gerekçe:** Gerçek bir moda uygulaması estetiği yakalamak, ancak ücretli ML/ağır canvas karmaşasıyla projeyi şişirmemek.
-- **Karar:** Whering'in (`whering.co` ve Google Play `com.whering.app`) renk token'ları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`), `Manrope + Fraunces + Space Mono` tipografisi, 5'li alt menüsü ve 2 sütunlu Dolabım ızgarası benimsenir. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsama alınır; *AI arka plan silme*, *serbest kolaj canvas'ı* ve *Chrome eklentisi* bilinçli olarak kapsam dışı bırakılır.
+#### Pastel Rose & Creme Editoryal Görsel Kimlik ve Seçici Özellik Kapsamı
+- **Bağlam / Gerekçe:** İlk fazda Whering referans alınarak kurulan akışları daha zarif, ferah ve düz görünümden uzak editoryal bir moda estetiğine taşımak; ancak ücretli ML/ağır canvas karmaşasıyla projeyi şişirmemek.
+- **Karar:** Merkezi **[`AppColors`](lib/core/theme/app_theme.dart#L7)** token'ları **Pastel Rose & Creme** (`#FFFBF8`, `#F0AAB9`, `#FCE6EB`, `#DCC9EC`, `#462E35`), `Manrope + Fraunces + Space Mono` tipografisi, 4 sade alt sekme (`Dolabım · Kombinler · Keşfet · Profil`) ve düşük kontrastlı kemer/inci-yıldız desenli **[`PastelBackdrop`](lib/core/widgets/pastel_backdrop.dart#L8)** olarak standardize edildi. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsamda tutulurken *AI arka plan silme*, *serbest kolaj canvas'ı* ve *Chrome eklentisi* kapsam dışı bırakılır.
 
 ---
 
@@ -130,10 +132,11 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ## 5. Kullanıcı Arayüzü ve Tasarım Rehberi
 
-### Tasarım Sistemi (Whering Referanslı)
-- **Renkler (Merkezi `app_theme.dart` Token'ları):** Saf beyaz zemin (`#FFFFFF`), çerçevesiz stüdyo grisi kıyafet kutuları (`#F5F5F5`), kömür siyahı ana metin/ikonlar (`#242424`), elektrik lime ana aksiyonlar (`#C8FF00`), lavanta başlık/profil bandı (`#A891EA` / `#E3D8FF`), parlak mavi Dolabım `+` FAB (`#00AEFF`) ve indigo ikincil butonlar (`#5E548E`).
+### Tasarım Sistemi (Pastel Rose & Creme Editoryal)
+- **Renkler (Merkezi `app_theme.dart` Token'ları):** İnci krem zemin (`#FFFBF8`), saf beyaz kartlar (`#FFFFFF`), yumuşak pudra-gül yüzey (`#FDEFF2`), yumuşak erik-kakao ana metin (`#462E35`), sıcak gül-taupe ikincil metin (`#8F727A`), pastel gül ana aksiyon/FAB (`#F0AAB9`), toz gül (`#F4CCD6`), pastel pembe rozet/aktif sekme (`#FCE6EB`), lila sisi (`#DCC9EC` / `#F4ECFA`), gül-şeftali grafik vurguları (`#F5C9AE`) ve pastel adaçayı başarı rengi (`#569E7E`).
+- **Arka Plan Dokusu (`PastelBackdrop`):** **[`PastelBackdrop`](lib/core/widgets/pastel_backdrop.dart#L8)** bileşeni inci krem–pudra pembe–şampanya geçişli zemin üzerine düşük kontrastlı suluboya pastel haleler ve ince kemer/inci-yıldız çizgi motifi uygular (`Dolabım`, `Kombinler`, `Keşfet`, `Profil`, `Giriş`).
 - **Tipografi:** `Manrope` (arayüz), `Fraunces` (editoryal serif vurgular), `Space Mono` (istatistik ve maliyet sayaçları).
-- **Navigasyon:** 5 ikonlu alt menü (`Keşfet · Takvim · Stil · Stüdyo · Dolabım`) ve 2 sütunlu ferah Dolabım ızgarası.
+- **Navigasyon:** 4 sade ikonlu alt menü (`Dolabım · Kombinler · Keşfet · Profil`) ve 3/2 sütunlu ferah Dolabım ızgarası.
 - **Zorunlu Durumlar:** Her veri ekranı `AppLoadingView`, `AppErrorView` (*Tekrar Dene*) ve `AppEmptyView` (CTA) durumlarını taşmasız responsive düzenle sunar.
 
 ### Referans Mobil Ekran Hedefleri
@@ -197,21 +200,22 @@ flutter analyze
 flutter test
 ```
 
-- **Doğrulanan Sonuç (`2026-12-22`):**
-  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, 7.6s)
-  - `flutter test`: **22/22 test geçti** (`All tests passed!`)
+- **Doğrulanan Sonuç (`2026-12-25`):**
+  - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`, `7.5s`)
+  - `flutter test`: **25/25 test geçti** (`All tests passed!`)
 
 | Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
 |---|---:|---|
-| **[`test/analytics_summary_test.dart`](test/analytics_summary_test.dart#L1)** | 1 | Kullanım oranı, toplam değer, ort. CPW, en çok/hiç giyilmeyenler hesabı |
-| **[`test/color_harmony_test.dart`](test/color_harmony_test.dart#L1)** | 2 | Renk uyumu çipleri ve farklı katman tamamlayıcı eşleştirme |
-| **[`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart#L1)** | 1 | Stylist gönderilerinin `pending`, Admin gönderilerinin `approved` başlaması (RBAC kontratı) |
-| **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
-| **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` şehir/etiket ayrıştırma |
-| **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
-| **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 4 | Giyim Başına Maliyet (`costPerWear`) hesaplama, arama/marka/kategori/mevsim/ortam/favori filtreleme |
-| **[`test/wardrobe_match_test.dart`](test/wardrobe_match_test.dart#L1)** | 3 | "Dolabımda Benzeri Var mı?" (*exact / similar / none*) eşleştirmesi ve ürün linki kontrolü |
-| **[`test/widget_test.dart`](test/widget_test.dart#L1)** | 1 | Oturumsuz kullanıcının Türkçe `LoginScreen` ekranına yönlendirilmesi |
+| **[`test/analytics_summary_test.dart`](test/analytics_summary_test.dart#L1)** | 1 | `AC-7.2` — Kullanım oranı, toplam değer, ort. CPW, en çok/hiç giyilmeyenler hesabı |
+| **[`test/color_harmony_test.dart`](test/color_harmony_test.dart#L1)** | 2 | `AC-5.2` — Renk uyumu çipleri ve farklı katman tamamlayıcı eşleştirme |
+| **[`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart#L1)** | 1 | `AC-6.2` — Stylist gönderilerinin `pending`, Admin gönderilerinin `approved` başlaması (RBAC kontratı) |
+| **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | `AC-3.2` — Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
+| **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.1` / `AC-0.2` — Pastel Rose & Creme token'ları, `PastelBackdrop` çizimi ve 4 sekmeli `WheringBottomNav` |
+| **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | `AC-1.2` / `AC-1.3` — Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` ayrıştırma |
+| **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | `AC-1.2` / `AC-1.5` — Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
+| **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 4 | `AC-2.2` — Giyim Başına Maliyet (`costPerWear`) hesaplama, arama/marka/kategori/mevsim/ortam/favori filtreleme |
+| **[`test/wardrobe_match_test.dart`](test/wardrobe_match_test.dart#L1)** | 3 | `AC-4.2` — "Dolabımda Benzeri Var mı?" (*exact / similar / none*) eşleştirmesi ve ürün linki kontrolü |
+| **[`test/widget_test.dart`](test/widget_test.dart#L1)** | 1 | `AC-1.2` / `AC-1.5` — Oturumsuz kullanıcının Türkçe `LoginScreen` ekranına yönlendirilmesi |
 
 ---
 
@@ -220,7 +224,7 @@ flutter test
 Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 1. Giriş yapmamış kullanıcı korumalı rotalara (`/wardrobe`, `/admin`) erişmeye çalışır -> `/login` ekranına yönlendirilir.
 2. `user` rolündeki kullanıcı kendi profil belgesinde rol yükseltme dener -> `firestore.rules` isteği sunucu tarafında reddeder.
-3. 5 alt sekme arası geçiş, klavye açılışı ve 2 sütunlu Dolabım ızgarası -> sıfır `RenderFlex overflow` ile akıcı çalışır.
+3. 4 alt sekme arası geçiş, klavye açılışı ve 3/2 sütunlu Dolabım ızgarası -> sıfır `RenderFlex overflow` ile akıcı çalışır.
 4. Ağ kesikken *"Bugün Ne Giysem?"* açılır -> 8 sn içinde manuel hava durumu seçimine düşer, ekran kilitlenmez.
 
 ---
@@ -241,7 +245,7 @@ Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 ### Android Ağ ve Harici Link İzinleri
 #### Bug: Release/Emülatör Yapısında İnternet İzni ve `url_launcher` Sorgu Eksikliği
 - **Belirti:** Android 11+ cihazlarda *"Parçaları Gör"* çekmecesindeki **"Ürüne Git"** linki açılamayabilir; release derlemesinde Firebase, Open-Meteo ve görseller ağ hatası verebilirdi.
-- **Kök Neden:** `flutter create` varsayılan **`AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml#L1)** dosyasında `INTERNET` izni ve `https`/`http` `<queries>` tanımları eksikti ve uygulama etiketi küçük harf `vardrop` idi.
+- **Kök Neden:** `flutter create` varsayılan **[`AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml#L1)** dosyasında `INTERNET` izni ve `https`/`http` `<queries>` tanımları eksikti ve uygulama etiketi küçük harf `vardrop` idi.
 - **Düzeltme:** `android.permission.INTERNET`, `http`/`https` `ACTION_VIEW` `<queries>` blokları ve `android:label="VarDrop"` eklendi.
 - **Doğrulama:** `flutter analyze` (0 hata), `flutter test` (22/22) ve Android debug APK derlemesi ile doğrulandı.
 

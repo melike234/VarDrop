@@ -1,21 +1,25 @@
 # Modül 5 — Uygulama Promptu (`05-style-assistant/prompt.md`)
 
-## Görev
+**Amaç:** Renk teorisine dayalı Renk Uyumu Motoru (*Color Swatches*), dolaptan tamamlayıcı katman eşleştirme ve Stil Danışmanına Sor (`style_requests`) akışını geliştirmek.
 
-`pdd/00-master-prompt.md`, `pdd/01-core/*` ve bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md` dokümanlarına bire bir uyarak **Modül 5 (Stil Asistanı, Renk Uyumu Motoru ve Stil Danışmanına Sor)** modülünü uygula.
+**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
-## Üretilecek Dosyalar
+## Promptlar
 
-1. `lib/features/style_assistant/models/style_request_model.dart`
-2. `lib/features/style_assistant/data/style_request_repository.dart`
-3. `lib/features/style_assistant/providers/style_assistant_provider.dart`
-4. `lib/features/style_assistant/presentation/screens/style_assistant_screen.dart`
-5. `lib/features/style_assistant/presentation/widgets/color_harmony_tab.dart`
-6. `lib/features/style_assistant/presentation/widgets/style_requests_tab.dart`
-7. `test/color_harmony_test.dart`
+### P-5.1 – Stil Talebi Modeli, Deposu ve Renk Uyumu Motoru
+`StyleRequestModel`, `StyleRequestRepository` ve `StyleAssistantProvider` (`colors.compatibleColorIds` matrisine göre uyumlu renk paleti çipleri ve farklı katman dolap eşleştirme) sınıflarını oluştur.
+
+### P-5.2 – Stil Asistanı Ekranı ve Sekmeleri
+`StyleAssistantScreen`, `ColorHarmonyTab` (tek dokunuşla *"İkiliyi Kombin Yap"*), `StyleRequestsTab` (1 soru + 1 stylist yanıtı) ve `test/color_harmony_test.dart` testlerini uygula.
 
 ## Kabul Kriterleri
 
-- [ ] `flutter analyze` 0 hata ile geçer.
-- [ ] Renk uyumu ve tamamlayıcı katman eşleştirme testleri `flutter test` ile geçer.
-- [ ] `style_requests` oluşturma, listeleme ve açık talebi silme canlı Firestore ile çalışır.
+- [x] **AC-5.1** `flutter analyze` 0 hata ile geçer.
+- [x] **AC-5.2** Renk uyumu çipleri ve farklı katman tamamlayıcı eşleştirme testleri (`test/color_harmony_test.dart`) `flutter test` ile geçer.
+- [x] **AC-5.3** `style_requests` oluşturma, listeleme ve açık talebi silme canlı Firestore ile çalışır.
+
+## Kapsam Dışı
+- Çok mesajlı canlı sohbet (chat) oturumu.
+
+## Çıktılar
+`lib/features/style_assistant/*`, `test/color_harmony_test.dart`

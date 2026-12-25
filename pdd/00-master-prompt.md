@@ -29,7 +29,7 @@ Herhangi bir modülü geliştirirken aşağıdaki sırayı takip et:
 4. **Durum Yönetimi (UI States):** Her veri çeken ekran mutlaka **Loading**, **Error (tekrar dene aksiyonlu)** ve **Empty State** durumlarını ele alır.
 5. **Responsive Tasarım:** Ekranlar farklı telefon boyutlarında taşma (*RenderFlex overflow*) vermeyecek şekilde tasarlanır.
 6. **Modüler İzolasyon:** Bir modül geliştirilirken diğer modüllerin dokümante edilmiş kontratları bozulmaz; ortak bir değişiklik gerekiyorsa önce `pdd/01-core/` güncellenir.
-7. **Doğrulama:** Her modül sonrasında `flutter analyze` hatasız geçmeli ve ilgili modülün kabul kriterleri doğrulanmalıdır.
+7. **İzlenebilirlik ve Doğrulama:** Her modülün `prompt.md` dosyasında **`P-x.y`** prompt kodları ve **`AC-x.y`** kabul kriterleri tanımlanır; üretilen ana kod dosyaları `// P-x.y` başlığı, otomatik testler ise ilgili `AC-x.y` referansıyla bağlanır. Her modül sonrasında `flutter analyze` ve `flutter test` hatasız geçmelidir.
 
 ---
 

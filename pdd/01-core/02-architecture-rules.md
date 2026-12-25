@@ -46,8 +46,9 @@ lib/
 │       ├── app_loading_view.dart     # Standart yükleniyor görünümü
 │       ├── app_error_view.dart       # Hata + "Tekrar Dene" aksiyonlu görünüm
 │       ├── app_empty_view.dart       # Boş durum + CTA aksiyonlu görünüm
-│       ├── app_network_image.dart    # CachedNetworkImage sarmalayıcısı + placeholder
-│       ├── whering_bottom_nav.dart   # 5 ikonlu Whering alt navigasyon çubuğu
+│       ├── app_network_image.dart    # CachedNetworkImage sarmalayıcısı + pastel shimmer
+│       ├── pastel_backdrop.dart      # Pastel Rose & Creme gradyan + ince geometrik arka plan deseni
+│       ├── whering_bottom_nav.dart   # 4 ikonlu pastel hap vurgulu alt navigasyon çubuğu
 │       └── role_guard.dart           # Rol bazlı UI bileşen koruyucusu
 │
 └── features/
@@ -96,13 +97,12 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
    - Oturum yoksa yalnızca `/login` ve `/register` erişilebilirdir; diğer tüm rotalar `/login`'e yönlendirilir.
    - Oturum varsa ancak `onboardingCompleted == false` ise kullanıcı `/onboarding`'e yönlendirilir.
    - Rol gerektiren rotalar (`/stylist`, `/moderator`, `/admin`) aktif kullanıcının rolü yetmiyorsa `/wardrobe` rotasına yönlendirilir.
-3. **Ana Alt Menü (`StatefulShellRoute` — Whering 5 İkonlu Yapı):**
-   - **Keşfet** (`/discover` — Keşfet Akışı, *"Parçaları Gör"*, Klasörler & Beğendiklerim)
-   - **Takvim** (`/calendar` — Haftalık Hızlı Şerit, Aylık Kombin Takvimi & Valiz kısayolu)
-   - **Stil** (`/assistant` — Renk Uyumu Motoru & Stil Danışmanına Sor)
-   - **Stüdyo** (`/studio` — *Dress Me* Swipe Stüdyosu, *"Bugün Ne Giysem?"* & Kayıtlı Kombinler)
-   - **Dolabım** (`/wardrobe` — 2 Sütunlu Dijital Gardırop, Profil, Arşivlenenler, Klasörler/Valizler & İstatistikler)
-   - **Profil Ayarları, İstatistikler, Bildirimler ve Rol Panelleri** (`/profile`, `/analytics`, `/stylist`, `/moderator`, `/admin`) Dolabım üst profil şeridinden erişilir.
+3. **Ana Alt Menü (`StatefulShellRoute` — 4 Sade Sekmeli Yapı):**
+   - **Dolabım** (`/wardrobe` — 3/2 Sütunlu Dijital Gardırop, `Parçalar | Kombinler | Klasörler`, Arşivlenenler; üst çubukta İstatistikler, Stil Asistanı ve Takvim kısayolları)
+   - **Kombinler** (`/studio` — `Gidilecek Yere Göre` hava durumlu öneri, `Beni Giydir` *Dress Me* stüdyosu ve gömülü `Takvim`)
+   - **Keşfet** (`/discover` — Onaylı Keşfet Akışı, *"Parçaları Gör"*, Dolap Eşleştirme, Beğeni, Klasör/Valiz kaydetme & Şikayet)
+   - **Profil** (`/profile` — Bildirim Merkezi, Profil/Şehir/Stil Ayarları ve rol bazlı panel kısayolları)
+   - **İkincil & Rol Rotaları:** `/calendar`, `/assistant`, `/collections`, `/analytics`, `/stylist`, `/moderator`, `/admin` üst bar ve menülerden `context.push` ile açılır.
 
 ---
 
@@ -125,4 +125,5 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
 - **İsimlendirme:** Dosyalar `snake_case.dart`, sınıflar `UpperCamelCase`, değişken/metotlar ve Firestore alan adları `camelCase`.
 - **Koleksiyon Adları:** Firestore koleksiyon adları metin olarak dağıtılmaz; `FirestorePaths` sabitlerinden okunur.
 - **Widget Bölme:** 250 satırı aşan ekranlar mantıksal alt widget'lara bölünür; mümkün olan her yerde `const` kullanılır.
-- **Sıfır Hata Kuralı:** Her modül tamamlandığında `flutter analyze` hatasız (0 error) geçmek zorundadır.
+- **PDD İzlenebilirlik (`P-x.y` & `AC-x.y`):** Her modülün `prompt.md` dosyası numaralı prompt kimlikleri (`P-M.N`), ölçülebilir kabul kriterleri (`AC-M.N`), kapsam dışı listesi ve beklenen çıktı dosyalarını içerir. Ana Dart dosyaları ve testler bu kimliklere yorum/açıklama ile bağlanır.
+- **Sıfır Hata Kuralı:** Her modül tamamlandığında `flutter analyze` hatasız (0 error) ve `flutter test` tamamen yeşil geçmek zorundadır.

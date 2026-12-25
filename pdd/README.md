@@ -40,24 +40,26 @@ pdd/
 │   └── 07-admin-and-analytics/
 │
 └── 03-changelog-prompts/              # Revizyon, hata düzeltme ve iyileştirme prompt kayıtları
+    ├── 001-whering-design-system.md   # İlk Whering tasarım referansı & 4 ek özellik
+    └── 002-pastel-rose-creme-design.md # Pastel Rose & Creme tasarım + PastelBackdrop + P-x.y/AC-x.y izlenebilirlik
 ```
 
 ---
 
 ## Dokümantasyon Durumu
 
-| Aşama | Dosya / Modül | Durum |
-|---|---|---|
-| Giriş | `00-master-prompt.md` | ✅ Başlatıldı |
-| Core 1 | `01-core/01-project-overview.md` | ✅ Tamamlandı |
-| Core 2 | `01-core/02-architecture-rules.md` | ✅ Tamamlandı |
-| Core 3 | `01-core/03-database-schema.md` | ✅ Tamamlandı |
-| Core 4 | `01-core/04-auth-and-roles.md` | ✅ Tamamlandı |
-| Core 5 | `01-core/05-ui-ux-design-system.md` | ✅ Tamamlandı |
-| Modül 1 | `02-modules/01-auth-and-onboarding/` | ✅ Tamamlandı (Faz 2) |
-| Modül 2 | `02-modules/02-wardrobe-management/` | ✅ Tamamlandı (Faz 3) |
-| Modül 3 | `02-modules/03-outfit-studio-and-planner/` | ✅ Tamamlandı (Faz 3) |
-| Modül 4 | `02-modules/04-discover-and-breakdown/` | ✅ Tamamlandı (Faz 3) |
-| Modül 5 | `02-modules/05-style-assistant/` | ✅ Tamamlandı (Faz 3) |
-| Modül 6 | `02-modules/06-stylist-and-moderation/` | ✅ Tamamlandı (Faz 3) |
-| Modül 7 | `02-modules/07-admin-and-analytics/` | ✅ Tamamlandı (Faz 3) |
+| Aşama | Dosya / Modül | Prompt Kimlikleri | Durum |
+|---|---|---|---|
+| Giriş | `00-master-prompt.md` | — | ✅ Tamamlandı |
+| Core 1 | `01-core/01-project-overview.md` | — | ✅ Tamamlandı |
+| Core 2 | `01-core/02-architecture-rules.md` | — | ✅ Tamamlandı |
+| Core 3 | `01-core/03-database-schema.md` | — | ✅ Tamamlandı |
+| Core 4 | `01-core/04-auth-and-roles.md` | — | ✅ Tamamlandı |
+| Core 5 | `01-core/05-ui-ux-design-system.md` | `P-0.1`, `P-0.2` | ✅ Tamamlandı (Pastel Rose & Creme) |
+| Modül 1 | `02-modules/01-auth-and-onboarding/` | `P-1.1` – `P-1.3` | ✅ Tamamlandı |
+| Modül 2 | `02-modules/02-wardrobe-management/` | `P-2.1` – `P-2.3` | ✅ Tamamlandı |
+| Modül 3 | `02-modules/03-outfit-studio-and-planner/` | `P-3.1` – `P-3.3` | ✅ Tamamlandı |
+| Modül 4 | `02-modules/04-discover-and-breakdown/` | `P-4.1` – `P-4.3` | ✅ Tamamlandı |
+| Modül 5 | `02-modules/05-style-assistant/` | `P-5.1` – `P-5.2` | ✅ Tamamlandı |
+| Modül 6 | `02-modules/06-stylist-and-moderation/` | `P-6.1` – `P-6.2` | ✅ Tamamlandı |
+| Modül 7 | `02-modules/07-admin-and-analytics/` | `P-7.1` – `P-7.3` | ✅ Tamamlandı |

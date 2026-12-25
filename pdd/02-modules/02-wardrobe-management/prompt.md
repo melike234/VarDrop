@@ -1,28 +1,29 @@
 # Modül 2 — Uygulama Promptu (`02-wardrobe-management/prompt.md`)
 
-## Görev
+**Amaç:** İnteraktif Dijital Gardırop CRUD, 3/2 sütunlu `Dolabım` ekranı, Cloudinary görsel yükleme, Arşivlenenler ve Giyim Başına Maliyet (*Cost-Per-Wear*) özelliklerini geliştirmek.
 
-`pdd/00-master-prompt.md`, `pdd/01-core/*` ve bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md` dokümanlarına bire bir uyarak **Modül 2 (İnteraktif Dijital Gardırop CRUD, Whering 2 Sütunlu Dolabım, Arşivlenenler ve Giyim Başına Maliyet)** modülünü uygula.
+**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
-## Üretilecek Dosyalar
+## Promptlar
 
-1. `lib/core/services/cloudinary_service.dart`
-2. `lib/core/widgets/app_network_image.dart`
-3. `lib/features/wardrobe/models/catalog_models.dart`
-4. `lib/features/wardrobe/models/wardrobe_item_model.dart`
-5. `lib/features/wardrobe/data/catalog_repository.dart`
-6. `lib/features/wardrobe/data/wardrobe_repository.dart`
-7. `lib/features/wardrobe/providers/catalog_provider.dart`
-8. `lib/features/wardrobe/providers/wardrobe_provider.dart`
-9. `lib/features/wardrobe/presentation/screens/wardrobe_screen.dart`
-10. `lib/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart`
-11. `lib/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart`
-12. `lib/core/router/app_router.dart` ve `lib/main.dart` bağlantıları
-13. `test/wardrobe_item_model_test.dart`
+### P-2.1 – Görsel Servisi, Katalog ve Gardırop Veri Modelleri
+`CloudinaryService` (Unsigned Upload Preset), `AppNetworkImage` (pastel shimmer placeholder), `CatalogModels` (`DefaultCatalogs`) ve `WardrobeItemModel` (`costPerWear`, `isArchived`) sınıflarını oluştur.
+
+### P-2.2 – Gardırop & Katalog Repository ve Provider Katmanı
+`CatalogRepository`, `WardrobeRepository` (atomik *"Bugün Giydim"* `wear_logs` + `wearCount`), `CatalogProvider` ve `WardrobeProvider` (arama, kategori, mevsim, ortam, favori filtreleme) sınıflarını yaz.
+
+### P-2.3 – Dolabım, Ekleme/Düzenleme ve Detay Ekranları
+`WardrobeScreen` (`PastelBackdrop` üzerinde `PARÇALAR | KOMBİNLER | KLASÖRLER`, 3/2 sütun seçici, `Arşivlenenler`, pastel gül `+` FAB), `WardrobeItemFormScreen`, `WardrobeItemDetailScreen` ve `test/wardrobe_item_model_test.dart` birim testlerini uygula.
 
 ## Kabul Kriterleri
 
-- [ ] `flutter analyze` 0 hata ile geçer.
-- [ ] `WardrobeItemModel` (Cost-Per-Wear dâhil) ve filtreleme testleri `flutter test` ile geçer.
-- [ ] Kıyafet ekleme, düzenleme, silme, favorileme, arşivleme ve *"Bugün Giydim"* (`wear_logs` + `wearCount`) canlı Cloud Firestore ile çalışır.
-- [ ] Loading / Error (Tekrar Dene) / Empty durumları ve taşmasız responsive düzen tüm 3 ekranda eksiksizdir.
+- [x] **AC-2.1** `flutter analyze` 0 hata ile geçer.
+- [x] **AC-2.2** `WardrobeItemModel` (Cost-Per-Wear dâhil) ve filtreleme testleri (`test/wardrobe_item_model_test.dart`) `flutter test` ile geçer.
+- [x] **AC-2.3** Kıyafet ekleme, düzenleme, silme, favorileme, arşivleme ve *"Bugün Giydim"* (`wear_logs` + `wearCount`) canlı Cloud Firestore ile çalışır.
+- [x] **AC-2.4** Loading / Error (Tekrar Dene) / Empty durumları ve taşmasız responsive düzen tüm 3 ekranda eksiksizdir.
+
+## Kapsam Dışı
+- Yapay zekâ tabanlı otomatik arka plan silme (AI Cutout).
+
+## Çıktılar
+`lib/core/services/cloudinary_service.dart`, `lib/core/widgets/app_network_image.dart`, `lib/features/wardrobe/*`, `test/wardrobe_item_model_test.dart`
