@@ -1,6 +1,10 @@
 // [YENİ LOOKBOOK FORMU] — Parçalı ve ürün linkli Keşfet kombini oluşturma penceresi.
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:vardrop/core/theme/app_theme.dart';
+import 'package:vardrop/core/widgets/app_network_image.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 import 'package:vardrop/features/discover/models/discover_models.dart';
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
@@ -22,6 +26,24 @@ class _CreateLookbookSheetState extends State<CreateLookbookSheet> {
   final _imageCtrl = TextEditingController(
     text: DefaultCatalogs.sampleGarmentPhotos.first['url']!,
   );
+  final _picker = ImagePicker();
+  String? _pickedDataUri;
+
+  String get _effectiveImageUrl => _pickedDataUri ?? _imageCtrl.text.trim();
+
+  Future<void> _pickFromGallery() async {
+    final picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 720,
+      imageQuality: 78,
+    );
+    if (picked == null || !mounted) return;
+    final bytes = await picked.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _pickedDataUri = 'data:image/jpeg;base64,${base64Encode(bytes)}';
+    });
+  }
 
   String _occasionId = DefaultCatalogs.occasions[1].id;
   final List<DiscoverPostItemModel> _pieces = [];
@@ -136,7 +158,7 @@ class _CreateLookbookSheetState extends State<CreateLookbookSheet> {
 
   Future<void> _submit() async {
     if (_titleCtrl.text.trim().isEmpty ||
-        _imageCtrl.text.trim().isEmpty ||
+        _effectiveImageUrl.isEmpty ||
         _pieces.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -150,18 +172,27 @@ class _CreateLookbookSheetState extends State<CreateLookbookSheet> {
     final user = auth.currentUser;
     if (user == null) return;
 
-    final ok = await context.read<ModerationProvider>().publishLookbook(
+    final mod = context.read<ModerationProvider>();
+    final ok = await mod.publishLookbook(
           authorId: user.uid,
           authorName: user.displayName,
           authorRole: auth.role,
           title: _titleCtrl.text,
           description: _descCtrl.text,
-          imageUrl: _imageCtrl.text,
+          imageUrl: _effectiveImageUrl,
           occasionId: _occasionId,
           season: AppSeasons.autumn,
           pieces: _pieces,
         );
-    if (!mounted || !ok) return;
+    if (!mounted) return;
+    if (!ok) {
+      if (mod.errorMessage != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(mod.errorMessage!)),
+        );
+      }
+      return;
+    }
     await context.read<DiscoverProvider>().loadAll();
     if (!mounted) return;
     Navigator.of(context).pop();
@@ -169,8 +200,8 @@ class _CreateLookbookSheetState extends State<CreateLookbookSheet> {
       SnackBar(
         content: Text(
           auth.role == 'admin'
-              ? 'Lookbook doğrudan Keşfet\'te yayınlandı!'
-              : 'Lookbook moderatör onay kuyruğuna gönderildi!',
+              ? 'Kombin doğrudan Keşfet\'te yayınlandı!'
+              : 'Kombin moderatör onayına gönderildi!',
         ),
       ),
     );
@@ -194,7 +225,7 @@ class _CreateLookbookSheetState extends State<CreateLookbookSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Yeni Parçalı Lookbook Oluştur',
+              'Yeni Kombin Paylaş',
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
@@ -212,11 +243,35 @@ class _CreateLookbookSheetState extends State<CreateLookbookSheet> {
               ),
             ),
             const SizedBox(height: 10),
+            Row(
+              children: [
+                SizedBox(
+                  width: 68,
+                  height: 68,
+                  child: AppNetworkImage(
+                    imageUrl: _effectiveImageUrl,
+                    fit: BoxFit.contain,
+                    borderRadius: 12,
+                    backgroundColor: AppColors.surfaceTile,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _pickFromGallery,
+                    icon: const Icon(Icons.photo_library_outlined, size: 18),
+                    label: const Text('Galeriden Fotoğraf Seç'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
             TextField(
               controller: _imageCtrl,
+              onChanged: (_) => setState(() => _pickedDataUri = null),
               decoration: const InputDecoration(
-                hintText: 'Görsel URL\'si',
-                prefixIcon: Icon(Icons.image_outlined, size: 18),
+                hintText: 'veya görsel URL\'si',
+                prefixIcon: Icon(Icons.link_rounded, size: 18),
               ),
             ),
             const SizedBox(height: 10),
@@ -267,7 +322,7 @@ class _CreateLookbookSheetState extends State<CreateLookbookSheet> {
             const SizedBox(height: 14),
             ElevatedButton(
               onPressed: mod.isSubmitting ? null : _submit,
-              child: const Text('Lookbook Gönderisini Kaydet'),
+              child: const Text('Kombini Gönder'),
             ),
           ],
         ),

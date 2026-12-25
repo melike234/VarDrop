@@ -101,6 +101,7 @@ class ModerationRepository {
     required String stylistName,
     required String answer,
     required List<String> recommendedColorIds,
+    List<StyleAttachment> recommendedItems = const [],
   }) async {
     final batch = _firestore.batch();
     batch.update(_requestsCol.doc(request.id), {
@@ -109,6 +110,7 @@ class ModerationRepository {
       'stylistName': stylistName,
       'answer': answer.trim(),
       'recommendedColorIds': recommendedColorIds,
+      'recommendedItems': recommendedItems.map((e) => e.toMap()).toList(),
       'answeredAt': FieldValue.serverTimestamp(),
     });
 

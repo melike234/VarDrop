@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/constants/turkey_cities.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
+import 'package:vardrop/core/widgets/turkey_city_picker_sheet.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 
 /// Ekran 3B — İlk Stil Profili (Şehir koordinatı + en fazla 3 stil etiketi).
@@ -88,24 +89,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 10),
-              DropdownButtonFormField<TurkeyCity>(
-                initialValue: _selectedCity,
-                decoration: const InputDecoration(
-                  prefixIcon: Icon(Icons.location_on_outlined, size: 20),
-                ),
-                items: TurkeyCities.all
-                    .map(
-                      (city) => DropdownMenuItem(
-                        value: city,
-                        child: Text(city.name),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() => _selectedCity = value);
+              InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () async {
+                  final picked = await TurkeyCityPickerSheet.show(
+                    context,
+                    selectedCity: _selectedCity,
+                  );
+                  if (picked != null && mounted) {
+                    setState(() => _selectedCity = picked);
                   }
                 },
+                child: InputDecorator(
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.location_on_outlined, size: 20),
+                    suffixIcon: Icon(Icons.search_rounded, size: 19),
+                  ),
+                  child: Text(
+                    _selectedCity.name,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 24),
               Row(

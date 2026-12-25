@@ -16,9 +16,9 @@ class StyleRequestsTab extends StatelessWidget {
   const StyleRequestsTab({super.key});
 
   static const List<String> _quickPrompts = [
-    'Bu parçayı nasıl kombinlerim?',
-    'Hangi ayakkabı ve çanta uyar?',
-    'Akşam daveti için ne önerirsin?',
+    'Bunlardan hangisi daha uyumlu olur?',
+    'Bu parçanın altına nasıl bir etek/pantolon uyar?',
+    'Akşam daveti için hangi ayakkabı ve çanta uyar?',
   ];
 
   Future<void> _openAskSheet(BuildContext context) async {
@@ -27,7 +27,7 @@ class StyleRequestsTab extends StatelessWidget {
     final auth = context.read<AuthProvider>();
     final questionCtrl = TextEditingController();
     var occasionId = catalog.occasions.first.id;
-    WardrobeItemModel? linkedItem;
+    final selectedItems = <WardrobeItemModel>[];
 
     final confirmed = await showModalBottomSheet<bool>(
       context: context,
@@ -68,52 +68,44 @@ class StyleRequestsTab extends StatelessWidget {
                 ),
                 if (wardrobe.activeItems.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  Text(
-                    'Parça Seç (opsiyonel)',
-                    style: Theme.of(ctx).textTheme.labelMedium,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Dolabından Parça Ekle (birden fazla seçebilirsin)',
+                        style: Theme.of(ctx).textTheme.labelMedium,
+                      ),
+                      if (selectedItems.isNotEmpty)
+                        Text(
+                          '${selectedItems.length} seçili',
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 6),
                   SizedBox(
-                    height: 82,
+                    height: 86,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
-                      itemCount: wardrobe.activeItems.length + 1,
+                      itemCount: wardrobe.activeItems.length,
                       separatorBuilder: (_, _) => const SizedBox(width: 8),
                       itemBuilder: (ctx, idx) {
-                        if (idx == 0) {
-                          final sel = linkedItem == null;
-                          return GestureDetector(
-                            onTap: () => setModalState(() => linkedItem = null),
-                            child: Container(
-                              width: 72,
-                              decoration: BoxDecoration(
-                                color: sel
-                                    ? AppColors.inkPrimary
-                                    : AppColors.surfaceTile,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              alignment: Alignment.center,
-                              padding: const EdgeInsets.all(6),
-                              child: Text(
-                                'Genel\nSoru',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: sel
-                                      ? AppColors.background
-                                      : AppColors.inkPrimary,
-                                ),
-                              ),
-                            ),
-                          );
-                        }
-                        final item = wardrobe.activeItems[idx - 1];
-                        final sel = linkedItem?.id == item.id;
+                        final item = wardrobe.activeItems[idx];
+                        final sel =
+                            selectedItems.any((e) => e.id == item.id);
                         return GestureDetector(
-                          onTap: () => setModalState(() => linkedItem = item),
+                          onTap: () => setModalState(() {
+                            if (sel) {
+                              selectedItems.removeWhere((e) => e.id == item.id);
+                            } else if (selectedItems.length < 5) {
+                              selectedItems.add(item);
+                            }
+                          }),
                           child: Container(
-                            width: 72,
+                            width: 74,
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
                               color: AppColors.surfaceTile,
@@ -125,11 +117,35 @@ class StyleRequestsTab extends StatelessWidget {
                                 width: sel ? 2 : 1,
                               ),
                             ),
-                            child: AppNetworkImage(
-                              imageUrl: item.imageUrl,
-                              fit: BoxFit.contain,
-                              borderRadius: 8,
-                              backgroundColor: AppColors.surfaceTile,
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: AppNetworkImage(
+                                    imageUrl: item.imageUrl,
+                                    fit: BoxFit.contain,
+                                    borderRadius: 8,
+                                    backgroundColor: AppColors.surfaceTile,
+                                  ),
+                                ),
+                                if (sel)
+                                  Positioned(
+                                    top: 2,
+                                    right: 2,
+                                    child: Container(
+                                      width: 18,
+                                      height: 18,
+                                      decoration: const BoxDecoration(
+                                        color: AppColors.inkPrimary,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        Icons.check_rounded,
+                                        size: 12,
+                                        color: AppColors.background,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         );
@@ -218,7 +234,7 @@ class StyleRequestsTab extends StatelessWidget {
           userName: auth.currentUser?.displayName ?? 'Üye',
           occasionId: occasionId,
           question: questionCtrl.text,
-          linkedItem: linkedItem,
+          attachedItems: selectedItems,
         );
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -403,6 +419,61 @@ class StyleRequestsTab extends StatelessWidget {
                                         req.answer ?? '',
                                         style: const TextStyle(fontSize: 13),
                                       ),
+                                      if (req.recommendedItems.isNotEmpty) ...[
+                                        const SizedBox(height: 10),
+                                        const Text(
+                                          'Önerilen Parçalar',
+                                          style: TextStyle(
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.inkSecondary,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        SizedBox(
+                                          height: 92,
+                                          child: ListView.separated(
+                                            scrollDirection: Axis.horizontal,
+                                            itemCount:
+                                                req.recommendedItems.length,
+                                            separatorBuilder: (_, _) =>
+                                                const SizedBox(width: 8),
+                                            itemBuilder: (ctx, i) {
+                                              final rec =
+                                                  req.recommendedItems[i];
+                                              return SizedBox(
+                                                width: 72,
+                                                child: Column(
+                                                  children: [
+                                                    Expanded(
+                                                      child: AppNetworkImage(
+                                                        imageUrl: rec.imageUrl,
+                                                        fit: BoxFit.contain,
+                                                        borderRadius: 10,
+                                                        backgroundColor:
+                                                            AppColors
+                                                                .surfaceTile,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 3),
+                                                    Text(
+                                                      rec.title,
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: const TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      ],
                                       if (req
                                           .recommendedColorIds.isNotEmpty) ...[
                                         const SizedBox(height: 8),

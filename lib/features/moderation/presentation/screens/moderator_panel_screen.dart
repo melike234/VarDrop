@@ -64,7 +64,7 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
                           icon: Icons.verified_outlined,
                           title: 'Onay bekleyen gönderi yok',
                           subtitle:
-                              'Stil danışmanlarının gönderdiği yeni Lookbook paylaşımları burada incelenir.',
+                              'Stil danışmanlarının gönderdiği yeni kombin paylaşımları burada incelenir.',
                         )
                       : ListView.separated(
                           padding: const EdgeInsets.all(16),

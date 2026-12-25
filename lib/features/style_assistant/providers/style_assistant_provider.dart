@@ -65,9 +65,15 @@ class StyleAssistantProvider extends ChangeNotifier {
     required String occasionId,
     required String question,
     WardrobeItemModel? linkedItem,
+    List<WardrobeItemModel> attachedItems = const [],
   }) async {
     final uid = _activeUserId;
     if (uid == null || !_firebaseReady || _repository == null) return false;
+
+    final effectiveItems = attachedItems.isNotEmpty
+        ? attachedItems
+        : (linkedItem != null ? [linkedItem] : const <WardrobeItemModel>[]);
+    final first = effectiveItems.isNotEmpty ? effectiveItems.first : null;
 
     _isSubmitting = true;
     notifyListeners();
@@ -76,8 +82,13 @@ class StyleAssistantProvider extends ChangeNotifier {
         id: '',
         userId: uid,
         userName: userName,
-        wardrobeItemId: linkedItem?.id,
-        itemImageUrl: linkedItem?.imageUrl,
+        wardrobeItemId: first?.id,
+        itemImageUrl: first?.imageUrl,
+        attachedItems: effectiveItems
+            .map(
+              (i) => StyleAttachment(title: i.title, imageUrl: i.imageUrl),
+            )
+            .toList(),
         occasionId: occasionId,
         question: question.trim(),
       );

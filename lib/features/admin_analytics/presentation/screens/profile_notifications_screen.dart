@@ -9,6 +9,7 @@ import 'package:vardrop/core/utils/validators.dart';
 import 'package:vardrop/core/widgets/app_empty_view.dart';
 import 'package:vardrop/core/widgets/app_loading_view.dart';
 import 'package:vardrop/core/widgets/pastel_backdrop.dart';
+import 'package:vardrop/core/widgets/turkey_city_picker_sheet.dart';
 import 'package:vardrop/features/admin_analytics/providers/admin_analytics_provider.dart';
 import 'package:vardrop/features/auth/models/user_model.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
@@ -102,23 +103,31 @@ class _ProfileNotificationsScreenState
                     ),
                   ),
                   const SizedBox(height: 14),
-                  DropdownButtonFormField<TurkeyCity>(
-                    initialValue: selectedCity,
-                    decoration: const InputDecoration(
-                      labelText: 'Yedek Şehir (çevrimdışı için)',
-                      prefixIcon: Icon(Icons.location_on_outlined, size: 19),
-                    ),
-                    items: TurkeyCities.all
-                        .map(
-                          (c) => DropdownMenuItem(
-                            value: c,
-                            child: Text(c.name),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (v) {
-                      if (v != null) setModalState(() => selectedCity = v);
+                  InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () async {
+                      final picked = await TurkeyCityPickerSheet.show(
+                        ctx,
+                        selectedCity: selectedCity,
+                      );
+                      if (picked != null) {
+                        setModalState(() => selectedCity = picked);
+                      }
                     },
+                    child: InputDecorator(
+                      decoration: const InputDecoration(
+                        labelText: 'Şehir (81 İl)',
+                        prefixIcon: Icon(Icons.location_on_outlined, size: 19),
+                        suffixIcon: Icon(Icons.search_rounded, size: 19),
+                      ),
+                      child: Text(
+                        selectedCity.name,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -389,7 +398,7 @@ class _ProfileNotificationsScreenState
                           _ProfileMenuRow(
                             icon: Icons.auto_awesome_outlined,
                             title: 'Stilist Stüdyosu',
-                            subtitle: 'Lookbook yayınla ve stil sorusu yanıtla',
+                            subtitle: 'Kombin paylaş ve stil sorusu yanıtla',
                             onTap: () => context.push('/stylist'),
                           ),
                         if (auth.hasAnyRole([
@@ -441,7 +450,7 @@ class _ProfileNotificationsScreenState
                           icon: Icons.notifications_none_rounded,
                           title: 'Henüz bildirim yok',
                           subtitle:
-                              'Stil talebi yanıtları, Lookbook onayları ve hesap güncellemeleri burada görünür.',
+                              'Stil talebi yanıtları, kombin onayları ve hesap güncellemeleri burada görünür.',
                         )
                       : RefreshIndicator(
                           color: AppColors.inkPrimary,

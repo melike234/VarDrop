@@ -124,6 +124,7 @@ class ModerationProvider extends ChangeNotifier {
     required String stylistName,
     required String answer,
     required List<String> recommendedColorIds,
+    List<StyleAttachment> recommendedItems = const [],
   }) async {
     if (!_firebaseReady || _repository == null) return false;
     _isSubmitting = true;
@@ -135,6 +136,7 @@ class ModerationProvider extends ChangeNotifier {
         stylistName: stylistName,
         answer: answer,
         recommendedColorIds: recommendedColorIds,
+        recommendedItems: recommendedItems,
       );
       _openStyleRequests =
           _openStyleRequests.where((r) => r.id != request.id).toList();

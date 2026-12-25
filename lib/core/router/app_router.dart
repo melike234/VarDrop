@@ -56,7 +56,18 @@ class AppRouter {
             isAuthRoute ||
             location == '/onboarding' ||
             location == '/account-disabled') {
+          if (authProvider.role == AppRoles.stylist) {
+            return '/stylist';
+          }
           return '/wardrobe';
+        }
+
+        // Stilist rolü tüketici ekranları yerine doğrudan kendi stüdyosunda çalışır.
+        if (authProvider.role == AppRoles.stylist &&
+            (location == '/wardrobe' ||
+                location == '/studio' ||
+                location == '/discover')) {
+          return '/stylist';
         }
 
         // Rol bazlı rota koruması (04-auth-and-roles.md Bölüm 5).
