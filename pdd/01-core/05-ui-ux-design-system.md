@@ -1,41 +1,35 @@
 # 05 — UI/UX Tasarım Sistemi ve Ekran Standartları (Design System)
 
-Bu doküman, **VarDrop** uygulamasının **Pastel Rose & Creme Editoryal** tasarım dilini, merkezi renk token'larını (`lib/core/theme/app_theme.dart`), zarif pastel arka plan desenini (`PastelBackdrop`), tipografi hiyerarşisini, 4'lü alt navigasyonunu, zorunlu **Loading / Error / Empty** durumlarını ve responsive standartlarını tanımlar. Tüm ekranlar **%100 Türkçe** arayüzle bu tasarım sistemine uyar.
+Bu doküman, **VarDrop** uygulamasının **H&M Editoryal Minimalizm** tasarım dilini, merkezi renk token'larını (`lib/core/theme/app_theme.dart`), tipografi hiyerarşisini, 4'lü alt navigasyonunu, zorunlu **Loading / Error / Empty** durumlarını ve responsive standartlarını tanımlar. Tüm ekranlar **%100 Türkçe** arayüzle bu tasarım sistemine uyar.
 
 ---
 
-## 1. Tasarım Dili: Pastel Rose & Creme Editoryal Stüdyo
+## 1. Tasarım Dili: H&M Editoryal Minimalizm
 
-Kıyafet fotoğraflarının temiz ve ferah görünmesi için arayüz **inci krem zemin, saf beyaz kartlar, yumuşak erik-kakao tipografi, pastel gül vurgular** ve düz görünümü kıran **düşük kontrastlı butik arka plan deseni** üzerine kurulur:
-- **Ferah 3/2 Sütunlu Gardırop Izgarası:** `Dolabım` ekranında kıyafet kartları varsayılan 3 sütunlu (tek dokunuşla 2 sütunlu) saf beyaz kartlar ve ince pastel gül-krem kenarlıklarla sergilenir.
-- **Zarif Pastel Arka Plan Dokusu (`PastelBackdrop`):** Ana ekranlarda (`Dolabım`, `Kombinler`, `Keşfet`, `Profil`, `Giriş`) inci krem → pudra gül → şampanya geçişli zemin, yumuşak köşe suluboya haleleri (`#F7CBD6`, `#F6E2D6`, `#E9DEF4`) ve düşük opaklıklı (%10–16) art-deco kemer + inci nokta + 4 köşeli yıldız çizgi motifi yer alır.
-- **Sıfır Emoji, İnce Vektör İkonografi:** Arayüzde emoji kullanılmaz; ince çizgili Material Rounded/Outlined vektör ikonlar kullanılır.
-- **Esnek Merkezi Token Yapısı:** Tüm renkler `lib/core/theme/app_theme.dart` (`AppColors`) üzerinden tek merkezden yönetilir.
-- **4 İkonlu Alt Navigasyon (`WheringBottomNav`):** `Dolabım · Kombinler · Keşfet · Profil` — aktif sekme ikonu animasyonlu yumuşak pudra pembe hap (`#FCE6EB`) içinde vurgulanır.
+Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf beyaz zemin (`#FFFFFF`), stüdyo grisi ürün kutuları (`#F4F4F4`), keskin siyah tipografi ve butonlar (`#111111`)** ile H&M'in ikonik **kırmızı vurgusu (`#E50010`)** üzerine kurulur:
+- **Ferah 3/2 Sütunlu Stüdyo Izgarası:** `Dolabım` ekranında insansız stüdyo ürün fotoğrafları `#F4F4F4` temiz kutular içinde, keskin `4–6dp` köşelerle sergilenir.
+- **Sade Beyaz Zemin (`PastelBackdrop`):** Göz yorucu desen veya kalabalık arka plan kullanılmaz; saf beyaz (`#FFFFFF`) zemin ürünlere maksimum nefes alanı verir.
+- **Sıfır Emoji, İnce Vektör İkonografi:** İnce çizgili Material Rounded/Outlined vektör ikonlar kullanılır.
+- **4 İkonlu Alt Navigasyon (`WheringBottomNav`):** `Dolabım · Kombinler · Keşfet · Profil` — aktif sekme keskin siyah (`#111111`) ikon ve hafif gri hap (`#F2F2F2`) ile vurgulanır.
 
 ---
 
-## 2. Renk Paleti (Pastel Rose & Creme — Material 3 Light Theme)
+## 2. Renk Paleti (H&M Editoryal — Material 3 Light Theme)
 
 | Token (`AppColors`) | Hex Kodu | Kullanım Yeri |
 |---|---|---|
-| `background` | `#FFFBF8` | Ana sayfa inci krem taban rengi ve alt menü zemini |
-| `surfaceCard` / `surfaceTile` | `#FFFFFF` | Kart içleri, kıyafet kutuları, form alanları, Bottom Sheet öğeleri |
-| `surfaceWarm` | `#FDEFF2` | Yumuşak pudra-gül ikincil yüzey, shimmer tabanı ve devre dışı butonlar |
-| `inkPrimary` | `#462E35` | Ana metinler, başlıklar, pastel gül buton üzeri yüksek kontrastlı metin/ikonlar |
-| `inkSecondary` | `#8F727A` | Alt başlıklar, ipucu metinleri, pasif sekmeler ve ikincil açıklamalar |
-| `brandForest` *(ana marka)* | `#F0AAB9` | Ana aksiyon butonları (`İlk Parçanı Ekle`, `Kaydet`), Dolabım `+` FAB, aktif sekme göstergesi |
-| `brandSand` | `#F4CCD6` | İkincil pastel toz gül vurgular ve ince çerçeveler |
-| `brandSandSoft` / `brandLime` | `#FCE6EB` | Aktif alt menü hapı, seçili `PARÇALAR` üst sekmesi, `X kez giyildi` rozetleri |
-| `brandLavender` | `#DCC9EC` | Yumuşak lila sisi grafik/ikincil vurgular |
-| `brandLavenderSoft` | `#F4ECFA` | Profil/Keşfet avatar ve yumuşak vurgu rozeti zemini |
-| `actionIndigo` | `#D9879C` | Metin linkleri (`Kayıt Ol`) ve derinleştirilmiş gül ikincil aksiyonlar |
-| `borderHairline` | `#F1E0E4` | İnce 1px kart kenarlıkları, ayırıcılar ve alt menü üst çizgisi |
-| `like` | `#EB7D99` | Beğeni/favori kalp ikonu |
-| `success` / `successSoft` | `#569E7E` / `#EAF6F0` | Başarılı işlem & **"Dolabında benzeri var"** rozeti |
-| `warning` | `#D79B5E` | Onay bekleyen gönderi (`pending`) ve uyarılar |
-| `error` / `errorSoft` | `#D86C78` / `#FCEEEF` | Hata mesajları, silme ve şikayet aksiyonları |
-| `chartPalette` | `#F0AAB9`, `#DCC9EC`, `#F5C9AE`, `#B8DAC8`, `#D9879C`, `#E3CBD0` | Kullanım çubuğu ve gardırop dağılım grafikleri |
+| `background` / `surfaceCard` | `#FFFFFF` | Ana sayfa zemini, kartlar, alt menü |
+| `surfaceTile` | `#F4F4F4` | Gardırop kıyafet kutuları ve form alanları (stüdyo grisi) |
+| `surfaceWarm` | `#F0F0F0` | Shimmer tabanı ve pasif yüzeyler |
+| `inkPrimary` / `brandForest` | `#111111` | Ana metinler, başlıklar, birincil siyah butonlar (`İlk Parçanı Ekle`, `Giriş Yap`), `+` FAB |
+| `inkSecondary` | `#6B6B6B` | Alt başlıklar, ipucu metinleri, pasif sekmeler |
+| `brandSand` / `brandSandSoft` | `#D6D6D6` / `#F2F2F2` | Aktif üst sekme (`PARÇALAR`), alt menü aktif hapı ve nötr rozetler |
+| `like` / `actionIndigo` | `#E50010` | H&M imza kırmızısı — beğeni/favori kalpleri ve kritik aksiyon linkleri |
+| `borderHairline` | `#E5E5E5` | İnce 1px kart kenarlıkları ve ayırıcılar |
+| `success` / `successSoft` | `#1B6E43` / `#EAF5EE` | Başarılı işlem & *"Dolabında benzeri var"* rozeti |
+| `warning` | `#B86E14` | Onay bekleyen gönderi (`pending`) ve uyarılar |
+| `error` / `errorSoft` | `#E50010` / `#FDECEC` | Hata mesajları, silme ve şikayet aksiyonları |
+| `chartPalette` | `#111111`, `#E50010`, `#555555`, `#999999`, `#C8C8C8`, `#333333` | İstatistik grafikleri |
 
 ---
 

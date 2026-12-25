@@ -2,7 +2,7 @@
 
 **VarDrop**, kullanıcıların kendi gardıroplarını dijital olarak yönetebildiği, anlık hava durumu ve gidilecek yere göre kombin önerileri alabildiği, *Dress Me* katmanlı kaydırma stüdyosuyla kombin oluşturup haftalık/aylık takvime planlayabildiği, Keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği **Flutter & Firebase** tabanlı mobil uygulamadır.
 
-Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (Free Tier)** ve hava durumu **Open-Meteo** üzerinden yürütülür. Tüm 7 modül (18 ekran), 16 koleksiyonluk `firestore.rules`, Pastel Rose & Creme tasarım sistemi + `PastelBackdrop`, `P-x.y`/`AC-x.y` izlenebilirlik etiketleri ve 25 otomatik test tamamlanmıştır.
+Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (Free Tier)** ve hava durumu **Open-Meteo** üzerinden yürütülür. Tüm 7 modül (18 ekran), 16 koleksiyonluk `firestore.rules`, **H&M Editoryal** tasarım sistemi, 62 yerel H&M stüdyo görseli (`assets/wardrobe/`), Türkçe yerelleştirme (`Locale('tr', 'TR')`), `P-x.y`/`AC-x.y` izlenebilirlik etiketleri ve 25 otomatik test tamamlanmıştır.
 
 ---
 
@@ -23,6 +23,7 @@ vardrop/
 │   ├── ref_play_08_week_planner.jpg      # Whering Play Store: Haftalık takvim & valiz kısayolu
 │   ├── ref_web_calendar_modal.jpg        # Whering Web: Aylık takvim & planlama çekmecesi
 │   └── ref_web_collection_packing.jpg    # Whering Web: Klasör / Valiz 2 sütunlu koleksiyon görünümü
+├── assets/wardrobe/                      # 62 yerel H&M stüdyo görseli (women/ 39 + men/ 23, 0ms yükleme)
 ├── README.md                             # Proje genel tanıtımı ve yol haritası
 └── pdd/                                  # Hiyerarşik Prompt Driven Development (PDD) merkezi
     ├── README.md                         # PDD metodolojisi ve ilerleme tablosu
@@ -32,11 +33,12 @@ vardrop/
     │   ├── 02-architecture-rules.md      # Sade Feature-First mimari, Provider, GoRouter, servisler
     │   ├── 03-database-schema.md         # 16 Cloud Firestore koleksiyonu, ER ilişkileri, indeksler
     │   ├── 04-auth-and-roles.md          # 4 rol (user/stylist/moderator/admin) ve firestore.rules
-    │   └── 05-ui-ux-design-system.md     # Pastel Rose & Creme tasarım dili, PastelBackdrop, 4 durum kuralları
+    │   └── 05-ui-ux-design-system.md     # H&M Editoryal tasarım dili, renk/tipografi, 4 durum kuralları
     ├── 02-modules/                       # 7 modülün PDD dosyaları (core/roles/logic/screens/prompt + P-x.y/AC-x.y)
     └── 03-changelog-prompts/             # Revizyon prompt kayıtları
         ├── 001-whering-design-system.md  # İlk Whering tasarım referansı ve 4 ek özellik revizyonu
-        └── 002-pastel-rose-creme-design.md # Pastel Rose & Creme tasarım, PastelBackdrop ve izlenebilirlik revizyonu
+        ├── 002-pastel-rose-creme-design.md # Pastel Rose & Creme tasarım ve P-x.y/AC-x.y izlenebilirlik revizyonu
+        └── 003-hm-editorial-and-studio-assets.md # H&M Editoryal tema, 62 stüdyo görseli, TR locale & UX düzeltmeleri
 ```
 
 ### Kaynak Sorumluluk Eşlemesi
@@ -78,9 +80,9 @@ flowchart LR
 - **Bağlam / Gerekçe:** Yalnızca UI'da buton gizlemek gerçek güvenlik sağlamaz; 4 rolün (`user`, `stylist`, `moderator`, `admin`) sunucu tarafında da doğrulanması zorunludur.
 - **Karar:** İstemcide `RoleGuard` + `GoRouter.redirect`, sunucuda ise `firestore.rules` sahiplik, aktiflik, rol yükseltme engeli ve sayaç (±1) koruması birlikte uygulanır.
 
-#### Pastel Rose & Creme Editoryal Görsel Kimlik ve Seçici Özellik Kapsamı
-- **Bağlam / Gerekçe:** İlk fazda Whering referans alınarak kurulan akışları daha zarif, ferah ve düz görünümden uzak editoryal bir moda estetiğine taşımak; ancak ücretli ML/ağır canvas karmaşasıyla projeyi şişirmemek.
-- **Karar:** Merkezi **[`AppColors`](lib/core/theme/app_theme.dart#L7)** token'ları **Pastel Rose & Creme** (`#FFFBF8`, `#F0AAB9`, `#FCE6EB`, `#DCC9EC`, `#462E35`), `Manrope + Fraunces + Space Mono` tipografisi, 4 sade alt sekme (`Dolabım · Kombinler · Keşfet · Profil`) ve düşük kontrastlı kemer/inci-yıldız desenli **[`PastelBackdrop`](lib/core/widgets/pastel_backdrop.dart#L8)** olarak standardize edildi. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsamda tutulurken *AI arka plan silme*, *serbest kolaj canvas'ı* ve *Chrome eklentisi* kapsam dışı bırakılır.
+#### H&M Editoryal Görsel Kimlik ve Yerel Stüdyo Ürün Varlıkları
+- **Bağlam / Gerekçe:** Göz yormayan, tamamen ürün fotoğraflarını öne çıkaran modern bir moda uygulaması estetiği yakalamak; yavaş/kırık dış görsel URL'lerini ortadan kaldırmak.
+- **Karar:** Merkezi **[`AppColors`](lib/core/theme/app_theme.dart#L7)** token'ları **H&M Editoryal** (`#FFFFFF` saf beyaz, `#F4F4F4` stüdyo grisi, `#111111` keskin siyah butonlar/FAB, `#E50010` H&M imza kırmızısı) ve 4 sade alt sekme (`Dolabım · Kombinler · Keşfet · Profil`) olarak standardize edildi. 62 kategorize edilmiş insansız H&M stüdyo görseli (`assets/wardrobe/women/` + `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/core/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsamda tutulur.
 
 ---
 
@@ -132,9 +134,9 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ## 5. Kullanıcı Arayüzü ve Tasarım Rehberi
 
-### Tasarım Sistemi (Pastel Rose & Creme Editoryal)
-- **Renkler (Merkezi `app_theme.dart` Token'ları):** İnci krem zemin (`#FFFBF8`), saf beyaz kartlar (`#FFFFFF`), yumuşak pudra-gül yüzey (`#FDEFF2`), yumuşak erik-kakao ana metin (`#462E35`), sıcak gül-taupe ikincil metin (`#8F727A`), pastel gül ana aksiyon/FAB (`#F0AAB9`), toz gül (`#F4CCD6`), pastel pembe rozet/aktif sekme (`#FCE6EB`), lila sisi (`#DCC9EC` / `#F4ECFA`), gül-şeftali grafik vurguları (`#F5C9AE`) ve pastel adaçayı başarı rengi (`#569E7E`).
-- **Arka Plan Dokusu (`PastelBackdrop`):** **[`PastelBackdrop`](lib/core/widgets/pastel_backdrop.dart#L8)** bileşeni inci krem–pudra pembe–şampanya geçişli zemin üzerine düşük kontrastlı suluboya pastel haleler ve ince kemer/inci-yıldız çizgi motifi uygular (`Dolabım`, `Kombinler`, `Keşfet`, `Profil`, `Giriş`).
+### Tasarım Sistemi (H&M Editoryal Minimalizm)
+- **Renkler (Merkezi `app_theme.dart` Token'ları):** Saf beyaz zemin (`#FFFFFF`), temiz stüdyo grisi ürün kutuları (`#F4F4F4`), keskin siyah ana metin/buton/FAB (`#111111`), temiz arduvaz ikincil metin (`#6B6B6B`), ince kenarlık (`#E5E5E5`) ve H&M imza kırmızısı beğeni/vurgu rengi (`#E50010`).
+- **H&M Stüdyo Görsel Varlıkları (`assets/wardrobe/`):** 39 kadın + 23 erkek olmak üzere 62 kategorize edilmiş insansız stüdyo ürün görseli (`assets/wardrobe/women/`, `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/core/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir; harici Cloudinary/URL görselleri `CachedNetworkImage` ile çalışmaya devam eder.
 - **Tipografi:** `Manrope` (arayüz), `Fraunces` (editoryal serif vurgular), `Space Mono` (istatistik ve maliyet sayaçları).
 - **Navigasyon:** 4 sade ikonlu alt menü (`Dolabım · Kombinler · Keşfet · Profil`) ve 3/2 sütunlu ferah Dolabım ızgarası.
 - **Zorunlu Durumlar:** Her veri ekranı `AppLoadingView`, `AppErrorView` (*Tekrar Dene*) ve `AppEmptyView` (CTA) durumlarını taşmasız responsive düzenle sunar.
@@ -210,7 +212,7 @@ flutter test
 | **[`test/color_harmony_test.dart`](test/color_harmony_test.dart#L1)** | 2 | `AC-5.2` — Renk uyumu çipleri ve farklı katman tamamlayıcı eşleştirme |
 | **[`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart#L1)** | 1 | `AC-6.2` — Stylist gönderilerinin `pending`, Admin gönderilerinin `approved` başlaması (RBAC kontratı) |
 | **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | `AC-3.2` — Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
-| **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.1` / `AC-0.2` — Pastel Rose & Creme token'ları, `PastelBackdrop` çizimi ve 4 sekmeli `WheringBottomNav` |
+| **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.5` / `AC-0.1` — H&M Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `WheringBottomNav` |
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | `AC-1.2` / `AC-1.3` — Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | `AC-1.2` / `AC-1.5` — Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
 | **[`test/wardrobe_item_model_test.dart`](test/wardrobe_item_model_test.dart#L1)** | 4 | `AC-2.2` — Giyim Başına Maliyet (`costPerWear`) hesaplama, arama/marka/kategori/mevsim/ortam/favori filtreleme |
@@ -236,7 +238,7 @@ Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 | `fast-web-inspect` Play Store gibi dinamik sayfalarda `fetch failed` döndürüyor | Tier 3 tarayıcı incelemesine geçilir; statik sayfalar için önce `inspect_url.mjs` çalıştırılır. |
 | Open-Meteo isteği zaman aşımına uğruyor | 8 sn timeout sonrası manuel sıcaklık/hava durumu seçici devreye girer. |
 | Cloudinary görsel yükleme hatası | `app_config.dart` içindeki `cloudName` ve Unsigned `uploadPreset` değerlerinin Cloudinary paneliyle eşleştiğini doğrula. |
-| Gradle `PKIX path building failed` (SSL) hatası | Ağ/proxy/antivirüs HTTPS sertifika denetiminden kaynaklanır; farklı bir ağ (ör. telefon hotspot) veya kurum root CA sertifikası JDK `cacerts` deposuna eklenerek derleme tekrar çalıştırılır. |
+| Gradle `PKIX path building failed` veya Emülatörde `Giriş işlemi sırasında bir hata oluştu (unknown)` (`CertPathValidatorException`) | Bilgisayardaki antivirüsün (ör. **Avast Web Kalkanı — HTTPS Taraması**) HTTPS trafiğini kendi kök sertifikasıyla yeniden imzalamasından kaynaklanır; Android emülatörü bu sertifikaya güvenmediği için Firebase Auth/Firestore bağlantısı reddedilir. Avast'ta **HTTPS Taraması**nı kapatın (veya `qemu-system-x86_64.exe` istisnasına ekleyin) ya da uygulamayı doğrudan gerçek Android telefonda çalıştırın. |
 
 ---
 
