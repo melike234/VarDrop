@@ -43,6 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final auth = context.read<AuthProvider>();
     await auth.signIn(
@@ -52,6 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _signInWithDemo(_DemoAccount account) async {
+    FocusManager.instance.primaryFocus?.unfocus();
     Navigator.of(context).pop();
     _emailController.text = account.email;
     _passwordController.text = _demoPass;

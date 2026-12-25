@@ -60,7 +60,10 @@ class WheringBottomNav extends StatelessWidget {
 
               return Expanded(
                 child: InkWell(
-                  onTap: () => onTap(index),
+                  onTap: () {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    onTap(index);
+                  },
                   splashColor: AppColors.brandSandSoft.withValues(alpha: 0.4),
                   highlightColor: Colors.transparent,
                   child: Column(

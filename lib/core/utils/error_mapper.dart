@@ -25,6 +25,11 @@ class ErrorMapper {
         case 'too-many-requests':
           return 'Çok fazla deneme yaptınız. Lütfen biraz bekleyip tekrar deneyin.';
         default:
+          final msg = error.message ?? '';
+          if (msg.contains('CertPathValidatorException') ||
+              msg.contains('Trust anchor')) {
+            return 'Güvenli bağlantı (SSL) doğrulanamadı. Bilgisayardaki antivirüs HTTPS taramasını (örn. Avast Web Kalkanı) kapatıp tekrar deneyin.';
+          }
           return 'Giriş işlemi sırasında bir hata oluştu (${error.code}).';
       }
     }

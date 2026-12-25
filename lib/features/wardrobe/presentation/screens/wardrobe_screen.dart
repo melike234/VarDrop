@@ -62,15 +62,11 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       backgroundColor: AppColors.background,
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/wardrobe/new'),
-        backgroundColor: AppColors.brandForest,
-        foregroundColor: AppColors.inkPrimary,
-        elevation: 4,
+        backgroundColor: AppColors.inkPrimary,
+        foregroundColor: AppColors.surfaceCard,
+        elevation: 2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: AppColors.surfaceCard.withValues(alpha: 0.7),
-            width: 1,
-          ),
+          borderRadius: BorderRadius.circular(6),
         ),
         tooltip: 'Kıyafet Ekle',
         child: const Icon(Icons.add_rounded, size: 26),

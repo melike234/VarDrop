@@ -48,8 +48,8 @@ class WardrobeProfileHeader extends StatelessWidget {
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    AppColors.brandLavenderSoft,
-                    Color(0xFFF6CCD7),
+                    AppColors.surfaceTile,
+                    Color(0xFFEBEBEB),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,

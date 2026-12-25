@@ -28,27 +28,35 @@ class AppNetworkImage extends StatelessWidget {
       return _buildFallback();
     }
 
-    final Widget imageWidget = kIsWeb
-        ? Image.network(
+    final Widget imageWidget = trimmed.startsWith('assets/')
+        ? Image.asset(
             trimmed,
             fit: fit,
             filterQuality: FilterQuality.high,
             isAntiAlias: true,
-            loadingBuilder: (context, child, progress) {
-              if (progress == null) return child;
-              return const _CalmShimmerBox();
-            },
             errorBuilder: (context, error, stackTrace) => _buildFallback(),
           )
-        : CachedNetworkImage(
-            imageUrl: trimmed,
-            fit: fit,
-            filterQuality: FilterQuality.high,
-            fadeInDuration: const Duration(milliseconds: 220),
-            fadeOutDuration: const Duration(milliseconds: 120),
-            placeholder: (context, url) => const _CalmShimmerBox(),
-            errorWidget: (context, url, error) => _buildFallback(),
-          );
+        : kIsWeb
+            ? Image.network(
+                trimmed,
+                fit: fit,
+                filterQuality: FilterQuality.high,
+                isAntiAlias: true,
+                loadingBuilder: (context, child, progress) {
+                  if (progress == null) return child;
+                  return const _CalmShimmerBox();
+                },
+                errorBuilder: (context, error, stackTrace) => _buildFallback(),
+              )
+            : CachedNetworkImage(
+                imageUrl: trimmed,
+                fit: fit,
+                filterQuality: FilterQuality.high,
+                fadeInDuration: const Duration(milliseconds: 220),
+                fadeOutDuration: const Duration(milliseconds: 120),
+                placeholder: (context, url) => const _CalmShimmerBox(),
+                errorWidget: (context, url, error) => _buildFallback(),
+              );
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
@@ -109,7 +117,7 @@ class _CalmShimmerBoxState extends State<_CalmShimmerBox>
       builder: (context, _) {
         final color = Color.lerp(
           AppColors.surfaceWarm,
-          const Color(0xFFF7DDE3),
+          const Color(0xFFE4E4E4),
           _controller.value,
         );
         return Container(color: color);

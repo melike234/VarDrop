@@ -28,33 +28,16 @@ class AppEmptyView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 82,
-              height: 82,
+              width: 72,
+              height: 72,
               decoration: BoxDecoration(
+                color: AppColors.surfaceTile,
                 shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.surfaceCard,
-                    AppColors.brandSandSoft.withValues(alpha: 0.72),
-                  ],
-                ),
-                border: Border.all(
-                  color: AppColors.brandSand.withValues(alpha: 0.75),
-                  width: 1.2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.brandForest.withValues(alpha: 0.22),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
+                border: Border.all(color: AppColors.borderHairline),
               ),
-              child: Icon(icon, size: 32, color: AppColors.inkPrimary),
+              child: Icon(icon, size: 30, color: AppColors.inkPrimary),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             Text(
               title,
               textAlign: TextAlign.center,
@@ -69,19 +52,9 @@ class AppEmptyView extends StatelessWidget {
                   ),
             ),
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 22),
-              Container(
-                width: 224,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.brandForest.withValues(alpha: 0.34),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: 220,
                 child: ElevatedButton(
                   onPressed: onAction,
                   child: Text(actionLabel!),

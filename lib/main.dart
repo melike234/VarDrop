@@ -18,12 +18,18 @@ Future<void> main() async {
 
   var firebaseReady = false;
   try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
     firebaseReady = true;
   } catch (e) {
-    debugPrint('Firebase başlatma hatası: $e');
+    if (Firebase.apps.isNotEmpty) {
+      firebaseReady = true;
+    } else {
+      debugPrint('Firebase başlatma hatası: $e');
+    }
   }
 
   runApp(

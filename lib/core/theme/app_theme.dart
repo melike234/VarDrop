@@ -1,57 +1,57 @@
-// P-0.1 · [TASARIM SİSTEMİ (PASTEL ROSE & CREME)] — İnci krem zemin, saf beyaz kartlar ve zarif pastel gül vurgular.
+// P-0.1 · [TASARIM SİSTEMİ (H&M EDİTORYAL)] — Saf beyaz zemin, stüdyo grisi kutular, keskin siyah butonlar ve H&M kırmızı vurgular.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// VarDrop Pastel Rose & Creme editoryal tasarım token'ları.
-/// Yumuşak krem zemin, pürüzsüz beyaz kartlar, zarif pastel gül ve şampanya/lila dokunuşlar.
+/// VarDrop H&M Editoryal tasarım token'ları.
+/// Saf beyaz zemin, temiz stüdyo grisi ürün kutuları, keskin siyah tipografi/butonlar ve H&M kırmızı vurgular.
 class AppColors {
   const AppColors._();
 
-  static const Color background = Color(0xFFFFFBF8);
+  static const Color background = Color(0xFFFFFFFF);
   static const Color surfaceCard = Color(0xFFFFFFFF);
-  static const Color surfaceTile = Color(0xFFFFFFFF);
-  static const Color surfaceWarm = Color(0xFFFDEFF2);
+  static const Color surfaceTile = Color(0xFFF4F4F4);
+  static const Color surfaceWarm = Color(0xFFF0F0F0);
 
-  static const Color inkPrimary = Color(0xFF462E35);
-  static const Color inkSecondary = Color(0xFF8F727A);
+  static const Color inkPrimary = Color(0xFF111111);
+  static const Color inkSecondary = Color(0xFF6B6B6B);
 
-  static const Color brandForest = Color(0xFFF0AAB9);
-  static const Color brandSand = Color(0xFFF4CCD6);
-  static const Color brandSandSoft = Color(0xFFFCE6EB);
+  static const Color brandForest = Color(0xFF111111);
+  static const Color brandSand = Color(0xFFD6D6D6);
+  static const Color brandSandSoft = Color(0xFFF2F2F2);
 
-  // Geriye dönük uyumlu Pastel Rose & Creme token eşlemeleri.
+  // Geriye dönük uyumlu H&M Editoryal token eşlemeleri.
   static const Color brandLime = brandSandSoft;
-  static const Color brandLavender = Color(0xFFDCC9EC);
-  static const Color brandLavenderSoft = Color(0xFFF4ECFA);
+  static const Color brandLavender = Color(0xFF222222);
+  static const Color brandLavenderSoft = Color(0xFFF4F4F4);
   static const Color actionBlue = brandForest;
-  static const Color actionIndigo = Color(0xFFD9879C);
+  static const Color actionIndigo = Color(0xFFE50010);
 
-  static const Color borderHairline = Color(0xFFF1E0E4);
-  static const Color like = Color(0xFFEB7D99);
-  static const Color success = Color(0xFF569E7E);
-  static const Color successSoft = Color(0xFFEAF6F0);
-  static const Color warning = Color(0xFFD79B5E);
-  static const Color error = Color(0xFFD86C78);
-  static const Color errorSoft = Color(0xFFFCEEEF);
+  static const Color borderHairline = Color(0xFFE5E5E5);
+  static const Color like = Color(0xFFE50010);
+  static const Color success = Color(0xFF1B6E43);
+  static const Color successSoft = Color(0xFFEAF5EE);
+  static const Color warning = Color(0xFFB86E14);
+  static const Color error = Color(0xFFE50010);
+  static const Color errorSoft = Color(0xFFFDECEC);
 
   static const List<Color> chartPalette = [
-    Color(0xFFF0AAB9),
-    Color(0xFFDCC9EC),
-    Color(0xFFF5C9AE),
-    Color(0xFFB8DAC8),
-    Color(0xFFD9879C),
-    Color(0xFFE3CBD0),
+    Color(0xFF111111),
+    Color(0xFFE50010),
+    Color(0xFF555555),
+    Color(0xFF999999),
+    Color(0xFFC8C8C8),
+    Color(0xFF333333),
   ];
 }
 
-/// VarDrop Sade Editoryal Material 3 tema ve tipografi (Manrope + Fraunces + Space Mono).
+/// VarDrop H&M Editoryal Material 3 tema ve tipografi (Manrope + Fraunces + Space Mono).
 class AppTheme {
   const AppTheme._();
 
   static TextStyle displaySerif({
     double fontSize = 30,
     Color color = AppColors.inkPrimary,
-    FontWeight fontWeight = FontWeight.w400,
+    FontWeight fontWeight = FontWeight.w500,
     double letterSpacing = 0.0,
   }) {
     return GoogleFonts.fraunces(
@@ -83,7 +83,7 @@ class AppTheme {
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: const ColorScheme.light(
         primary: AppColors.brandForest,
-        onPrimary: AppColors.inkPrimary,
+        onPrimary: AppColors.surfaceCard,
         secondary: AppColors.brandSand,
         onSecondary: AppColors.inkPrimary,
         tertiary: AppColors.brandSandSoft,
@@ -137,7 +137,7 @@ class AppTheme {
         color: AppColors.surfaceCard,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(6),
           side: const BorderSide(color: AppColors.borderHairline),
         ),
       ),
@@ -148,50 +148,51 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceCard,
+        fillColor: AppColors.surfaceTile,
         hintStyle: GoogleFonts.manrope(
           fontSize: 14,
           color: AppColors.inkSecondary,
         ),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 15,
-          vertical: 14,
+          horizontal: 14,
+          vertical: 13,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: AppColors.borderHairline),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: AppColors.borderHairline),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.brandForest, width: 1.4),
+          borderRadius: BorderRadius.circular(4),
+          borderSide: const BorderSide(color: AppColors.inkPrimary, width: 1.4),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: AppColors.error, width: 1.2),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.brandForest,
-          foregroundColor: AppColors.inkPrimary,
+          backgroundColor: AppColors.inkPrimary,
+          foregroundColor: AppColors.surfaceCard,
           disabledBackgroundColor: AppColors.surfaceWarm,
           disabledForegroundColor: AppColors.inkSecondary,
           elevation: 0,
-          minimumSize: const Size.fromHeight(50),
+          minimumSize: const Size.fromHeight(48),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(4),
           ),
           textStyle: GoogleFonts.manrope(
-            fontSize: 14.5,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
+            letterSpacing: 0.3,
           ),
         ),
       ),
@@ -199,10 +200,10 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.inkPrimary,
           backgroundColor: AppColors.surfaceCard,
-          side: const BorderSide(color: AppColors.borderHairline),
-          minimumSize: const Size.fromHeight(48),
+          side: const BorderSide(color: AppColors.inkPrimary, width: 1),
+          minimumSize: const Size.fromHeight(46),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(4),
           ),
           textStyle: GoogleFonts.manrope(
             fontSize: 14,
@@ -218,7 +219,7 @@ class AppTheme {
           fontWeight: FontWeight.w500,
         ),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
     );
   }
