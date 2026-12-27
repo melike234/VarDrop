@@ -14,9 +14,13 @@ Gardırop İstatistikleri görünümü:
 
 ## 2. Ekran 17 — Profil ve Bildirim Merkezi (`/profile`)
 
-2 çizgili editoryal sekme:
-1. **`Hesabım`:** Monogram avatar, ad/e-posta/rol, `#stil` etiketleri, 3'lü özet şeridi (`Parça · Kombin · Beğeni`), `Profili Düzenle` alt çekmecesi (81 il aramalı `TurkeyCityPickerSheet` + stil etiketleri) ve güvenli **`Çıkış Yap`**.
-2. **`Bildirimler`:** Okunmamış nokta işaretli bildirim kartları, dokununca okundu işaretleme ve silme.
+2 çizgili editoryal sekme (`AppBar` altında `TabBar`):
+1. **`Hesabım`:**
+   - Başlık satırı (`Row`): Solda **`#111111` yuvarlak `CircleAvatar`** (`radius: 28`) içinde kullanıcının adının **tek baş harfi** (`displayName[0].toUpperCase()`), sağında ad soyad (`Fraunces`), e-posta ve rol etiketi.
+   - Altında `#stil` etiketleri ve 3'lü özet şeridi (`Parça · Kombin · Beğeni`).
+   - Altında **`Profili Düzenle`** butonu — tıklandığında alttan **açılır Bottom Sheet** açılır: `Ad Soyad` metin alanı, `Şehir` seçici satırı (tıklandığında **81 il aramalı `TurkeyCityPickerSheet`** açılır), en fazla 3 seçilebilir `Stil Etiketi` çipleri ve tam genişlik **`Kaydet`** butonu (doğrudan sayfa içinde değil, açılır pencerede düzenlenir).
+   - En altta güvenli **`Çıkış Yap`** aksiyonu.
+2. **`Bildirimler (N)`:** Okunmamış nokta işaretli bildirim kartları, dokununca okundu işaretleme ve silme.
 
 ---
 

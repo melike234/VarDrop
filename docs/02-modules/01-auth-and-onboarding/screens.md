@@ -15,11 +15,11 @@ Tüm ekranlar **`docs/01-core/05-ui-ux-design-system.md`** (Minimalist Editoryal
 
 ## 2. Ekran 2 — Giriş Yap (`/login`)
 
-- **Görsel Yapı:**
-  - Üstte sade gri (`#F4F4F4`) yumuşak başlık alanı + `VARDROP` logosu + `Fraunces` *"Tekrar hoş geldin"* başlığı.
-  - Ortada `SafeArea` + `SingleChildScrollView` içinde temiz beyaz form: E-posta alanı, şifre görünürlük ikonu (`Icons.visibility_off_outlined`) olan Şifre alanı.
-  - Tam genişlik hap (**pill**) **`#111111`** **`Giriş Yap`** butonu (`#111111` kalın metin; yüklenirken `CircularProgressIndicator`).
-  - Alt kısımda *"Hesabın yok mu? **Kayıt Ol**"* bağlantısı (`/register`).
+- **Görsel Yapı (Gerçek Uygulama Yerleşimi):**
+  - Saf beyaz (`#FFFFFF`) arka plan üzerinde ortalanmış **`VARDROP`** (`Fraunces`, `34sp`, `letterSpacing: 3.0`) marka başlığı ve hemen altında *"Dijital gardırobun ve günlük kombin rehberin"* alt başlığı (*"Tekrar hoş geldin"* başlığı kullanılmaz).
+  - Ortada `SafeArea` + `SingleChildScrollView` içinde `1px #E5E5E5` ince kenarlıklı beyaz kart (`borderRadius: 16dp`, `padding: 20dp`): **`Giriş Yap`** başlığı, **`E-posta`** (`ornek@mail.com`, posta ikonu), şifre görünürlük ikonu (`Icons.visibility_off_outlined`) olan **`Şifre`** (`En az 6 karakter`, kilit ikonu) ve tam genişlik **`#111111`** **`Giriş Yap`** butonu (beyaz yazı; yüklenirken `CircularProgressIndicator`).
+  - Kartın hemen altında **`Test Hesabı Seç (11 Hazır Kullanıcı)`** yazılı tek bir çerçeveli `OutlinedButton.icon` butonu yer alır. Bu butona tıklandığında alttan **açılır-kapanır liste çekmecesi (`DraggableScrollableSheet`)** açılır; 11 test hesabı tek tek kaydırılabilir satır kartları halinde listelenir ve tek dokunuşla ilgili hesaba giriş yapılır (ekranda açık chip listesi gösterilmez).
+  - En altta ortalanmış *"Hesabın yok mu? **Kayıt Ol**"* bağlantısı (`/register`).
 - **Durumlar:** Hata durumunda form üstünde anlaşılır kırmızı hata kutusu; klavye açıldığında sıfır taşma (`RenderFlex overflow`).
 
 ---
