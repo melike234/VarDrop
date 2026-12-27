@@ -364,7 +364,9 @@ class _LoginScreenState extends State<LoginScreen> {
               OutlinedButton.icon(
                 onPressed: auth.isLoading ? null : _openDemoAccountPicker,
                 icon: const Icon(Icons.people_outline_rounded, size: 18),
-                label: const Text('Test Hesabı Seç (10 Hazır Kullanıcı)'),
+                label: Text(
+                  'Test Hesabı Seç (${_demoAccounts.length} Hazır Kullanıcı)',
+                ),
               ),
               const SizedBox(height: 18),
               Row(

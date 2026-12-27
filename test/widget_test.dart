@@ -55,7 +55,7 @@ void main() {
 
     expect(find.text('VARDROP'), findsOneWidget);
     expect(find.text('Giriş Yap'), findsAtLeastNWidgets(1));
-    expect(find.text('Test Hesabı Seç (10 Hazır Kullanıcı)'), findsOneWidget);
+    expect(find.text('Test Hesabı Seç (11 Hazır Kullanıcı)'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
   });
 }
