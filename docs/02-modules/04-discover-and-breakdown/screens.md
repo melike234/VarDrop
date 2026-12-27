@@ -1,6 +1,6 @@
 # Modül 4 — Ekranlar ve Tasarım Düzeni (`04-discover-and-breakdown/screens.md`)
 
-Tüm ekranlar `pdd/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tasarım dili) kurallarına uyar.
+Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tasarım dili) kurallarına uyar.
 
 ---
 

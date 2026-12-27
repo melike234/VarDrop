@@ -2,7 +2,7 @@
 
 **Amaç:** Gardırop İstatistikleri (*Cost-Per-Wear*, kullanım oranı, halka grafik), Profil & Bildirim Merkezi ve Admin Rol/Katalog Yönetim Panelini geliştirmek.
 
-**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
+**Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
 ## Promptlar
 

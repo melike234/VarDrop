@@ -2,7 +2,7 @@
 
 **Amaç:** İnteraktif Dijital Gardırop CRUD, 3/2 sütunlu `Dolabım` ekranı, Cloudinary görsel yükleme, Arşivlenenler ve Giyim Başına Maliyet (*Cost-Per-Wear*) özelliklerini geliştirmek.
 
-**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
+**Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
 ## Promptlar
 

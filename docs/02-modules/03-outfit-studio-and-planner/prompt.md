@@ -2,7 +2,7 @@
 
 **Amaç:** *"Gidilecek Yere Göre / Bugün Ne Giysem?"* (Open-Meteo hava durumu + ortam + renk uyumu), *Beni Giydir (Dress Me)* katmanlı kombin stüdyosu ve haftalık/aylık kombin takvimini geliştirmek.
 
-**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
+**Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
 ## Promptlar
 

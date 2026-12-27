@@ -2,7 +2,7 @@
 
 **Amaç:** Renk teorisine dayalı Renk Uyumu Motoru (*Color Swatches*), dolaptan tamamlayıcı katman eşleştirme ve Stil Danışmanına Sor (`style_requests`) akışını geliştirmek.
 
-**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
+**Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
 ## Promptlar
 

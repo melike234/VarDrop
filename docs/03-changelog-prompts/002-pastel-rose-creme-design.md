@@ -1,7 +1,7 @@
 # Changelog Prompt 002 — Pastel Rose & Creme Tasarım Sistemi, Desenli Arka Plan, 4'lü Alt Menü ve P-x.y / AC-x.y İzlenebilirlik
 
 - **Tarih:** 2026-12-25
-- **Kapsam:** `pdd/00-master-prompt.md`, `pdd/README.md`, `pdd/01-core/02-architecture-rules.md`, `pdd/01-core/05-ui-ux-design-system.md`, `pdd/02-modules/*/prompt.md`, `lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/whering_bottom_nav.dart`, `DeveloperDocs.md`
+- **Kapsam:** `docs/00-master-prompt.md`, `docs/README.md`, `docs/01-core/02-architecture-rules.md`, `docs/01-core/05-ui-ux-design-system.md`, `docs/02-modules/*/prompt.md`, `lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/whering_bottom_nav.dart`, `DeveloperDocs.md`
 
 ## Promptlar
 
@@ -32,7 +32,7 @@ AppEmptyView ikonuna yumuşak pastel halka ve CTA butonuna hafif gül gölgesi e
 ## Kabul Kriterleri
 - **AC-0.1** Uygulama tüm ana ekranlarda Pastel Rose & Creme renk token'larıyla tutarlı görünür ve buton metinleri yüksek kontrastlıdır.
 - **AC-0.2** `Dolabım`, `Kombinler`, `Keşfet`, `Profil` ve `Giriş` ekranlarında `PastelBackdrop` ince deseni taşma olmadan çizilir.
-- **AC-0.3** `pdd/` dokümanları, `DeveloperDocs.md` ve Flutter kodu arasında renk/navigasyon tutarsızlığı kalmaz.
+- **AC-0.3** `docs/` dokümanları, `DeveloperDocs.md` ve Flutter kodu arasında renk/navigasyon tutarsızlığı kalmaz.
 - **AC-0.4** `flutter analyze` sıfır uyarı, `flutter test` %100 geçer.
 
 ## Kapsam Dışı

@@ -2,7 +2,7 @@
 
 **Amaç:** `stylist` rolü için parçalı Lookbook yayınlama ve stil talebi yanıtlama stüdyosu ile `moderator` rolü için onay kuyruğu ve şikayet inceleme panelini geliştirmek.
 
-**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` (özellikle `04-auth-and-roles.md`) ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
+**Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` (özellikle `04-auth-and-roles.md`) ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
 ## Promptlar
 

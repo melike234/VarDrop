@@ -2,7 +2,7 @@
 
 **VarDrop**; kullanıcıların kendi dolaplarını dijital olarak yönetebildiği, hava durumu ve gidilecek yere göre akıllı kombin önerileri alabildiği, keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği ve renk uyumu destekli stil asistanı sunan **Flutter & Firebase** tabanlı mobil uygulamadır.
 
-Bu proje, **Prompt Driven Development (PDD)** yaklaşımıyla geliştirilmektedir: tüm mimari kararlar, veri modeli, güvenlik kuralları ve modül gereksinimleri kod yazılmadan önce [`pdd/`](./pdd/README.md) klasöründe hiyerarşik olarak dokümante edilir ve kod üretimi bu dokümanlar üzerinden yürütülür.
+Bu proje, **Prompt Driven Development (PDD)** yaklaşımıyla geliştirilmektedir: tüm mimari kararlar, veri modeli, güvenlik kuralları ve modül gereksinimleri kod yazılmadan önce [`docs/`](./docs/README.md) klasöründe hiyerarşik olarak dokümante edilir ve kod üretimi bu dokümanlar üzerinden yürütülür.
 
 ---
 
@@ -43,11 +43,11 @@ Bu proje, **Prompt Driven Development (PDD)** yaklaşımıyla geliştirilmektedi
 
 ## PDD Dokümantasyon Yapısı
 
-Projenin tüm analiz, tasarım, veri modeli ve modül promptları [`pdd/`](./pdd/README.md) dizininde tutulmaktadır:
+Projenin tüm analiz, tasarım, veri modeli ve modül promptları [`docs/`](./docs/README.md) dizininde tutulmaktadır:
 
 ```text
 vardrop/
-├── pdd/
+├── docs/
 │   ├── README.md                     # PDD metodolojisi ve ilerleme indeksi
 │   ├── 00-master-prompt.md           # Tüm projeyi yöneten ana orkestrasyon promptu
 │   ├── 01-core/                      # Proje anayasası (mimari, 16 koleksiyon, roller, UI)

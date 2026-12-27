@@ -14,7 +14,7 @@ Bu klasör, **VarDrop** mobil uygulamasının **Prompt Driven Development (PDD)*
 ## Klasör Hiyerarşisi
 
 ```text
-pdd/
+docs/
 ├── README.md                          # Bu indeks dosyası
 ├── 00-master-prompt.md                # Ana orkestrasyon promptu
 │

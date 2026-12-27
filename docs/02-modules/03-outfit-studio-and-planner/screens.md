@@ -1,6 +1,6 @@
 # Modül 3 — Ekranlar ve Tasarım Düzeni (`03-outfit-studio-and-planner/screens.md`)
 
-Tüm ekranlar `pdd/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tasarım dili) ile %100 Türkçe arayüz kurallarına uyar.
+Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tasarım dili) ile %100 Türkçe arayüz kurallarına uyar.
 
 ---
 

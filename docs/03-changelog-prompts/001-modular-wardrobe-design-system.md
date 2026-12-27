@@ -1,7 +1,7 @@
 # Changelog Prompt 001 — Modüler Gardırop Tasarım Sistemi ve 4 Ek Özellik
 
 - **Tarih:** 2026-12-18
-- **Kapsam:** `pdd/01-core/01-project-overview.md`, `02-architecture-rules.md`, `03-database-schema.md`, `05-ui-ux-design-system.md`, `DeveloperDocs.md`
+- **Kapsam:** `docs/01-core/01-project-overview.md`, `02-architecture-rules.md`, `03-database-schema.md`, `05-ui-ux-design-system.md`, `DeveloperDocs.md`
 
 ## Değişiklik Özeti
 

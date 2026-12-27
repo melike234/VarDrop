@@ -10,7 +10,7 @@
 | İngilizce Ad | Türkçe Karşılığı | Ne İşe Yarar? |
 |---|---|---|
 | `lib/` | **Uygulama Kodları** | VarDrop'un tüm ekranları, tasarımları ve iş mantığı (Flutter/Dart). |
-| `pdd/` | **PDD Dokümanları** | Hocanın istediği hiyerarşik Türkçe tasarım ve prompt belgeleri. |
+| `docs/` | **PDD Dokümanları** | Hocanın istediği hiyerarşik Türkçe tasarım ve prompt belgeleri. |
 | `test/` | **Otomatik Testler** | Uygulamanın doğru çalıştığını doğrulayan 22 birim/widget testi. |
 | `android/` | **Android Ayarları** | Android telefon/emülatör derleme ve izin ayarları. |
 | `web/` | **Web Ayarları** | Chrome tarayıcıda çalıştırmak için gerekli ayarlar. |

@@ -1,6 +1,6 @@
 // [VERİTABANI KOLEKSİYON ADLARI] — 16 Cloud Firestore koleksiyonunun merkezi isim listesi.
 /// 16 Cloud Firestore koleksiyon adının tek merkezi sabiti.
-/// Referans: pdd/01-core/03-database-schema.md
+/// Referans: docs/01-core/03-database-schema.md
 class FirestorePaths {
   const FirestorePaths._();
 

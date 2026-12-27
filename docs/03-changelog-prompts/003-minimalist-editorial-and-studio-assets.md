@@ -1,7 +1,7 @@
 # Changelog Prompt 003 — Minimalist Editoryal Tasarım, 62 Yerel Stüdyo Görseli, Türkçe Yerelleştirme ve Başlatma Düzeltmeleri
 
 - **Tarih:** 2026-12-25
-- **Kapsam:** `pdd/01-core/05-ui-ux-design-system.md`, `pdd/README.md`, `DeveloperDocs.md`, `pubspec.yaml`, `assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/core/widgets/*`, `lib/features/auth/presentation/screens/login_screen.dart`, `lib/features/wardrobe/presentation/*`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`
+- **Kapsam:** `docs/01-core/05-ui-ux-design-system.md`, `docs/README.md`, `DeveloperDocs.md`, `pubspec.yaml`, `assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/core/widgets/*`, `lib/features/auth/presentation/screens/login_screen.dart`, `lib/features/wardrobe/presentation/*`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`
 
 ## Promptlar
 

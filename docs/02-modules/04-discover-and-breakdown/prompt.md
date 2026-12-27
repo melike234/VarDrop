@@ -2,7 +2,7 @@
 
 **Amaç:** Onaylı sosyal Keşfet akışı, *"Parçaları Gör"* çekmecesi, *"Dolabımda Benzeri Var mı?"* eşleştirme algoritması, opsiyonel harici ürün linki ve Klasörler / Valiz Listeleri yönetimini geliştirmek.
 
-**Bağlam:** `pdd/00-master-prompt.md`, `pdd/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
+**Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
 ## Promptlar
 

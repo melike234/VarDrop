@@ -1,6 +1,6 @@
 # Modül 1 — Ekranlar, Bileşenler ve Navigasyon (`01-auth-and-onboarding/screens.md`)
 
-Tüm ekranlar **`pdd/01-core/05-ui-ux-design-system.md`** (Minimalist Editoryal tasarım dili) kurallarına ve **%100 Türkçe** arayüze uyar.
+Tüm ekranlar **`docs/01-core/05-ui-ux-design-system.md`** (Minimalist Editoryal tasarım dili) kurallarına ve **%100 Türkçe** arayüze uyar.
 
 ---
 

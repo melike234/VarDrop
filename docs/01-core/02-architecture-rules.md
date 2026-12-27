@@ -74,7 +74,7 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
 | **Ağ & Görsel** | `http`, `image_picker`, `cached_network_image`, `url_launcher` | Cloudinary yükleme, Open-Meteo, önbellekli görseller ve harici ürün linkleri |
 | **UI & Tarih & Grafik** | `google_fonts`, `intl`, `flutter_staggered_grid_view`, `fl_chart` | Manrope/Fraunces/Space Mono fontları, Türkçe tarih, keşfet ızgarası, gardırop grafikleri |
 
-> Yeni bir paket gereksinimi doğarsa önce bu dosya güncellenir ve `pdd/03-changelog-prompts/` altında kayıt altına alınır.
+> Yeni bir paket gereksinimi doğarsa önce bu dosya güncellenir ve `docs/03-changelog-prompts/` altında kayıt altına alınır.
 
 ---
 

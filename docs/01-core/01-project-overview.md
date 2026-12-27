@@ -102,4 +102,4 @@ Aşağıdaki 18 ekran proje kapsamını ve en az 15 ekran gereksinimini karşıl
 - [x] **Ekran Kapsamı:** En az 15 fonksiyonel ekran (hedef: 18 ekran).
 - [x] **Yetkilendirme:** 4 rol (`user`, `stylist`, `moderator`, `admin`) hem UI hem `firestore.rules` seviyesinde korumalı.
 - [x] **Kullanıcı Deneyimi:** Tüm veri ekranlarında Loading, Error (tekrar dene) ve Empty durumları; taşmasız responsive düzen.
-- [x] **Süreç Disiplini:** Hiyerarşik PDD dokümantasyonu (`pdd/`) ve düzenli, atomik GitHub commit geçmişi.
+- [x] **Süreç Disiplini:** Hiyerarşik PDD dokümantasyonu (`docs/`) ve düzenli, atomik GitHub commit geçmişi.

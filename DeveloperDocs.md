@@ -26,7 +26,7 @@ vardrop/
 ├── assets/wardrobe/                      # 62 yerel stüdyo görseli (women/ 39 + men/ 23, 0ms yükleme)
 ├── assets/discover/                      # 34 yerel Keşfet stüdyo görseli (look_01..34.jpg, 0ms yükleme)
 ├── README.md                             # Proje genel tanıtımı ve yol haritası
-└── pdd/                                  # Hiyerarşik Prompt Driven Development (PDD) merkezi
+└── docs/                                  # Hiyerarşik Prompt Driven Development (PDD) merkezi
     ├── README.md                         # PDD metodolojisi ve ilerleme tablosu
     ├── 00-master-prompt.md               # Tüm projeyi yöneten ana orkestrasyon promptu
     ├── 01-core/                          # Değişmez proje anayasası (5 çekirdek doküman)
@@ -48,12 +48,12 @@ vardrop/
 | Yol | Sorumluluk | Temel Giriş Noktaları |
 |---|---|---|
 | **[`README.md`](README.md)** | Ürün özeti, teknoloji yığını, roller ve faz yol haritası | **[`Temel Özellikler`](README.md#L9)** |
-| **[`pdd/00-master-prompt.md`](pdd/00-master-prompt.md)** | Tüm modüller için zorunlu okuma sırası ve kalite kuralları | **[`Zorunlu Referans Sırası`](pdd/00-master-prompt.md#L11)** |
-| **[`pdd/01-core/01-project-overview.md`](pdd/01-core/01-project-overview.md)** | 7 modül kapsamı, 18 ekran envanteri ve uçtan uca senaryolar | **[`Planlanan Ekran Envanteri`](pdd/01-core/01-project-overview.md#L58)** |
-| **[`pdd/01-core/02-architecture-rules.md`](pdd/01-core/02-architecture-rules.md)** | Feature-First klasörleme, Provider, GoRouter, Cloudinary ve Open-Meteo | **[`Proje Klasör Yapısı`](pdd/01-core/02-architecture-rules.md#L21)** |
-| **[`pdd/01-core/03-database-schema.md`](pdd/01-core/03-database-schema.md)** | 16 Firestore koleksiyonu, alan tipleri ve bileşik indeksler | **[`16 Koleksiyonluk Genel Envanter`](pdd/01-core/03-database-schema.md#L17)** |
-| **[`pdd/01-core/04-auth-and-roles.md`](pdd/01-core/04-auth-and-roles.md)** | 4 rol CRUD yetki matrisi, `firestore.rules` ve güvenlik testleri | **[`16 Koleksiyon CRUD Yetki Matrisi`](pdd/01-core/04-auth-and-roles.md#L33)** |
-| **[`pdd/01-core/05-ui-ux-design-system.md`](pdd/01-core/05-ui-ux-design-system.md)** | Görsel tasarım dili, bileşenler, 4 durum ve responsive kuralları | **[`Renk Paleti`](pdd/01-core/05-ui-ux-design-system.md#L16)** |
+| **[`docs/00-master-prompt.md`](docs/00-master-prompt.md)** | Tüm modüller için zorunlu okuma sırası ve kalite kuralları | **[`Zorunlu Referans Sırası`](docs/00-master-prompt.md#L11)** |
+| **[`docs/01-core/01-project-overview.md`](docs/01-core/01-project-overview.md)** | 7 modül kapsamı, 18 ekran envanteri ve uçtan uca senaryolar | **[`Planlanan Ekran Envanteri`](docs/01-core/01-project-overview.md#L58)** |
+| **[`docs/01-core/02-architecture-rules.md`](docs/01-core/02-architecture-rules.md)** | Feature-First klasörleme, Provider, GoRouter, Cloudinary ve Open-Meteo | **[`Proje Klasör Yapısı`](docs/01-core/02-architecture-rules.md#L21)** |
+| **[`docs/01-core/03-database-schema.md`](docs/01-core/03-database-schema.md)** | 16 Firestore koleksiyonu, alan tipleri ve bileşik indeksler | **[`16 Koleksiyonluk Genel Envanter`](docs/01-core/03-database-schema.md#L17)** |
+| **[`docs/01-core/04-auth-and-roles.md`](docs/01-core/04-auth-and-roles.md)** | 4 rol CRUD yetki matrisi, `firestore.rules` ve güvenlik testleri | **[`16 Koleksiyon CRUD Yetki Matrisi`](docs/01-core/04-auth-and-roles.md#L33)** |
+| **[`docs/01-core/05-ui-ux-design-system.md`](docs/01-core/05-ui-ux-design-system.md)** | Görsel tasarım dili, bileşenler, 4 durum ve responsive kuralları | **[`Renk Paleti`](docs/01-core/05-ui-ux-design-system.md#L16)** |
 
 ### Ana Mimari ve Veri Akışı
 
@@ -97,7 +97,7 @@ flowchart LR
 - **Firebase CLI / FlutterFire CLI:** Faz 2 başında kurulup bağlanacaktır.
 
 ### Standart Çalışma Akışı (PDD Disiplini)
-1. Yeni bir modüle veya değişikliğe başlamadan önce **`pdd/00-master-prompt.md`** ve ilgili **`pdd/01-core/`** dokümanlarını oku.
+1. Yeni bir modüle veya değişikliğe başlamadan önce **`docs/00-master-prompt.md`** ve ilgili **`docs/01-core/`** dokümanlarını oku.
 2. Önce PDD dokümanını güncelle ve ayrı bir `docs(pdd): ...` commit'i at.
 3. Ardından Flutter kodunu üret, `flutter analyze` ile sıfır hata doğrula ve `feat(...): ...` commit'i at.
 
@@ -114,13 +114,13 @@ flowchart LR
 | **Kıyafet & Kombin Görselleri** | Cloudinary Free Tier | `imageUrl` + `imagePublicId` | Sıkıştırılmış (`maxWidth: 1080`, `imageQuality: 80`) fotoğraf depolama |
 
 ### 16 Koleksiyon Özeti
-Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.md`](pdd/01-core/03-database-schema.md#L17)** dosyasında tanımlıdır:
+Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.md`](docs/01-core/03-database-schema.md#L17)** dosyasında tanımlıdır:
 - **Hesap & Kataloglar (4):** `users`, `categories`, `colors`, `occasions`
 - **Gardırop & Kombinler (4):** `wardrobe_items`, `wear_logs`, `outfits`, `outfit_schedules`
 - **Keşfet, Beğeni & Klasörler (5):** `discover_posts`, `discover_post_items`, `post_likes`, `saved_collections`, `saved_collection_items`
 - **Stil, Moderasyon & Bildirim (3):** `style_requests`, `content_reports`, `notifications`
 
-> **Şema Notu:** Koleksiyon sayısı 16'da sabit kalır; `wardrobe_items.price` (`number?`), `wardrobe_items.isArchived` (`bool`) ve `saved_collections.collectionType` (`lookbook` | `packing_list`) alanları **[`03-database-schema.md`](pdd/01-core/03-database-schema.md#L84)** içine işlenmiştir.
+> **Şema Notu:** Koleksiyon sayısı 16'da sabit kalır; `wardrobe_items.price` (`number?`), `wardrobe_items.isArchived` (`bool`) ve `saved_collections.collectionType` (`lookbook` | `packing_list`) alanları **[`03-database-schema.md`](docs/01-core/03-database-schema.md#L84)** içine işlenmiştir.
 
 ---
 
@@ -158,7 +158,7 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 ## 6. Uygulanan Özellikler (Mevcut Durum)
 
 ### 1. PDD Proje Anayasası ve Çekirdek Dokümantasyon (Faz 0 & Faz 1)
-- **Dosyalar:** **[`pdd/00-master-prompt.md`](pdd/00-master-prompt.md)**, **[`pdd/01-core/01-project-overview.md`](pdd/01-core/01-project-overview.md)**, **[`pdd/01-core/02-architecture-rules.md`](pdd/01-core/02-architecture-rules.md)**, **[`pdd/01-core/03-database-schema.md`](pdd/01-core/03-database-schema.md)**, **[`pdd/01-core/04-auth-and-roles.md`](pdd/01-core/04-auth-and-roles.md)**, **[`pdd/01-core/05-ui-ux-design-system.md`](pdd/01-core/05-ui-ux-design-system.md)**
+- **Dosyalar:** **[`docs/00-master-prompt.md`](docs/00-master-prompt.md)**, **[`docs/01-core/01-project-overview.md`](docs/01-core/01-project-overview.md)**, **[`docs/01-core/02-architecture-rules.md`](docs/01-core/02-architecture-rules.md)**, **[`docs/01-core/03-database-schema.md`](docs/01-core/03-database-schema.md)**, **[`docs/01-core/04-auth-and-roles.md`](docs/01-core/04-auth-and-roles.md)**, **[`docs/01-core/05-ui-ux-design-system.md`](docs/01-core/05-ui-ux-design-system.md)**
 - **Durum:** 18 ekranlık kapsam, 16 Firestore koleksiyonu, 4 rol yetki matrisi, tasarım sistemi ve Modül 1 PDD dokümanları tamamlandı.
 
 ### 2. Flutter İskeleti, Tema Sistemi, 16 Koleksiyonluk `firestore.rules` ve Modül 1 Auth (Faz 2 — Adım 2)

@@ -2,7 +2,7 @@
 
 ## 1. Rol Bazlı Erişim Kuralları
 
-Bu modül tüm kullanıcıların uygulamaya giriş kapısıdır ve `pdd/01-core/04-auth-and-roles.md` dosyasındaki çift katmanlı güvenlik modelini uygular:
+Bu modül tüm kullanıcıların uygulamaya giriş kapısıdır ve `docs/01-core/04-auth-and-roles.md` dosyasındaki çift katmanlı güvenlik modelini uygular:
 
 | Durum / Rol | Erişebildiği Rotalar | Yönlendirme / Kısıtlama |
 |---|---|---|
