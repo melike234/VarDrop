@@ -29,6 +29,7 @@ vardrop/
 └── docs/                                  # Hiyerarşik Prompt Driven Development (PDD) merkezi
     ├── README.md                         # PDD metodolojisi ve ilerleme tablosu
     ├── 00-master-prompt.md               # Tüm projeyi yöneten ana orkestrasyon promptu
+    ├── traceability.md                   # Prompt (P-x.y) -> Kod -> Test (AC-x.y) izlenebilirlik matrisi
     ├── 01-core/                          # Değişmez proje anayasası (5 çekirdek doküman)
     │   ├── 01-project-overview.md        # Vizyon, kapsam, 18 ekran envanteri, başarı kriterleri
     │   ├── 02-architecture-rules.md      # Sade Feature-First mimari, Provider, GoRouter, servisler

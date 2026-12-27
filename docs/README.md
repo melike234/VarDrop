@@ -17,6 +17,7 @@ Bu klasör, **VarDrop** mobil uygulamasının **Prompt Driven Development (PDD)*
 docs/
 ├── README.md                          # Bu indeks dosyası
 ├── 00-master-prompt.md                # Ana orkestrasyon promptu
+├── traceability.md                    # Prompt (P-x.y) -> Kod -> Test (AC-x.y) izlenebilirlik matrisi
 │
 ├── 01-core/                           # Çekirdek proje anayasası (tüm modüller buna uyar)
 │   ├── 01-project-overview.md         # Proje vizyonu, hedef kitle, kapsam
@@ -53,6 +54,7 @@ docs/
 | Aşama | Dosya / Modül | Prompt Kimlikleri | Durum |
 |---|---|---|---|
 | Giriş | `00-master-prompt.md` | — | ✅ Tamamlandı |
+| İzlenebilirlik | `traceability.md` | `P-0.1` – `P-7.4` | ✅ Tamamlandı (29 Prompt → Kod → 31 Test) |
 | Core 1 | `01-core/01-project-overview.md` | — | ✅ Tamamlandı |
 | Core 2 | `01-core/02-architecture-rules.md` | — | ✅ Tamamlandı |
 | Core 3 | `01-core/03-database-schema.md` | — | ✅ Tamamlandı |
