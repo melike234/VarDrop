@@ -23,6 +23,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   static const _demoPass = 'VarDrop123!';
   static const List<_DemoAccount> _demoAccounts = [
+    _DemoAccount('Melike Yetmen', 'melike@vardrop.app', 'Kullanıcı', 'Sıfırdan boş dolap · Malatya'),
     _DemoAccount('Zeynep Kaya', 'user1@vardrop.app', 'Kullanıcı', '12 kıyafet, 4 kombin, takvim'),
     _DemoAccount('Melike Yönetici', 'admin@vardrop.app', 'Yönetici', 'Admin paneli & rol yönetimi'),
     _DemoAccount('Selin Stilist', 'stylist1@vardrop.app', 'Stilist', 'Lookbook & stil soruları'),
