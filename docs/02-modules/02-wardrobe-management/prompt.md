@@ -7,13 +7,19 @@
 ## Promptlar
 
 ### P-2.1 – Görsel Servisi, Katalog ve Gardırop Veri Modelleri
+```text
 `CloudinaryService` (Unsigned Upload Preset), `AppNetworkImage` (pastel shimmer placeholder), `CatalogModels` (`DefaultCatalogs`) ve `WardrobeItemModel` (`costPerWear`, `isArchived`) sınıflarını oluştur.
+```
 
 ### P-2.2 – Gardırop & Katalog Repository ve Provider Katmanı
+```text
 `CatalogRepository`, `WardrobeRepository` (atomik *"Bugün Giydim"* `wear_logs` + `wearCount`), `CatalogProvider` ve `WardrobeProvider` (arama, kategori, mevsim, ortam, favori filtreleme) sınıflarını yaz.
+```
 
 ### P-2.3 – Dolabım, Ekleme/Düzenleme ve Detay Ekranları
+```text
 `WardrobeScreen` (`PastelBackdrop` üzerinde `PARÇALAR | KOMBİNLER | KLASÖRLER`, 3/2 sütun seçici, `Arşivlenenler`, pastel gül `+` FAB), `WardrobeItemFormScreen`, `WardrobeItemDetailScreen` ve `test/wardrobe_item_model_test.dart` birim testlerini uygula.
+```
 
 ## Kabul Kriterleri
 

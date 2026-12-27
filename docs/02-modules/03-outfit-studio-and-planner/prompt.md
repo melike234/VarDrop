@@ -7,13 +7,19 @@
 ## Promptlar
 
 ### P-3.1 – Open-Meteo Hava Durumu Servisi ve Kombin Modelleri
+```text
 `WeatherService` (Open-Meteo anlık hava durumu + 8 sn timeout + manuel hava durumu fallback), `OutfitModel` ve `OutfitScheduleModel` sınıflarını geliştir.
+```
 
 ### P-3.2 – Kombin Deposu ve Akıllı Öneri / Planlama Provider'ı
+```text
 `OutfitRepository` ve `OutfitProvider` (soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak havada çıkarma, *Dress Me* sabitleme/karıştırma, atomik *"Giyildi İşaretle"*) sınıflarını yaz.
+```
 
 ### P-3.3 – Kombinler Stüdyosu ve Haftalık/Aylık Takvim Ekranları
+```text
 `StudioScreen` (`PastelBackdrop` üzerinde `Gidilecek Yere Göre` | `Beni Giydir` | `Takvim`), `TodaySuggestionTab`, `DressMeTab`, `CalendarScreen` ve `test/outfit_suggestion_test.dart` testlerini uygula.
+```
 
 ## Kabul Kriterleri
 

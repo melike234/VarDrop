@@ -7,13 +7,19 @@
 ## Promptlar
 
 ### P-4.1 – Keşfet & Koleksiyon Modelleri ve Firestore Deposu
+```text
 `DiscoverPostModel`, `DiscoverPostItemModel`, `SavedCollectionModel` (`lookbook` | `packing_list`) ve `DiscoverRepository` (`post_likes/{uid}_{postId}`, `content_reports`, `saved_collections`, `saved_collection_items`) sınıflarını oluştur.
+```
 
 ### P-4.2 – Dolap Eşleştirme Motoru ve Keşfet Provider'ı
+```text
 `DiscoverProvider` içinde *"Dolabımda Benzeri Var mı?"* (`exact` / `similar` / `none`) eşleştirme algoritmasını, beğeni, şikayet ve karma koleksiyon yönetimini yaz.
+```
 
 ### P-4.3 – Keşfet, Klasörler/Valizler Ekranları ve Çekmeceler
+```text
 `DiscoverScreen` (`PastelBackdrop`), `CollectionsScreen`, `OutfitBreakdownSheet`, `SaveToCollectionSheet` ve `test/wardrobe_match_test.dart` testlerini uygula.
+```
 
 ## Kabul Kriterleri
 

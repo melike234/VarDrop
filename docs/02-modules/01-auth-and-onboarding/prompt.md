@@ -1,19 +1,25 @@
 # Modül 1 — Uygulama Promptu (`01-auth-and-onboarding/prompt.md`)
 
-**Amaç:** Kimlik doğrulama, ilk kurulum (onboarding), rol korumalı yönlendirme, Pastel Rose & Creme tema sistemi, 4'lü alt navigasyon ve 16 koleksiyonluk `firestore.rules` çekirdeğini oluşturmak.
+**Amaç:** Kimlik doğrulama, ilk kurulum (onboarding), rol korumalı yönlendirme, Minimalist Editoryal tema sistemi, 4'lü alt navigasyon ve 16 koleksiyonluk `firestore.rules` çekirdeğini oluşturmak.
 
 **Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` (özellikle `04-auth-and-roles.md` ve `05-ui-ux-design-system.md`) ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
 ## Promptlar
 
 ### P-1.1 – Güvenlik Kuralları, İndeksler ve Çekirdek Tema/Altyapı
-`firestore.rules` (16 koleksiyon, 4 rol RBAC), `firestore.indexes.json`, sabitler (`app_config.dart`, `app_roles.dart`, `firestore_paths.dart`, `turkey_cities.dart`), `AppTheme` (Pastel Rose & Creme token'ları + `Manrope`/`Fraunces`/`Space Mono`), `Validators`, `ErrorMapper`, ortak durum bileşenleri (`AppLoadingView`, `AppErrorView`, `AppEmptyView`, `PastelBackdrop`, `RoleGuard`, `WheringBottomNav`) ve 4 sekmeli rol korumalı `AppRouter` (`StatefulShellRoute`) altyapısını üret.
+```text
+`firestore.rules` (16 koleksiyon, 4 rol RBAC), `firestore.indexes.json`, sabitler (`app_config.dart`, `app_roles.dart`, `firestore_paths.dart`, `turkey_cities.dart`), `AppTheme` (Minimalist Editoryal token'ları + `Manrope`/`Fraunces`/`Space Mono`), `Validators`, `ErrorMapper`, ortak durum bileşenleri (`AppLoadingView`, `AppErrorView`, `AppEmptyView`, `PastelBackdrop`, `RoleGuard`, `WheringBottomNav`) ve 4 sekmeli rol korumalı `AppRouter` (`StatefulShellRoute`) altyapısını üret.
+```
 
 ### P-1.2 – Auth Veri Katmanı ve Durum Yönetimi
+```text
 `UserModel` (`fromFirestore`, `toCreateFirestoreMap` ile rol yükseltme engeli), `AuthRepository` (Firebase Auth + `users/{uid}`) ve `AuthProvider` sınıflarını oluştur.
+```
 
 ### P-1.3 – Auth & Onboarding Ekranları ve Uygulama Giriş Noktası
-`SplashScreen`, `LoginScreen` (10 hazır çoklu-rol test hesabı seçicisi dâhil), `RegisterScreen`, `OnboardingScreen`, `AccountDisabledScreen`, `lib/main.dart` ve `lib/app.dart` dosyalarını %100 Türkçe arayüz ve taşmasız responsive yapıyla geliştir.
+```text
+`SplashScreen`, `LoginScreen` (11 hazır çoklu-rol test hesabı seçicisi dâhil), `RegisterScreen`, `OnboardingScreen`, `AccountDisabledScreen`, `lib/main.dart` ve `lib/app.dart` dosyalarını %100 Türkçe arayüz ve taşmasız responsive yapıyla geliştir.
+```
 
 ## Kabul Kriterleri
 

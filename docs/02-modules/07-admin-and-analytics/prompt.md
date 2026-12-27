@@ -7,13 +7,19 @@
 ## Promptlar
 
 ### P-7.1 – Bildirim, Analitik Özet Modelleri ve Admin/Analitik Deposu
+```text
 `NotificationModel`, `WardrobeAnalyticsSummary` (kullanım oranı, toplam dolap değeri, ortalama CPW, en çok giyilen 3 parça ve hiç giyilmeyenler), `AdminAnalyticsRepository` ve `AdminAnalyticsProvider` sınıflarını oluştur.
+```
 
 ### P-7.2 – Gardırop İstatistikleri ve Profil/Bildirim Ekranları
+```text
 `AnalyticsScreen` (`fl_chart` halka grafik, `Space Mono` metrikler) ve `ProfileNotificationsScreen` (`PastelBackdrop` üzerinde Bildirimler + Profil/Şehir/Stil ayarları) ekranlarını geliştir.
+```
 
 ### P-7.3 – Admin Paneli ve Analitik Birim Testleri
+```text
 `AdminPanelScreen` (kullanıcı rol/aktiflik yönetimi, katalog CRUD, tek tıkla katalog/örnek Keşfet yükleyici, canlı sistem özeti) ve `test/analytics_summary_test.dart` testlerini uygula.
+```
 
 ## Kabul Kriterleri
 

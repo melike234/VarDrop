@@ -7,10 +7,14 @@
 ## Promptlar
 
 ### P-6.1 – Moderasyon Modeli, Deposu ve RBAC Kontratı
+```text
 `ContentReportModel`, `ModerationRepository` ve `ModerationProvider` sınıflarını oluştur; Stylist gönderileri `status: 'pending'`, Admin gönderileri `status: 'approved'` başlasın ve moderatör güncellemeleri `firestore.rules` alan kısıtına (`['status', 'moderationNote', 'updatedAt']`) tam uysun.
+```
 
 ### P-6.2 – Stylist Stüdyosu ve Moderatör Paneli Ekranları
+```text
 `StylistStudioScreen`, `CreateLookbookSheet`, `ModeratorPanelScreen` ve `test/moderation_rules_contract_test.dart` testlerini uygula.
+```
 
 ## Kabul Kriterleri
 

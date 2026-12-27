@@ -7,10 +7,14 @@
 ## Promptlar
 
 ### P-5.1 – Stil Talebi Modeli, Deposu ve Renk Uyumu Motoru
+```text
 `StyleRequestModel`, `StyleRequestRepository` ve `StyleAssistantProvider` (`colors.compatibleColorIds` matrisine göre uyumlu renk paleti çipleri ve farklı katman dolap eşleştirme) sınıflarını oluştur.
+```
 
 ### P-5.2 – Stil Asistanı Ekranı ve Sekmeleri
+```text
 `StyleAssistantScreen`, `ColorHarmonyTab` (tek dokunuşla *"İkiliyi Kombin Yap"*), `StyleRequestsTab` (1 soru + 1 stylist yanıtı) ve `test/color_harmony_test.dart` testlerini uygula.
+```
 
 ## Kabul Kriterleri
 
