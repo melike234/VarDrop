@@ -4,12 +4,13 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 
 ---
 
-## 1. Stüdyo Ana Kabuğu (`/studio` — 3 Alt Sekme)
+## 1. Kombinler Ana Kabuğu (`/studio` — 4 Alt Sekme)
 
-Üstte `Stüdyo` başlığı altında çizgili editoryal sekmeler yer alır:
-1. **`Dress Me`** (Ekran 8)
-2. **`Bugün Ne Giysem?`** (Ekran 7)
-3. **`Kombinlerim`** (Kayıtlı/Favori kombin listesi ve tek tıkla takvime bağlama)
+Üstte `Kombinler` başlığı ve `Stil Asistanı` kısayolu altında 4 editoryal sekme yer alır:
+1. **`Kayıtlılar`** (Flat-lay kolaj kombin kartları, `+ Kombin Oluştur` dolaptan doğrudan parça seçici ve tam detay görünümü)
+2. **`Öneri`** (Otomatik konum/hava durumuna ve gidilecek yere göre kombin önerisi — Ekran 7)
+3. **`Beni Giydir`** (*Dress Me* 3/4 katmanlı swipe kombin stüdyosu — Ekran 8)
+4. **`Takvim`** (Gömülü haftalık/aylık kombin planlayıcı — Ekran 9)
 
 ### 1.1. Ekran 8 — *Dress Me* Swipe Kombin Stüdyosu
 - Üst aksiyon satırı: Solda koyu `#111111` dış giyim katman / mevsim filtre butonu, sağda **`#111111` `Kaydet`** hap butonu.
@@ -27,7 +28,7 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 
 ## 2. Ekran 9 — Haftalık Şerit & Aylık Kombin Takvimi (`/calendar`)
 
-- **Üst Bar (Play Store Screen 8 Referanslı):** Solda sıcaklık + seçili tarih (`17°C · 21 Ara 2026`), sağda **Valiz / Seyahat Listeleri** (bavul ikonu -> `/discover`) ve **Aylık Takvim Aç/Kapat** ikonu.
+- **Üst Bar:** Solda sıcaklık + seçili tarih (`17°C · 21 Ara 2026`), sağda **Aylık Takvim Aç/Kapat** ikonu (Valiz kısayolu kaldırılmıştır).
 - **Haftalık Hızlı Plan Şeridi:** `Pzt · Sal · Çar · Per · Cum · Cmt · Paz` 7 günlük yatay şerit; seçili gün **`#111111` yuvarlatılmış kare** ile vurgulanır, planlı günlerde nokta işareti görünür.
 - **Açılır Aylık 7 Sütunlu Takvim:** `< Aralık 2026 >` ay geçişli tam takvim ızgarası.
 - **Seçili Gün Kartı:**

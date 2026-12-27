@@ -9,10 +9,10 @@ Bu modül tüm kullanıcıların uygulamaya giriş kapısıdır ve `docs/01-core
 | **Misafir (Oturum yok)** | `/splash`, `/login`, `/register` | Diğer tüm rotalar otomatik `/login` ekranına yönlendirilir |
 | **Pasif Hesap (`isActive == false`)** | `/account-disabled` | Uygulama ekranlarına erişemez; bilgilendirme ve "Çıkış Yap" gösterilir |
 | **İlk Kurulum Eksik (`onboardingCompleted == false`)** | `/onboarding` | Kurulum tamamlanmadan ana sekmelere geçilemez |
-| **`user`** | 5 ana sekme (`/discover`, `/calendar`, `/assistant`, `/studio`, `/wardrobe`), `/profile`, `/analytics` | `/stylist`, `/moderator`, `/admin` rotalarına erişemez |
-| **`stylist`** | `user` rotaları + `/stylist` | `/moderator` ve `/admin` rotalarına erişemez |
-| **`moderator`** | `user` rotaları + `/moderator` | `/stylist` ve `/admin` rotalarına erişemez |
-| **`admin`** | Tüm rotalar (`/stylist`, `/moderator`, `/admin` dâhil) | Tam erişim |
+| **`user`** | 4 ana sekme (`/wardrobe`, `/studio`, `/discover`, `/profile`) + `/calendar`, `/assistant`, `/collections`, `/analytics` | `/stylist`, `/moderator`, `/admin` rotalarına erişemez |
+| **`stylist`** | Özel çalışma alanı: `/stylist` | Girişte doğrudan `/stylist` açılır; kullanıcı sekmelerine, `/moderator` ve `/admin` rotalarına erişemez |
+| **`moderator`** | Özel çalışma alanı: `/moderator` | Girişte doğrudan `/moderator` açılır; kullanıcı sekmelerine, `/stylist` ve `/admin` rotalarına erişemez |
+| **`admin`** | Girişte `/admin` + üstteki `⊞` menüsüyle tüm rotalar | Tam erişim |
 
 ---
 

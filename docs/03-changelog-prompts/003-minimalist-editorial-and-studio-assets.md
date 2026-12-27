@@ -14,8 +14,8 @@ AppColors ve AppTheme tanımlarını Minimalist Editoryal diline geçir:
 - Keskin 4–6dp köşe yuvarlaklıkları ve düz beyaz PastelBackdrop zemini.
 - 39 kadın + 23 erkek kategorize edilmiş stüdyo ürün görselini assets/wardrobe/women/ ve
   assets/wardrobe/men/ altına paketle; AppNetworkImage içinde assets/ yollarını 0ms Image.asset
-  ile, harici URL'leri CachedNetworkImage ile göster; tool/seed_demo_data.mjs ile 10 test
-  kullanıcısını (kadın/erkek ayrı) ve Keşfet gönderilerini canlı Firestore'a güncelle.
+  ile, harici URL'leri CachedNetworkImage ile göster; tool/seed_demo_data.mjs ile 11 test
+  kullanıcısını (kadın/erkek ayrı + boş dolap Melike hesabı) ve Keşfet gönderilerini canlı Firestore'a güncelle.
 ```
 
 ### P-0.4 – Türkçe Yerelleştirme, Firebase Başlatma Koruması ve Klavye/SSL UX Düzeltmeleri
@@ -32,7 +32,7 @@ AppColors ve AppTheme tanımlarını Minimalist Editoryal diline geçir:
 
 ## Kabul Kriterleri
 - [x] **AC-0.5** Minimalist Editoryal token'ları ve 4 sekmeli alt menü `test/pastel_theme_test.dart` ile doğrulanır.
-- [x] **AC-0.6** 62 yerel stüdyo görseli (1.4 MB) `AppNetworkImage` ile gecikmesiz (`0ms`) yüklenir ve 10 test kullanıcısı canlı Firestore'da güncel görsellerle çalışır.
+- [x] **AC-0.6** 62 yerel stüdyo görseli (1.4 MB) `AppNetworkImage` ile gecikmesiz (`0ms`) yüklenir ve 11 test kullanıcısı canlı Firestore'da güncel görsellerle çalışır.
 - [x] **AC-0.7** Türkçe yerelleştirme (`Locale('tr', 'TR')`), giriş/sekme geçişinde klavye kapatma ve `Firebase.apps.isEmpty` koruması aktif çalışır.
 - [x] **AC-0.8** `flutter analyze` sıfır uyarı, `flutter test` **25/25** geçer.
 

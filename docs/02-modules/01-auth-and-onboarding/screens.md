@@ -46,9 +46,8 @@ Tüm ekranlar **`docs/01-core/05-ui-ux-design-system.md`** (Minimalist Editoryal
 
 ## 5. Ana Kabuk ve Alt Navigasyon (`StatefulShellRoute`)
 
-Faz 2 kapsamında `WheringBottomNav` (4 ikonlu alt menü) ve her sekmenin temiz başlangıç ekranı hazırlanır:
-1. `/discover` — **Keşfet** (Dünya ikonu)
-2. `/calendar` — **Takvim** (Takvim ikonu)
-3. `/assistant` — **Stil** (Elmas ikonu)
-4. `/studio` — **Stüdyo** (Parıltı ikonu)
-5. `/wardrobe` — **Dolabım** (Askı/Dolap ikonu — aktifken `#111111` mavi)
+`WheringBottomNav` (4 ikonlu alt menü) standart kullanıcı (`user`) için aşağıdaki 4 sekmeyi sunar (aktif sekme `#111111` ikon + `#F2F2F2` hap vurgusu):
+1. `/wardrobe` — **Dolabım** (Askı/Dolap ikonu)
+2. `/studio` — **Kombinler** (Parıltı/Kombin ikonu)
+3. `/discover` — **Keşfet** (Keşfet ikonu)
+4. `/profile` — **Profil** (Profil ikonu)
