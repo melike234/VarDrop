@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 
-/// Indyx esintili 4 sade ince çizgili alt navigasyon çubuğu:
+/// alt navigasyon çubuğu:
 /// 0: Dolabım, 1: Kombinler, 2: Keşfet, 3: Profil.
 class WheringBottomNav extends StatelessWidget {
   const WheringBottomNav({
