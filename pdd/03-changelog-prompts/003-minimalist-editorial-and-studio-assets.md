@@ -1,18 +1,18 @@
-# Changelog Prompt 003 — H&M Editoryal Tasarım, 62 Yerel Stüdyo Görseli, Türkçe Yerelleştirme ve Başlatma Düzeltmeleri
+# Changelog Prompt 003 — Minimalist Editoryal Tasarım, 62 Yerel Stüdyo Görseli, Türkçe Yerelleştirme ve Başlatma Düzeltmeleri
 
 - **Tarih:** 2026-12-25
 - **Kapsam:** `pdd/01-core/05-ui-ux-design-system.md`, `pdd/README.md`, `DeveloperDocs.md`, `pubspec.yaml`, `assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/core/widgets/*`, `lib/features/auth/presentation/screens/login_screen.dart`, `lib/features/wardrobe/presentation/*`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`
 
 ## Promptlar
 
-### P-0.3 – H&M Editoryal Minimalizm Teması ve 62 Yerel Stüdyo Ürün Görseli
+### P-0.3 – Minimalist Editoryal Tema ve 62 Yerel Stüdyo Ürün Görseli
 ```text
-AppColors ve AppTheme tanımlarını H&M Editoryal Minimalizm diline geçir:
+AppColors ve AppTheme tanımlarını Minimalist Editoryal diline geçir:
 - background / surfaceCard: #FFFFFF (saf beyaz), surfaceTile: #F4F4F4 (stüdyo grisi)
 - inkPrimary / brandForest: #111111 (keskin siyah butonlar, FAB, ana metin), inkSecondary: #6B6B6B
-- like / actionIndigo / error: #E50010 (H&M imza kırmızısı), borderHairline: #E5E5E5
+- like / actionIndigo / error: #E50010 (editoryal imza kırmızısı), borderHairline: #E5E5E5
 - Keskin 4–6dp köşe yuvarlaklıkları ve düz beyaz PastelBackdrop zemini.
-- 39 kadın + 23 erkek kategorize edilmiş H&M stüdyo ürün görselini assets/wardrobe/women/ ve
+- 39 kadın + 23 erkek kategorize edilmiş stüdyo ürün görselini assets/wardrobe/women/ ve
   assets/wardrobe/men/ altına paketle; AppNetworkImage içinde assets/ yollarını 0ms Image.asset
   ile, harici URL'leri CachedNetworkImage ile göster; tool/seed_demo_data.mjs ile 10 test
   kullanıcısını (kadın/erkek ayrı) ve Keşfet gönderilerini canlı Firestore'a güncelle.
@@ -31,8 +31,8 @@ AppColors ve AppTheme tanımlarını H&M Editoryal Minimalizm diline geçir:
 ```
 
 ## Kabul Kriterleri
-- [x] **AC-0.5** H&M Editoryal token'ları ve 4 sekmeli alt menü `test/pastel_theme_test.dart` ile doğrulanır.
-- [x] **AC-0.6** 62 yerel H&M stüdyo görseli (1.4 MB) `AppNetworkImage` ile gecikmesiz (`0ms`) yüklenir ve 10 test kullanıcısı canlı Firestore'da güncel görsellerle çalışır.
+- [x] **AC-0.5** Minimalist Editoryal token'ları ve 4 sekmeli alt menü `test/pastel_theme_test.dart` ile doğrulanır.
+- [x] **AC-0.6** 62 yerel stüdyo görseli (1.4 MB) `AppNetworkImage` ile gecikmesiz (`0ms`) yüklenir ve 10 test kullanıcısı canlı Firestore'da güncel görsellerle çalışır.
 - [x] **AC-0.7** Türkçe yerelleştirme (`Locale('tr', 'TR')`), giriş/sekme geçişinde klavye kapatma ve `Firebase.apps.isEmpty` koruması aktif çalışır.
 - [x] **AC-0.8** `flutter analyze` sıfır uyarı, `flutter test` **25/25** geçer.
 

@@ -1,6 +1,6 @@
-# Modül 5 — Ekranlar ve Whering Tasarım Düzeni (`05-style-assistant/screens.md`)
+# Modül 5 — Ekranlar ve Tasarım Düzeni (`05-style-assistant/screens.md`)
 
-Alt menüdeki 3. sekme olan **Stil (`/assistant`)** ekranı, üstte 2 çizgili Whering sekmesinden oluşur:
+**Stil Asistanı (`/assistant`)** ekranı, üstte 2 çizgili editoryal sekmeden oluşur:
 
 ## 1. Ekran 12 — Renk Uyumu ve Dolap Eşleştirici (Sekme 1)
 

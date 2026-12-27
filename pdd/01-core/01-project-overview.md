@@ -9,7 +9,7 @@ Bu doküman, **VarDrop** mobil uygulamasının ürün vizyonunu, çözdüğü pr
 **Problem:** Kullanıcılar günlük hayatta dolaplarındaki parçaların büyük kısmını unutmakta, hava durumuna ve gidilecek yere uygun kombin seçmekte zaman kaybetmekte ve sosyal medyada beğendikleri kombinleri kendi dolaplarıyla ilişkilendirememektedir.
 
 **Çözüm (VarDrop):**
-VarDrop, kullanıcıların kendi kıyafetlerini dijitalleştirip yönetebildiği, **hava durumu ve gidilecek yer/ortam (occasion)** bilgisine göre dolaptan akıllı kombin önerileri alabildiği, swipe tabanlı kombin stüdyosuyla kombin planlayabildiği ve Pinterest tarzı keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği **Flutter & Firebase** tabanlı mobil uygulamadır.
+VarDrop, kullanıcıların kendi kıyafetlerini dijitalleştirip yönetebildiği, **hava durumu ve gidilecek yer/ortam (occasion)** bilgisine göre dolaptan akıllı kombin önerileri alabildiği, swipe tabanlı kombin stüdyosuyla kombin planlayabildiği ve asimetrik keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği **Flutter & Firebase** tabanlı mobil uygulamadır.
 
 ---
 
@@ -37,7 +37,7 @@ Uygulama dört farklı rol etrafında kurgulanır (detaylı CRUD yetki matrisi v
    - Üst, alt, dış giyim ve ayakkabı katmanlarını kaydırarak (*Dress Me* — **Sabitle/Pin** ve **Zarla Karıştır**) kombin oluşturma ve kaydetme.
    - **Haftalık hızlı plan şeridi (*P S Ç P C C P*)** ve aylık takvim üzerinde kayıtlı/favori kombinleri tek tıkla planlama ve giyildi olarak işaretleme.
 4. **Modül 4 — Keşfet Akışı, "Parçaları Gör" ve Klasörler / Valiz Listeleri (`04-discover-and-breakdown`):**
-   Sosyal/Moodboard kombin akışı, beğeni (*Beğendiklerim* listesi), alttan açılan **"Parçaları Gör" (Outfit Breakdown)** bottom sheet'i (her parçanın kategori/renk/marka bilgisi ve varsa opsiyonel **harici ürün linki / "Ürüne Git"** aksiyonu), her parça için **"Dolabımda Benzeri Var mı?"** otomatik eşleştirme kontrolü, Instagram tarzı **isimlendirilebilir Kaydedilenler klasörleri ve Valiz / Seyahat listeleri** (örn. *"Ofis Kombinlerim"*, *"Antalya Valizi"* — içine hem kullanıcının kendi gardırop parçaları/kombinleri hem de Keşfet paylaşımları eklenebilir) ve içerik şikayet etme.
+   Sosyal/Moodboard kombin akışı, beğeni (*Beğendiklerim* listesi), alttan açılan **"Parçaları Gör" (Outfit Breakdown)** bottom sheet'i (her parçanın kategori/renk/marka bilgisi ve varsa opsiyonel **harici ürün linki / "Ürüne Git"** aksiyonu), her parça için **"Dolabımda Benzeri Var mı?"** otomatik eşleştirme kontrolü, **isimlendirilebilir Kaydedilenler klasörleri** (örn. *"Ofis Kombinlerim"*, *"Antalya Valizi"* — içine hem kullanıcının kendi gardırop parçaları/kombinleri hem de Keşfet paylaşımları eklenebilir) ve içerik şikayet etme.
 5. **Modül 5 — Stil Asistanı ve Renk Uyumu Motoru (`05-style-assistant`):**
    Seçilen bir kıyafete göre renk teorisine dayalı uyumlu renk paleti çipleri (*Color Swatches*) üretme, dolaptan uyumlu parça önerileri sunma ve stil danışmanına soru/talep oluşturma. *(Not: İleri AI stil önerisi tekniği Modül 5 aşamasında netleştirilecektir; temel sürüm kural tabanlı renk/dolap motoruyla çalışır.)*
 6. **Modül 6 — Stylist ve Moderatör Panelleri (`06-stylist-and-moderation`):**

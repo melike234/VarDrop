@@ -4,7 +4,7 @@
 
 Bu modül, kullanıcının dolabındaki aktif parçalardan **3 temel akışla** kombin üretmesini ve planlamasını sağlar:
 1. **"Bugün Ne Giysem?" (Hava Durumu + Gidilecek Yer):** Open-Meteo anlık sıcaklık/hava kodu ve gidilecek yer (*Ofis, Okul, Davet, Spor, Günlük, Akşam Yemeği*) seçimine göre dolaptan kaydırılabilir kombin önerisi üretme (`👍 / 👎` + `#C8FF00` Kaydet / Takvime Ekle).
-2. ***Dress Me* Swipe Kombin Stüdyosu:** Whering tarzı 3 katmanlı (Üst/Dış Giyim, Alt, Ayakkabı) yatay kaydırma, parçayı **Sabitleme (Pin)** ve siyah **Zar (`Karıştır`)** ile yeni kombinler türetip kaydetme.
+2. ***Dress Me* Swipe Kombin Stüdyosu:** 3 katmanlı (Üst/Dış Giyim, Alt, Ayakkabı) yatay kaydırma, parçayı **Sabitleme (Pin)** ve siyah **Zar (`Karıştır`)** ile yeni kombinler türetip kaydetme.
 3. **Haftalık Hızlı Şerit & Aylık Kombin Takvimi:** 7 günlük hızlı şerit (`#C8FF00` seçili gün) + aylık 7 sütunlu takvim üzerinde kombin planlama, *"Giyildi İşaretle"* (`wear_logs` + `wearCount` güncelleme) ve üst barda bavul (**Valiz / Seyahat**) kısayolu.
 
 ---

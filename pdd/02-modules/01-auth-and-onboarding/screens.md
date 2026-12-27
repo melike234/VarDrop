@@ -1,12 +1,12 @@
 # Modül 1 — Ekranlar, Bileşenler ve Navigasyon (`01-auth-and-onboarding/screens.md`)
 
-Tüm ekranlar **`pdd/01-core/05-ui-ux-design-system.md`** (Whering bire bir tasarım dili) kurallarına ve **%100 Türkçe** arayüze uyar.
+Tüm ekranlar **`pdd/01-core/05-ui-ux-design-system.md`** (Minimalist Editoryal tasarım dili) kurallarına ve **%100 Türkçe** arayüze uyar.
 
 ---
 
 ## 1. Ekran 1 — Splash ve Oturum Yönlendirme (`/splash`)
 
-- **Görsel Yapı (Whering Play Store Screen 1 Referanslı):**
+- **Görsel Yapı (Açılış & Marka Kimliği):**
   - Yumuşak lavanta (`#A891EA`) veya koyu kömür (`#242424`) tam ekran zemin.
   - Ortada kalın `#C8FF00` **`VARDROP`** wordmark'ı ve altında `Fraunces` editoryal slogan (*"Dolabını yeniden keşfet"*).
   - Altta ince yükleme göstergesi (`isInitializing` bitince `GoRouter` otomatik yönlendirir).
@@ -32,7 +32,7 @@ Tüm ekranlar **`pdd/01-core/05-ui-ux-design-system.md`** (Whering bire bir tasa
 
 ### 3.2. İlk Stil Profili — Onboarding (`/onboarding`)
 - **Adım 1 — Şehir Seçimi:** Open-Meteo hava durumu için hazır Türkiye şehirleri listesi (İstanbul, Ankara, İzmir, Bursa, Antalya, Adana, Konya, Eskişehir vb. — her şehrin hazır enlem/boylam çiftiyle).
-- **Adım 2 — Stil Etiketleri (En az 1, en fazla 3):** Whering tarzı hap (*pill*) seçiciler (`MİNİMALİST`, `GÜNLÜK`, `ŞIK`, `SPOR`, `SOKAK MODASI`, `KLASİK`, `BOHEM`, `RAHAT`); seçilenler `#242424` koyu zemin + beyaz metin olur.
+- **Adım 2 — Stil Etiketleri (En az 1, en fazla 3):** Minimalist hap (*pill*) seçiciler (`MİNİMALİST`, `GÜNLÜK`, `ŞIK`, `SPOR`, `SOKAK MODASI`, `KLASİK`, `BOHEM`, `RAHAT`); seçilenler `#242424` koyu zemin + beyaz metin olur.
 - Altta `#C8FF00` **`Dolabıma Başla`** butonu -> `onboardingCompleted = true` kaydedilip `/wardrobe` (Dolabım) sekmesine geçilir.
 
 ---
@@ -44,7 +44,7 @@ Tüm ekranlar **`pdd/01-core/05-ui-ux-design-system.md`** (Whering bire bir tasa
 
 ---
 
-## 5. Ana Kabuk ve 5 İkonlu Whering Alt Menü (`StatefulShellRoute`)
+## 5. Ana Kabuk ve Alt Navigasyon (`StatefulShellRoute`)
 
 Faz 2 kapsamında `WheringBottomNav` (5 ikonlu alt menü) ve her sekmenin temiz başlangıç ekranı hazırlanır:
 1. `/discover` — **Keşfet** (Dünya ikonu)

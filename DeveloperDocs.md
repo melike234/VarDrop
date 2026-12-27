@@ -2,7 +2,7 @@
 
 **VarDrop**, kullanıcıların kendi gardıroplarını dijital olarak yönetebildiği, anlık hava durumu ve gidilecek yere göre kombin önerileri alabildiği, *Dress Me* katmanlı kaydırma stüdyosuyla kombin oluşturup haftalık/aylık takvime planlayabildiği, Keşfet akışındaki kombinleri parçalarına ayırıp (*"Parçaları Gör"*) kendi dolabındaki benzer parçalarla eşleştirebildiği **Flutter & Firebase** tabanlı mobil uygulamadır.
 
-Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (veya yerel sıkıştırılmış data URI fallback)**, otomatik konum **GeoJS** ve canlı hava durumu **Open-Meteo** üzerinden yürütülür. Tüm 7 modül (18 ekran), 16 koleksiyonluk `firestore.rules`, **H&M Editoryal** tasarım sistemi, 62 yerel gardırop + 34 Keşfet stüdyo görseli (`assets/wardrobe/`, `assets/discover/`), 81 il aramalı seçici, özel rol çalışma alanları (`stylist`/`moderator`/`admin`), Türkçe yerelleştirme (`Locale('tr', 'TR')`), `P-x.y`/`AC-x.y` izlenebilirlik etiketleri ve 31 otomatik test tamamlanmıştır.
+Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: özel bir backend sunucusu yazılmaz; kimlik doğrulama **Firebase Auth**, veritabanı **Cloud Firestore (16 koleksiyon)**, sunucu tarafı yetkilendirme **Firestore Security Rules**, fotoğraf depolama **Cloudinary (veya yerel sıkıştırılmış data URI fallback)**, otomatik konum **GeoJS** ve canlı hava durumu **Open-Meteo** üzerinden yürütülür. Tüm 7 modül (18 ekran), 16 koleksiyonluk `firestore.rules`, **Minimalist Editoryal** tasarım sistemi, 62 yerel gardırop + 34 Keşfet stüdyo görseli (`assets/wardrobe/`, `assets/discover/`), 81 il aramalı seçici, özel rol çalışma alanları (`stylist`/`moderator`/`admin`), Türkçe yerelleştirme (`Locale('tr', 'TR')`), `P-x.y`/`AC-x.y` izlenebilirlik etiketleri ve 31 otomatik test tamamlanmıştır.
 
 ---
 
@@ -13,17 +13,17 @@ Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: ö
 ```text
 vardrop/
 ├── DeveloperDocs.md                      # Kök geliştirici dokümantasyonu (bu dosya)
-├── DevDocs_Media/                        # Arşivlenmiş görsel referanslar (.jpg, q=90)
-│   ├── ref_play_01_intro.jpg             # Whering Play Store: Açılış ve marka kimliği
-│   ├── ref_play_02_wardrobe.jpg          # Whering Play Store: Dolabım, profil, arşiv, 2 sütunlu ızgara
-│   ├── ref_play_03_stats.jpg             # Whering Play Store: İstatistiklerim ve Cost-Per-Wear
-│   ├── ref_play_04_dress_me.jpg          # Whering Play Store: Dress Me 3 katmanlı kaydırma & Pin
-│   ├── ref_play_05_discover.jpg          # Whering Play Store: Sosyal Keşfet akışı & parça önizleme
-│   ├── ref_play_07_weather_suggest.jpg   # Whering Play Store: Hava durumlu günlük kombin önerisi
-│   ├── ref_play_08_week_planner.jpg      # Whering Play Store: Haftalık takvim & valiz kısayolu
-│   ├── ref_web_calendar_modal.jpg        # Whering Web: Aylık takvim & planlama çekmecesi
-│   └── ref_web_collection_packing.jpg    # Whering Web: Klasör / Valiz 2 sütunlu koleksiyon görünümü
-├── assets/wardrobe/                      # 62 yerel H&M stüdyo görseli (women/ 39 + men/ 23, 0ms yükleme)
+├── DevDocs_Media/                        # Arşivlenmiş tasarım akış görselleri (.jpg, q=90)
+│   ├── ref_play_01_intro.jpg             # Açılış ve marka kimliği akışı
+│   ├── ref_play_02_wardrobe.jpg          # Dolabım, profil, arşiv, 2 sütunlu ızgara akışı
+│   ├── ref_play_03_stats.jpg             # İstatistiklerim ve Cost-Per-Wear akışı
+│   ├── ref_play_04_dress_me.jpg          # Dress Me 3 katmanlı kaydırma & Pin akışı
+│   ├── ref_play_05_discover.jpg          # Sosyal Keşfet akışı & parça önizleme
+│   ├── ref_play_07_weather_suggest.jpg   # Hava durumlu günlük kombin önerisi akışı
+│   ├── ref_play_08_week_planner.jpg      # Haftalık takvim & planlama akışı
+│   ├── ref_web_calendar_modal.jpg        # Aylık takvim & planlama çekmecesi
+│   └── ref_web_collection_packing.jpg    # Koleksiyon 2 sütunlu görünüm
+├── assets/wardrobe/                      # 62 yerel stüdyo görseli (women/ 39 + men/ 23, 0ms yükleme)
 ├── assets/discover/                      # 34 yerel Keşfet stüdyo görseli (look_01..34.jpg, 0ms yükleme)
 ├── README.md                             # Proje genel tanıtımı ve yol haritası
 └── pdd/                                  # Hiyerarşik Prompt Driven Development (PDD) merkezi
@@ -34,12 +34,12 @@ vardrop/
     │   ├── 02-architecture-rules.md      # Sade Feature-First mimari, Provider, GoRouter, servisler
     │   ├── 03-database-schema.md         # 16 Cloud Firestore koleksiyonu, ER ilişkileri, indeksler
     │   ├── 04-auth-and-roles.md          # 4 rol (user/stylist/moderator/admin) ve firestore.rules
-    │   └── 05-ui-ux-design-system.md     # H&M Editoryal tasarım dili, renk/tipografi, 4 durum kuralları
+    │   └── 05-ui-ux-design-system.md     # Minimalist Editoryal tasarım dili, renk/tipografi, 4 durum kuralları
     ├── 02-modules/                       # 7 modülün PDD dosyaları (core/roles/logic/screens/prompt + P-x.y/AC-x.y)
     └── 03-changelog-prompts/             # Revizyon prompt kayıtları
-        ├── 001-whering-design-system.md  # İlk Whering tasarım referansı ve 4 ek özellik revizyonu
+        ├── 001-modular-wardrobe-design-system.md  # İlk modüler gardırop tasarım sistemi ve 4 ek özellik revizyonu
         ├── 002-pastel-rose-creme-design.md # Pastel Rose & Creme tasarım ve P-x.y/AC-x.y izlenebilirlik revizyonu
-        ├── 003-hm-editorial-and-studio-assets.md # H&M Editoryal tema, 62 stüdyo görseli, TR locale & UX düzeltmeleri
+        ├── 003-minimalist-editorial-and-studio-assets.md # Minimalist Editoryal tema, 62 stüdyo görseli, TR locale & UX düzeltmeleri
         └── 004-ux-simplification-and-dedicated-role-workspaces.md # Flat-lay kolajlar, 81 il, oto hava & özel rol panelleri
 ```
 
@@ -82,9 +82,9 @@ flowchart LR
 - **Bağlam / Gerekçe:** Yalnızca UI'da buton gizlemek gerçek güvenlik sağlamaz; 4 rolün (`user`, `stylist`, `moderator`, `admin`) sunucu tarafında da doğrulanması zorunludur.
 - **Karar:** İstemcide `RoleGuard` + `GoRouter.redirect`, sunucuda ise `firestore.rules` sahiplik, aktiflik, rol yükseltme engeli ve sayaç (±1) koruması birlikte uygulanır.
 
-#### H&M Editoryal Görsel Kimlik ve Yerel Stüdyo Ürün Varlıkları
+#### Minimalist Editoryal Görsel Kimlik ve Yerel Stüdyo Ürün Varlıkları
 - **Bağlam / Gerekçe:** Göz yormayan, tamamen ürün fotoğraflarını öne çıkaran modern bir moda uygulaması estetiği yakalamak; yavaş/kırık dış görsel URL'lerini ortadan kaldırmak.
-- **Karar:** Merkezi **[`AppColors`](lib/core/theme/app_theme.dart#L7)** token'ları **H&M Editoryal** (`#FFFFFF` saf beyaz, `#F4F4F4` stüdyo grisi, `#111111` keskin siyah butonlar/FAB, `#E50010` H&M imza kırmızısı) ve 4 sade alt sekme (`Dolabım · Kombinler · Keşfet · Profil`) olarak standardize edildi. 62 kategorize edilmiş insansız H&M stüdyo görseli (`assets/wardrobe/women/` + `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/core/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsamda tutulur.
+- **Karar:** Merkezi **[`AppColors`](lib/core/theme/app_theme.dart#L7)** token'ları **Minimalist Editoryal** (`#FFFFFF` saf beyaz, `#F4F4F4` stüdyo grisi, `#111111` keskin siyah butonlar/FAB, `#E50010` editoryal imza kırmızısı) ve 4 sade alt sekme (`Dolabım · Kombinler · Keşfet · Profil`) olarak standardize edildi. 62 kategorize edilmiş insansız stüdyo görseli (`assets/wardrobe/women/` + `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/core/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsamda tutulur.
 
 ---
 
@@ -136,22 +136,22 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ## 5. Kullanıcı Arayüzü ve Tasarım Rehberi
 
-### Tasarım Sistemi (H&M Editoryal Minimalizm)
-- **Renkler (Merkezi `app_theme.dart` Token'ları):** Saf beyaz zemin (`#FFFFFF`), temiz stüdyo grisi ürün kutuları (`#F4F4F4`), keskin siyah ana metin/buton/FAB (`#111111`), temiz arduvaz ikincil metin (`#6B6B6B`), ince kenarlık (`#E5E5E5`) ve H&M imza kırmızısı beğeni/vurgu rengi (`#E50010`).
-- **H&M Stüdyo Görsel Varlıkları (`assets/wardrobe/`):** 39 kadın + 23 erkek olmak üzere 62 kategorize edilmiş insansız stüdyo ürün görseli (`assets/wardrobe/women/`, `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/core/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir; harici Cloudinary/URL görselleri `CachedNetworkImage` ile çalışmaya devam eder.
+### Tasarım Sistemi (Minimalist Editoryal)
+- **Renkler (Merkezi `app_theme.dart` Token'ları):** Saf beyaz zemin (`#FFFFFF`), temiz stüdyo grisi ürün kutuları (`#F4F4F4`), keskin siyah ana metin/buton/FAB (`#111111`), temiz arduvaz ikincil metin (`#6B6B6B`), ince kenarlık (`#E5E5E5`) ve editoryal imza kırmızısı beğeni/vurgu rengi (`#E50010`).
+- **Yerel Stüdyo Görsel Varlıkları (`assets/wardrobe/`):** 39 kadın + 23 erkek olmak üzere 62 kategorize edilmiş insansız stüdyo ürün görseli (`assets/wardrobe/women/`, `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/core/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir; harici Cloudinary/URL görselleri `CachedNetworkImage` ile çalışmaya devam eder.
 - **Tipografi:** `Manrope` (arayüz), `Fraunces` (editoryal serif vurgular), `Space Mono` (istatistik ve maliyet sayaçları).
 - **Navigasyon:** 4 sade ikonlu alt menü (`Dolabım · Kombinler · Keşfet · Profil`) ve 3/2 sütunlu ferah Dolabım ızgarası.
 - **Zorunlu Durumlar:** Her veri ekranı `AppLoadingView`, `AppErrorView` (*Tekrar Dene*) ve `AppEmptyView` (CTA) durumlarını taşmasız responsive düzenle sunar.
 
-### Referans Mobil Ekran Hedefleri
+### Mobil Ekran Akış Hedefleri
 
-![Whering Dolabım ve 2 Sütunlu Izgara Referansı](DevDocs_Media/ref_play_02_wardrobe.jpg)
+![Dolabım ve 2 Sütunlu Izgara Akışı](DevDocs_Media/ref_play_02_wardrobe.jpg)
 
-![Whering Hava Durumlu Günlük Kombin Önerisi Referansı](DevDocs_Media/ref_play_07_weather_suggest.jpg)
+![Hava Durumlu Günlük Kombin Önerisi Akışı](DevDocs_Media/ref_play_07_weather_suggest.jpg)
 
-![Whering Dress Me 3 Katmanlı Kombin Stüdyosu Referansı](DevDocs_Media/ref_play_04_dress_me.jpg)
+![Dress Me 3 Katmanlı Kombin Stüdyosu Akışı](DevDocs_Media/ref_play_04_dress_me.jpg)
 
-![Whering Gardırop İstatistikleri ve Cost-Per-Wear Referansı](DevDocs_Media/ref_play_03_stats.jpg)
+![Gardırop İstatistikleri ve Cost-Per-Wear Akışı](DevDocs_Media/ref_play_03_stats.jpg)
 
 ---
 
@@ -159,14 +159,14 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ### 1. PDD Proje Anayasası ve Çekirdek Dokümantasyon (Faz 0 & Faz 1)
 - **Dosyalar:** **[`pdd/00-master-prompt.md`](pdd/00-master-prompt.md)**, **[`pdd/01-core/01-project-overview.md`](pdd/01-core/01-project-overview.md)**, **[`pdd/01-core/02-architecture-rules.md`](pdd/01-core/02-architecture-rules.md)**, **[`pdd/01-core/03-database-schema.md`](pdd/01-core/03-database-schema.md)**, **[`pdd/01-core/04-auth-and-roles.md`](pdd/01-core/04-auth-and-roles.md)**, **[`pdd/01-core/05-ui-ux-design-system.md`](pdd/01-core/05-ui-ux-design-system.md)**
-- **Durum:** 18 ekranlık kapsam, 16 Firestore koleksiyonu, 4 rol yetki matrisi, Whering tasarım sistemi ve Modül 1 PDD dokümanları tamamlandı.
+- **Durum:** 18 ekranlık kapsam, 16 Firestore koleksiyonu, 4 rol yetki matrisi, tasarım sistemi ve Modül 1 PDD dokümanları tamamlandı.
 
-### 2. Flutter İskeleti, Whering Teması, 16 Koleksiyonluk `firestore.rules` ve Modül 1 Auth (Faz 2 — Adım 2)
+### 2. Flutter İskeleti, Tema Sistemi, 16 Koleksiyonluk `firestore.rules` ve Modül 1 Auth (Faz 2 — Adım 2)
 - **Dosyalar:** **[`firestore.rules`](firestore.rules#L1)**, **[`firestore.indexes.json`](firestore.indexes.json#L1)**, **[`AppTheme`](lib/core/theme/app_theme.dart#L36)**, **[`WheringBottomNav`](lib/core/widgets/whering_bottom_nav.dart#L6)**, **[`AppRouter`](lib/core/router/app_router.dart#L17)**, **[`AuthProvider`](lib/features/auth/providers/auth_provider.dart#L11)**, **[`UserModel`](lib/features/auth/models/user_model.dart#L6)**
-- **Davranış:** Whering renk token'ları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`) ve `Manrope`/`Fraunces`/`Space Mono` tipografisi kuruldu; 5 ikonlu alt navigasyon, 4 rol korumalı `GoRouter`, Splash/Giriş/Kayıt/Onboarding/Pasif Hesap ekranları ve 16 koleksiyonluk sunucu tarafı `firestore.rules` eklendi.
+- **Davranış:** Merkezi renk token'ları ve `Manrope`/`Fraunces`/`Space Mono` tipografisi kuruldu; 4 rol korumalı `GoRouter`, Splash/Giriş/Kayıt/Onboarding/Pasif Hesap ekranları ve 16 koleksiyonluk sunucu tarafı `firestore.rules` eklendi.
 - **Sınırlar:** Firebase projesi (`vardrop-74854`), Email/Password Authentication, Cloud Firestore (`eur3`) ve 16 koleksiyonluk `firestore.rules` canlı yayında bağlıdır (`lib/firebase_options.dart`).
 
-### 3. Modül 2 — İnteraktif Dijital Gardırop CRUD ve Whering Dolabım (Faz 3)
+### 3. Modül 2 — İnteraktif Dijital Gardırop CRUD ve Dolabım Ekranı (Faz 3)
 - **Dosyalar:** **[`WardrobeItemModel`](lib/features/wardrobe/models/wardrobe_item_model.dart#L6)**, **[`DefaultCatalogs`](lib/features/wardrobe/models/catalog_models.dart#L204)**, **[`CloudinaryService`](lib/core/services/cloudinary_service.dart#L19)**, **[`WardrobeRepository`](lib/features/wardrobe/data/wardrobe_repository.dart#L7)**, **[`WardrobeProvider`](lib/features/wardrobe/providers/wardrobe_provider.dart#L7)**, **[`WardrobeScreen`](lib/features/wardrobe/presentation/screens/wardrobe_screen.dart#L16)**, **[`WardrobeItemFormScreen`](lib/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart#L16)**, **[`WardrobeItemDetailScreen`](lib/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart#L14)**
 - **Davranış:** Lavanta üst profil şeridi, 4'lü metrik sekmeleri, yatay yuvarlak kategori çemberleri, katlanabilir `Arşivlenenler (N)` satırı, arama/favori/mevsim/ortam/renk filtreleri, 2 sütunlu `#F5F5F5` kıyafet kartları, `#00AEFF` yuvarlak `+` FAB, Cloudinary fotoğraf yükleme (veya URL/örnek görsel), opsiyonel fiyat ile `₺ / giyim` (*Cost-Per-Wear*) ve atomik *"Bugün Giydim"* (`wearCount` + `wear_logs`) canlı Firestore ile çalışır.
 - **Sınırlar:** Cloudinary `cloudName`/`uploadPreset` henüz girilmediyse kullanıcı doğrudan görsel URL'si veya hazır örnek moda fotoğraflarıyla kesintisiz kayıt açabilir.
@@ -214,7 +214,7 @@ flutter test
 | **[`test/color_harmony_test.dart`](test/color_harmony_test.dart#L1)** | 2 | `AC-5.2` — Renk uyumu çipleri ve farklı katman tamamlayıcı eşleştirme |
 | **[`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart#L1)** | 1 | `AC-6.2` — Stylist gönderilerinin `pending`, Admin gönderilerinin `approved` başlaması (RBAC kontratı) |
 | **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | `AC-3.2` — Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
-| **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.5` / `AC-0.1` — H&M Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `WheringBottomNav` |
+| **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.5` / `AC-0.1` — Minimalist Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `WheringBottomNav` |
 | **[`test/role_routing_and_cities_test.dart`](test/role_routing_and_cities_test.dart#L1)** | 5 | `AC-0.9` / `AC-6.3` — 81 il (Malatya dahil) & Türkçe arama, 8 kategorili Stüdyo Kataloğu, çoklu görsel stil sorusu ve `👎` şikayet etiketi |
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | `AC-1.2` / `AC-1.3` — Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | `AC-1.2` / `AC-1.5` — Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
@@ -264,17 +264,15 @@ Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 
 ---
 
-## 12. Referanslar ve Arşivlenmiş Medya (`DevDocs_Media/`)
+## 12. Arşivlenmiş Tasarım Medyaları (`DevDocs_Media/`)
 
-| Referans | Orijinal Kaynak | Arşivlenmiş Yerel Medya | Bağlam / Projede Kullanılan Detay |
-|---|---|---|---|
-| **Whering — Açılış & Marka Kimliği** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_01_intro.jpg`](DevDocs_Media/ref_play_01_intro.jpg)** | Lavanta zemin + `#C8FF00` wordmark, editoryal serif başlık ve yuvarlatılmış kombin kartı estetiği (Splash / Giriş ekranları) |
-| **Whering — Dijital Gardırop & Profil** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_02_wardrobe.jpg`](DevDocs_Media/ref_play_02_wardrobe.jpg)** | Profil üst şeridi, 4'lü metrik sekme, yuvarlak kategori çemberleri, `Arşivlenenler` satırı ve 2 sütunlu `#F5F5F5` kıyafet ızgarası |
-| **Whering — Gardırop İstatistikleri & CPW** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_03_stats.jpg`](DevDocs_Media/ref_play_03_stats.jpg)** | Kullanım çubuğu (`%65`), kategori filtreli halka grafik, `#C8FF00` `X kez giyildi` rozetleri ve Giyim Başına Maliyet (`₺ / giyim`) kartları |
-| **Whering — Dress Me Kombin Stüdyosu** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_04_dress_me.jpg`](DevDocs_Media/ref_play_04_dress_me.jpg)** | 3 yatay kaydırılabilir katman şeridi, sağ üst Sabitle (Pin) ikonu, `#C8FF00` Kaydet ve siyah Zar (`Karıştır`) butonu |
-| **Whering — Sosyal Keşfet Akışı** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_05_discover.jpg`](DevDocs_Media/ref_play_05_discover.jpg)** | Sosyal kombin kartları, avatar/kullanıcı başlığı, köşe parça önizleme (*"Parçaları Gör"*) ve beğeni/kaydetme alt çubuğu |
-| **Whering — Hava Durumlu Kombin Önerisi** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_07_weather_suggest.jpg`](DevDocs_Media/ref_play_07_weather_suggest.jpg)** | Üstte hava durumu + şehir hap rozeti, 7 günlük şerit, kaydırılabilir kombin öneri kartları ve `#C8FF00` Kaydet + `👍/👎` geri bildirim butonları (*"Bugün Ne Giysem?"*) |
-| **Whering — Haftalık Takvim & Valiz Kısayolu** | https://play.google.com/store/apps/details?id=com.whering.app | **[`ref_play_08_week_planner.jpg`](DevDocs_Media/ref_play_08_week_planner.jpg)** | Üstte sıcaklık/tarih + bavul (valiz) ikonu, `#C8FF00` aktif gün kareli haftalık şerit ve günlük kombin kartı |
-| **Whering — Aylık Takvim & Planlama Modalı** | https://www.whering.co/ | **[`ref_web_calendar_modal.jpg`](DevDocs_Media/ref_web_calendar_modal.jpg)** | Aylık 7 sütunlu takvim ızgarası, `#C8FF00` seçili gün dairesi, yan yana `#5E548E` `Klasöre Ekle` ve `#C8FF00` `Takvime Ekle` butonları |
-| **Whering — Klasör & Valiz Koleksiyonu** | https://www.whering.co/ | **[`ref_web_collection_packing.jpg`](DevDocs_Media/ref_web_collection_packing.jpg)** | `< Antalya Valizi` / `< Ofis Kombinlerim` sade beyaz üst bar, `Ara` + filtre, 2 sütunlu `#F5F5F5` öğe ızgarası ve `#242424` `+` FAB |
-| **Whering Web — Marka Token'ları & Tipografi** | https://www.whering.co/ | *(Yukarıdaki görsellerde arşivlendi)* | Kesin renk kodları (`#C8FF00`, `#A891EA`, `#00AEFF`, `#242424`, `#F5F5F5`), `Manrope` / `Recoleta` (`Fraunces`) / `Space Mono` tipografi hiyerarşisi |
+| Ekran / Akış | Arşivlenmiş Yerel Medya | Projede Uygulanan Düzen Detayı |
+|---|---|---|
+| **Açılış & Marka Kimliği** | **[`ref_play_01_intro.jpg`](DevDocs_Media/ref_play_01_intro.jpg)** | Editoryal serif marka başlığı ve sade giriş kartı düzeni |
+| **Dijital Gardırop & Profil** | **[`ref_play_02_wardrobe.jpg`](DevDocs_Media/ref_play_02_wardrobe.jpg)** | Katlanabilir `Arşivlenenler` satırı ve ferah `#F4F4F4` kıyafet ızgarası |
+| **Gardırop İstatistikleri & CPW** | **[`ref_play_03_stats.jpg`](DevDocs_Media/ref_play_03_stats.jpg)** | Kullanım çubuğu, kategori halka grafiği ve Giyim Başına Maliyet (`₺ / giyim`) kartları |
+| **Dress Me Kombin Stüdyosu** | **[`ref_play_04_dress_me.jpg`](DevDocs_Media/ref_play_04_dress_me.jpg)** | 3 yatay kaydırılabilir katman şeridi, Sabitle (Pin) ikonu, Kaydet ve Karıştır akışı |
+| **Sosyal Keşfet Akışı** | **[`ref_play_05_discover.jpg`](DevDocs_Media/ref_play_05_discover.jpg)** | Sosyal kombin kartları, *"Parçaları Gör"* parça önizleme çekmecesi ve beğeni aksiyonları |
+| **Hava Durumlu Kombin Önerisi** | **[`ref_play_07_weather_suggest.jpg`](DevDocs_Media/ref_play_07_weather_suggest.jpg)** | Otomatik konum/hava durumu rozeti ve *"Bugün Ne Giysem?"* öneri kartları |
+| **Haftalık & Aylık Takvim** | **[`ref_play_08_week_planner.jpg`](DevDocs_Media/ref_play_08_week_planner.jpg)**, **[`ref_web_calendar_modal.jpg`](DevDocs_Media/ref_web_calendar_modal.jpg)** | Haftalık/aylık kombin planlama ve seçili güne doğrudan kombin atama |
+| **Koleksiyon & Beğendiklerim** | **[`ref_web_collection_packing.jpg`](DevDocs_Media/ref_web_collection_packing.jpg)** | Sade beyaz üst bar ve 2 sütunlu görsel koleksiyon ızgarası |

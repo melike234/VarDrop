@@ -11,7 +11,7 @@ Bu proje, **Prompt Driven Development (PDD)** yaklaşımıyla geliştirilmektedi
 - **İnteraktif Dijital Gardırop (CRUD):** Kıyafetleri fotoğraf, kategori, renk, mevsim, gidilecek yer ve marka bilgileriyle ekleme, düzenleme, silme, arama ve filtreleme.
 - **"Bugün Ne Giysem?" Akıllı Öneri:** Anlık **hava durumu** ve **gidilecek yer/ortam** (okul, ofis, davet, spor, günlük vb.) parametrelerine göre dolaptan kombin önerisi.
 - **Kombin Stüdyosu (Swipe) & Takvim:** Üst, alt, dış giyim ve ayakkabı katmanlarını kaydırarak eşleştirme, kombin kaydetme ve favori/kayıtlı kombinleri tek tıkla günlük/haftalık takvime planlama.
-- **Keşfet Akışı, "Parçaları Gör" & Özel Klasörler:** Pinterest tarzı kombin akışı, alttan açılan parça detay çekmecesi, **"Dolabımda Benzeri Var mı?"** kontrolü, **Beğendiklerim** listesi ve hem kendi parçalarını hem Keşfet gönderilerini toplayabileceğin Instagram tarzı **isimlendirilebilir Kaydedilenler klasörleri**.
+- **Keşfet Akışı, "Parçaları Gör" & Beğendiklerim:** Asimetrik ızgara (masonry) tarzı kombin akışı, alttan açılan parça detay çekmecesi, **"Dolabımda Benzeri Var mı?"** kontrolü ve **Beğendiklerim** galerisi.
 - **Stil Asistanı & Renk Uyumu Motoru:** Seçilen bir parçaya göre uyumlu renk paleti çipleri (*Color Swatches*) ve dolap eşleştirme önerileri.
 - **Gardırop İstatistikleri & Raporlama:** En çok giyilen parçalar, renk dağılımı ve kullanılmayan kıyafet analizleri.
 - **Çoklu Rol & Backend Güvenliği:** `User`, `Stylist`, `Moderator` ve `Admin` rolleri; hem uygulama içi erişim kontrolü hem de **Firebase Firestore Security Rules** ile sunucu tarafı yetkilendirme.

@@ -40,9 +40,9 @@ pdd/
 │   └── 07-admin-and-analytics/
 │
 └── 03-changelog-prompts/              # Revizyon, hata düzeltme ve iyileştirme prompt kayıtları
-    ├── 001-whering-design-system.md   # İlk Whering tasarım referansı & 4 ek özellik
+    ├── 001-modular-wardrobe-design-system.md # İlk modüler gardırop tasarım sistemi & 4 ek özellik
     ├── 002-pastel-rose-creme-design.md # Pastel Rose & Creme tasarım + P-x.y/AC-x.y izlenebilirlik
-    ├── 003-hm-editorial-and-studio-assets.md # H&M Editoryal tema, 62 stüdyo görseli, TR locale & UX düzeltmeleri
+    ├── 003-minimalist-editorial-and-studio-assets.md # Minimalist Editoryal tema, 62 stüdyo görseli, TR locale & UX düzeltmeleri
     └── 004-ux-simplification-and-dedicated-role-workspaces.md # Flat-lay kolajlar, 81 il, oto hava, özel rol panelleri & 34 Keşfet görseli
 ```
 
@@ -57,7 +57,7 @@ pdd/
 | Core 2 | `01-core/02-architecture-rules.md` | — | ✅ Tamamlandı |
 | Core 3 | `01-core/03-database-schema.md` | — | ✅ Tamamlandı |
 | Core 4 | `01-core/04-auth-and-roles.md` | — | ✅ Tamamlandı |
-| Core 5 | `01-core/05-ui-ux-design-system.md` | `P-0.1` – `P-0.5` | ✅ Tamamlandı (H&M Editoryal + Sade UX) |
+| Core 5 | `01-core/05-ui-ux-design-system.md` | `P-0.1` – `P-0.5` | ✅ Tamamlandı (Minimalist Editoryal + Sade UX) |
 | Modül 1 | `02-modules/01-auth-and-onboarding/` | `P-1.1` – `P-1.3` | ✅ Tamamlandı (81 il aramalı seçici) |
 | Modül 2 | `02-modules/02-wardrobe-management/` | `P-2.1` – `P-2.4` | ✅ Tamamlandı (çoklu filtre, arşiv, galeri) |
 | Modül 3 | `02-modules/03-outfit-studio-and-planner/` | `P-3.1` – `P-3.4` | ✅ Tamamlandı (flat-lay, oto konum/hava) |

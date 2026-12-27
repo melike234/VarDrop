@@ -1,12 +1,12 @@
 # 05 — UI/UX Tasarım Sistemi ve Ekran Standartları (Design System)
 
-Bu doküman, **VarDrop** uygulamasının **H&M Editoryal Minimalizm** tasarım dilini, merkezi renk token'larını (`lib/core/theme/app_theme.dart`), tipografi hiyerarşisini, 4'lü alt navigasyonunu, zorunlu **Loading / Error / Empty** durumlarını ve responsive standartlarını tanımlar. Tüm ekranlar **%100 Türkçe** arayüzle bu tasarım sistemine uyar.
+Bu doküman, **VarDrop** uygulamasının **Minimalist Editoryal** tasarım dilini, merkezi renk token'larını (`lib/core/theme/app_theme.dart`), tipografi hiyerarşisini, 4'lü alt navigasyonunu, zorunlu **Loading / Error / Empty** durumlarını ve responsive standartlarını tanımlar. Tüm ekranlar **%100 Türkçe** arayüzle bu tasarım sistemine uyar.
 
 ---
 
-## 1. Tasarım Dili: H&M Editoryal Minimalizm
+## 1. Tasarım Dili: Minimalist Editoryal Tasarım
 
-Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf beyaz zemin (`#FFFFFF`), stüdyo grisi ürün kutuları (`#F4F4F4`), keskin siyah tipografi ve butonlar (`#111111`)** ile H&M'in ikonik **kırmızı vurgusu (`#E50010`)** üzerine kurulur:
+Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf beyaz zemin (`#FFFFFF`), stüdyo grisi ürün kutuları (`#F4F4F4`), keskin siyah tipografi ve butonlar (`#111111`)** ile ikonik **editoryal kırmızı vurgu (`#E50010`)** üzerine kurulur:
 - **Ferah 3/2 Sütunlu Stüdyo Izgarası:** `Dolabım` ekranında insansız stüdyo ürün fotoğrafları `#F4F4F4` temiz kutular içinde, keskin `4–6dp` köşelerle sergilenir.
 - **Sade Beyaz Zemin (`PastelBackdrop`):** Göz yorucu desen veya kalabalık arka plan kullanılmaz; saf beyaz (`#FFFFFF`) zemin ürünlere maksimum nefes alanı verir.
 - **Sıfır Emoji, İnce Vektör İkonografi:** İnce çizgili Material Rounded/Outlined vektör ikonlar kullanılır.
@@ -14,7 +14,7 @@ Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf bey
 
 ---
 
-## 2. Renk Paleti (H&M Editoryal — Material 3 Light Theme)
+## 2. Renk Paleti (Minimalist Editoryal — Material 3 Light Theme)
 
 | Token (`AppColors`) | Hex Kodu | Kullanım Yeri |
 |---|---|---|
@@ -24,7 +24,7 @@ Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf bey
 | `inkPrimary` / `brandForest` | `#111111` | Ana metinler, başlıklar, birincil siyah butonlar (`İlk Parçanı Ekle`, `Giriş Yap`), `+` FAB |
 | `inkSecondary` | `#6B6B6B` | Alt başlıklar, ipucu metinleri, pasif sekmeler |
 | `brandSand` / `brandSandSoft` | `#D6D6D6` / `#F2F2F2` | Aktif üst sekme (`PARÇALAR`), alt menü aktif hapı ve nötr rozetler |
-| `like` / `actionIndigo` | `#E50010` | H&M imza kırmızısı — beğeni/favori kalpleri ve kritik aksiyon linkleri |
+| `like` / `actionIndigo` | `#E50010` | Editoryal imza kırmızısı — beğeni/favori kalpleri ve kritik aksiyon linkleri |
 | `borderHairline` | `#E5E5E5` | İnce 1px kart kenarlıkları ve ayırıcılar |
 | `success` / `successSoft` | `#1B6E43` / `#EAF5EE` | Başarılı işlem & *"Dolabında benzeri var"* rozeti |
 | `warning` | `#B86E14` | Onay bekleyen gönderi (`pending`) ve uyarılar |

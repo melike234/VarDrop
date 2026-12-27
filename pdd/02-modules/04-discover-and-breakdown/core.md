@@ -2,7 +2,7 @@
 
 ## 1. Modül Amacı
 
-Bu modül, kullanıcının Whering sosyal akış düzeninde onaylı kombinleri keşfetmesini, **"Parçaları Gör" (Outfit Breakdown)** çekmecesinde her parçanın kendi dolabında benzeri olup olmadığını (**"Dolabında benzeri var ✓"**) otomatik görmesini, varsa opsiyonel harici ürün linkine (**"Ürüne Git ↗"**) tıklamasını, gönderileri beğenmesini (*Beğendiklerim*), uygunsuz içerikleri şikayet etmesini ve hem kendi gardırop parçalarını/kombinlerini hem de Keşfet paylaşımlarını **isimlendirilebilir Klasörler veya Valiz / Seyahat listelerinde** toplamasını sağlar.
+Bu modül, kullanıcının editoryal sosyal akış düzeninde onaylı kombinleri keşfetmesini, **"Parçaları Gör" (Outfit Breakdown)** çekmecesinde her parçanın kendi dolabında benzeri olup olmadığını (**"Dolabında benzeri var ✓"**) otomatik görmesini, varsa opsiyonel harici ürün linkine (**"Ürüne Git ↗"**) tıklamasını, gönderileri beğenmesini (*Beğendiklerim*), uygunsuz içerikleri şikayet etmesini ve hem kendi gardırop parçalarını/kombinlerini hem de Keşfet paylaşımlarını **isimlendirilebilir Klasörler veya Valiz / Seyahat listelerinde** toplamasını sağlar.
 
 ---
 

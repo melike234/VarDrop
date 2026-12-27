@@ -14,7 +14,7 @@
 | `test/` | **Otomatik Testler** | Uygulamanın doğru çalıştığını doğrulayan 22 birim/widget testi. |
 | `android/` | **Android Ayarları** | Android telefon/emülatör derleme ve izin ayarları. |
 | `web/` | **Web Ayarları** | Chrome tarayıcıda çalıştırmak için gerekli ayarlar. |
-| `DevDocs_Media/` | **Referans Görseller** | Whering tasarım referans ekran görüntüleri. |
+| `DevDocs_Media/` | **Tasarım Görselleri** | Arayüz tasarım akış görselleri. |
 | `firestore.rules` | **Veritabanı Güvenlik Kuralları** | 4 rolün (`user`, `stylist`, `moderator`, `admin`) sunucu tarafı yetki kuralları. |
 | `firestore.indexes.json` | **Veritabanı İndeksleri** | Firestore sorgularının hızlı çalışması için bileşik indeks tanımları. |
 | `pubspec.yaml` | **Paket Listesi** | Projede kullanılan kütüphaneler (Firebase, Provider, GoRouter, Google Fonts vb.). |
@@ -38,7 +38,7 @@
 | `lib/core/router/app_router.dart` | **Sayfa Yönlendirme (Router)** | 18 ekran arasındaki geçişleri ve rol bazlı sayfa kilitlerini yönetir. |
 | `lib/core/services/cloudinary_service.dart` | **Fotoğraf Yükleme Servisi** | Kıyafet/kombin fotoğraflarını Cloudinary'ye yükler. |
 | `lib/core/services/weather_service.dart` | **Hava Durumu Servisi** | Open-Meteo'dan anlık sıcaklık ve yağış bilgisini çeker. |
-| `lib/core/theme/app_theme.dart` | **Tasarım Sistemi (Whering)** | Renk paleti (beyaz, limon yeşili, lavanta, mavi) ve yazı tipleri (`Manrope`, `Fraunces`). |
+| `lib/core/theme/app_theme.dart` | **Tasarım Sistemi (Minimalist Editoryal)** | Renk paleti (beyaz, stüdyo grisi, siyah, kırmızı vurgu) ve yazı tipleri (`Manrope`, `Fraunces`). |
 | `lib/core/utils/error_mapper.dart` | **Hata Çevirici** | Firebase/ağ hatalarını anlaşılır Türkçe mesajlara çevirir. |
 | `lib/core/utils/validators.dart` | **Form Doğrulayıcı** | E-posta, şifre ve zorunlu alan kontrolleri. |
 | `lib/core/widgets/app_loading_view.dart` | **Yükleniyor Ekranı** | Veri beklenirken gösterilen ortak yükleme bileşeni. |
@@ -73,7 +73,7 @@
 | `data/wardrobe_repository.dart` | Gardırop Servisi | Kıyafet ekleme, düzenleme, silme ve "Bugün Giydim" (`wear_logs`) kaydı. |
 | `providers/catalog_provider.dart` | Katalog Yöneticisi | Filtre ve formlardaki kategori/renk/ortam listelerini yönetir. |
 | `providers/wardrobe_provider.dart` | Gardırop Yöneticisi | Kıyafet listesi, arama, mevsim/renk/kategori filtresi ve arşivleme. |
-| `presentation/screens/wardrobe_screen.dart` | **Dolabım Ana Ekranı** | 2 sütunlu Whering tarzı gardırop ızgarası ve filtreler. |
+| `presentation/screens/wardrobe_screen.dart` | **Dolabım Ana Ekranı** | 3/2 sütunlu minimalist gardırop ızgarası ve çoklu filtreler. |
 | `presentation/screens/wardrobe_item_form_screen.dart` | **Kıyafet Ekle / Düzenle** | Fotoğraf yükleme, kategori, renk, mevsim, fiyat ve alışveriş linki formu. |
 | `presentation/screens/wardrobe_item_detail_screen.dart` | **Kıyafet Detay Ekranı** | "Bugün Giydim", giyilme istatistiği, klasöre kaydetme, arşivleme ve silme. |
 | `presentation/widgets/wardrobe_filter_sheet.dart` | Filtre Çekmecesi | Kategori, renk, mevsim ve arşiv filtreleme alt penceresi. |
@@ -99,8 +99,8 @@
 | `models/discover_models.dart` | Keşfet & Klasör Modelleri | Keşfet gönderisi, kombin parçaları, beğeni ve klasör/bavul listesi modelleri. |
 | `data/discover_repository.dart` | Keşfet Veritabanı Servisi | `discover_posts`, `post_likes`, `saved_collections` işlemleri. |
 | `providers/discover_provider.dart` | Keşfet Yöneticisi | Keşfet akışı, beğenme ve **"Dolabımda Benzeri Var mı?"** eşleştirme motoru. |
-| `presentation/screens/discover_screen.dart` | **Keşfet Ekranı** | Pinterest tarzı onaylı kombin akışı, beğenme ve kaydetme. |
-| `presentation/screens/collections_screen.dart` | **Klasörlerim ve Beğendiklerim** | Instagram tarzı özel klasörler, Bavul Listeleri ve Beğendiklerim sekmesi. |
+| `presentation/screens/discover_screen.dart` | **Keşfet Ekranı** | Asimetrik ızgara tarzı onaylı kombin akışı, beğenme ve parça inceleme. |
+| `presentation/screens/collections_screen.dart` | **Beğendiklerim ve Koleksiyonlar** | Beğenilen kombinler ve kaydedilen koleksiyonlar ekranı. |
 | `presentation/widgets/outfit_breakdown_sheet.dart` | Parçaları Gör Çekmecesi | Kombindeki parçaları listeler, dolaptaki benzerini gösterir ve "Ürüne Git" linkini açar. |
 | `presentation/widgets/save_to_collection_sheet.dart` | Klasöre Kaydet Çekmecesi | Kıyafeti, kombini veya keşfet gönderisini istediğin klasöre ekler. |
 

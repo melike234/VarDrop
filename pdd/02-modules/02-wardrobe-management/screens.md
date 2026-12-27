@@ -1,6 +1,6 @@
-# Modül 2 — Ekranlar ve Whering Tasarım Düzeni (`02-wardrobe-management/screens.md`)
+# Modül 2 — Ekranlar ve Tasarım Düzeni (`02-wardrobe-management/screens.md`)
 
-Tüm ekranlar `pdd/01-core/05-ui-ux-design-system.md` (Whering bire bir tasarım dili) ve %100 Türkçe arayüz kurallarına uyar.
+Tüm ekranlar `pdd/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tasarım dili) ve %100 Türkçe arayüz kurallarına uyar.
 
 ---
 
@@ -13,7 +13,7 @@ Tüm ekranlar `pdd/01-core/05-ui-ux-design-system.md` (Whering bire bir tasarım
 - **Arşivlenenler Satırı:** Arşivli parça varsa katlanabilir **`Arşivlenenler (N)`** satırı; açıldığında arşivli parçalar görüntülenip tek dokunuşla arşivden çıkarılabilir.
 - **Arama ve Filtre Satırı:** Yuvarlatılmış `#F5F5F5` `Ara` alanı + Favori (Kalp) ve Filtre (Mevsim / Gidilecek Yer) ikon butonları.
 - **2 Sütunlu Ferah Kıyafet Izgarası:** Çerçevesiz `#F5F5F5` kare kartlar, sağ üstte favori kalbi, altta sade parça adı ve `Space Mono` giyilme rozeti.
-- **FAB:** Sağ altta Whering'in imzası olan parlak mavi (`#00AEFF`) yuvarlak `+` kıyafet ekleme butonu (`/wardrobe/new`).
+- **FAB:** Sağ altta belirgin yuvarlak `+` kıyafet ekleme butonu (`/wardrobe/new`).
 
 ---
 

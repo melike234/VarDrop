@@ -28,7 +28,7 @@ Bu doküman, **VarDrop** uygulamasının **16 anlamlı Cloud Firestore koleksiyo
 | 9 | `discover_posts` | Keşfet akışı kombin gönderileri (Stylist/Admin oluşturur, Moderator onaylar) | Modül 4, 6 |
 | 10 | `discover_post_items` | Keşfet gönderilerinin **"Parçaları Gör"** alt parçaları ve opsiyonel ürün linkleri | Modül 4, 6 |
 | 11 | `post_likes` | Keşfet gönderisi beğenileri (*Beğendiklerim* listesi) | Modül 4 |
-| 12 | `saved_collections` | Instagram tarzı isimlendirilebilir Kaydedilenler klasörleri (*"Ofis Kombinlerim"* vb.) | Modül 4 |
+| 12 | `saved_collections` | İsimlendirilebilir Kaydedilenler koleksiyonları (*"Ofis Kombinlerim"* vb.) | Modül 4 |
 | 13 | `saved_collection_items` | Klasör içi öğeler (hem kendi dolap/kombinlerin hem Keşfet paylaşımları) | Modül 4 |
 | 14 | `style_requests` | Stil Danışmanına Sor talepleri (**1 soru + 1 stylist yanıtı**) | Modül 5, 6 |
 | 15 | `content_reports` | Keşfet gönderileri için kullanıcı şikayetleri ve moderasyon kararları | Modül 4, 6 |

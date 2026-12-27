@@ -1,12 +1,12 @@
-# Modül 3 — Ekranlar ve Whering Tasarım Düzeni (`03-outfit-studio-and-planner/screens.md`)
+# Modül 3 — Ekranlar ve Tasarım Düzeni (`03-outfit-studio-and-planner/screens.md`)
 
-Tüm ekranlar `pdd/01-core/05-ui-ux-design-system.md` (Whering Play Store Screen 4, 7, 8 ve Web Takvim Modalı) ile %100 Türkçe arayüz kurallarına uyar.
+Tüm ekranlar `pdd/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tasarım dili) ile %100 Türkçe arayüz kurallarına uyar.
 
 ---
 
 ## 1. Stüdyo Ana Kabuğu (`/studio` — 3 Alt Sekme)
 
-Üstte `Stüdyo` başlığı altında 3 çizgili Whering sekmesi yer alır:
+Üstte `Stüdyo` başlığı altında çizgili editoryal sekmeler yer alır:
 1. **`Dress Me`** (Ekran 8)
 2. **`Bugün Ne Giysem?`** (Ekran 7)
 3. **`Kombinlerim`** (Kayıtlı/Favori kombin listesi ve tek tıkla takvime bağlama)

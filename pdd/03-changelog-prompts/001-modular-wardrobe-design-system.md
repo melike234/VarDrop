@@ -1,15 +1,14 @@
-# Changelog Prompt 001 — Whering Bire Bir Tasarım Sistemi ve 4 Ek Özellik
+# Changelog Prompt 001 — Modüler Gardırop Tasarım Sistemi ve 4 Ek Özellik
 
 - **Tarih:** 2026-12-18
-- **Kapsam:** `pdd/01-core/01-project-overview.md`, `02-architecture-rules.md`, `03-database-schema.md`, `05-ui-ux-design-system.md`, `DeveloperDocs.md` + `DevDocs_Media/`
-- **Referanslar:** `https://www.whering.co/` ve `https://play.google.com/store/apps/details?id=com.whering.app`
+- **Kapsam:** `pdd/01-core/01-project-overview.md`, `02-architecture-rules.md`, `03-database-schema.md`, `05-ui-ux-design-system.md`, `DeveloperDocs.md`
 
 ## Değişiklik Özeti
 
-1. **Görsel Tasarım Dili (Whering Bire Bir):**
+1. **Görsel Tasarım Dili (Modüler Dijital Gardırop):**
    - Renk paleti merkezi `app_theme.dart` token'ları altında `#FFFFFF`, `#F5F5F5`, `#242424`, `#C8FF00` (Lime), `#A891EA` (Lavanta), `#00AEFF` (Mavi) ve `#5E548E` (İndigo) olarak güncellendi.
    - Tipografi `google_fonts` üzerinden `Manrope` (arayüz), `Fraunces` (editoryal serif) ve `Space Mono` (istatistik/maliyet) olarak belirlendi.
-   - Alt navigasyon Whering'deki 5 ikonlu yapıya (`Keşfet · Takvim · Stil · Stüdyo · Dolabım`), Dolabım kıyafet ızgarası ise 2 sütunlu ferah kare kartlara ayarlandı.
+   - Alt navigasyon 5 ikonlu yapıya (`Keşfet · Takvim · Stil · Stüdyo · Dolabım`), Dolabım kıyafet ızgarası ise 2 sütunlu ferah kare kartlara ayarlandı.
 
 2. **Onaylanan 4 Ek Özellik (Koleksiyon Sayısı 16'da Sabit):**
    - **Giyim Başına Maliyet (Cost-Per-Wear):** `wardrobe_items.price` (`number?`, opsiyonel) eklendi.

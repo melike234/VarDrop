@@ -6,7 +6,7 @@ Aktif (`isArchived == false`) dolap parçaları ve `wear_logs` kayıtları üzer
 - **Kullanım Oranı (`usageRate`):** `(En az 1 kez giyilmiş parça sayısı) / (Toplam aktif parça sayısı)`.
 - **Toplam Gardırop Değeri (`totalValue`):** Fiyatı (`price`) girilmiş aktif parçaların toplam `₺` tutarı.
 - **Ortalama Giyim Başına Maliyet (`averageCostPerWear`):** Fiyatlı parçaların `costPerWear` ortalaması.
-- **Kategori & Renk Dağılımı:** Her kategori ve renk grubundaki parça adedi (Whering halka grafiği segmentlerini besler).
+- **Kategori & Renk Dağılımı:** Her kategori ve renk grubundaki parça adedi (halka grafiği segmentlerini besler).
 - **En Çok Giyilenler (`mostWorn`):** `wearCount > 0` parçalar azalan sırayla ilk 3.
 - **Hiç Giyilmeyenler (`unwornItems`):** `wearCount == 0` olan parçalar.
 
