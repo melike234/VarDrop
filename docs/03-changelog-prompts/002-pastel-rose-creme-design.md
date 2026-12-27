@@ -1,5 +1,7 @@
 # Changelog Prompt 002 — Pastel Rose & Creme Tasarım Sistemi, Desenli Arka Plan, 4'lü Alt Menü ve P-x.y / AC-x.y İzlenebilirlik
 
+> **[TARİHSEL REVİZYON / SUPERSEDED]:** Bu dosya ara tasarım aşamasını belgeler. Renk paleti ve sade beyaz zemin `003-minimalist-editorial-and-studio-assets.md`, güncel ekran akışları ise `004-ux-simplification-and-dedicated-role-workspaces.md` ile güncellenmiştir.
+
 - **Tarih:** 2026-12-25
 - **Kapsam:** `docs/00-master-prompt.md`, `docs/README.md`, `docs/01-core/02-architecture-rules.md`, `docs/01-core/05-ui-ux-design-system.md`, `docs/02-modules/*/prompt.md`, `lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/whering_bottom_nav.dart`, `DeveloperDocs.md`
 

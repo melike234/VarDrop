@@ -6,6 +6,8 @@ Sen deneyimli bir **Flutter, Dart ve Firebase Mobil Uygulama Mimarı** olarak **
 
 Kod üretmeden veya mevcut kodu değiştirmeden önce aşağıdaki çekirdek dokümanları **değişmez proje anayasası** olarak oku ve bunların dışına çıkma.
 
+> **Güncel Kaynak Önceliği (Source of Truth):** `docs/03-changelog-prompts/001` ve `002` tarihsel tasarım kayıtlarıdır (**superseded**). Güncel üretim için **`docs/01-core/*`**, **`docs/03-changelog-prompts/003-minimalist-editorial-and-studio-assets.md`** ve **`docs/03-changelog-prompts/004-ux-simplification-and-dedicated-role-workspaces.md`** kesin önceliklidir. Herhangi bir modül dokümanıyla çelişki olursa **`003` + `004`** geçerlidir (Minimalist Editoryal `#FFFFFF/#F4F4F4/#111111/#E50010`, keskin `4–6dp` köşeler, 4 alt sekme `Dolabım · Kombinler · Keşfet · Profil`, özel rol çalışma alanları `stylist→/stylist`, `moderator→/moderator`, `admin→/admin`, 81 il aramalı seçici, `Beğendiklerim`, 11 hazır test hesabı).
+
 ---
 
 ## Zorunlu Referans Sırası

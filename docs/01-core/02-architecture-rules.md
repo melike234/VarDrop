@@ -46,9 +46,9 @@ lib/
 │       ├── app_loading_view.dart     # Standart yükleniyor görünümü
 │       ├── app_error_view.dart       # Hata + "Tekrar Dene" aksiyonlu görünüm
 │       ├── app_empty_view.dart       # Boş durum + CTA aksiyonlu görünüm
-│       ├── app_network_image.dart    # CachedNetworkImage sarmalayıcısı + pastel shimmer
-│       ├── pastel_backdrop.dart      # Pastel Rose & Creme gradyan + ince geometrik arka plan deseni
-│       ├── whering_bottom_nav.dart   # 4 ikonlu pastel hap vurgulu alt navigasyon çubuğu
+│       ├── app_network_image.dart    # CachedNetworkImage + local asset + base64 sarmalayıcısı (#F0F0F0 shimmer)
+│       ├── pastel_backdrop.dart      # Saf beyaz (#FFFFFF) Minimalist Editoryal sayfa zemini
+│       ├── whering_bottom_nav.dart   # 4 ikonlu (#111111 / #F2F2F2 hap) alt navigasyon çubuğu
 │       └── role_guard.dart           # Rol bazlı UI bileşen koruyucusu
 │
 └── features/
@@ -72,7 +72,7 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
 | **Firebase** | `firebase_core`, `firebase_auth`, `cloud_firestore` | Kimlik doğrulama ve 16 koleksiyonlu canlı veritabanı |
 | **State & Routing** | `provider`, `go_router` | Sade durum yönetimi ve rol korumalı navigasyon |
 | **Ağ & Görsel** | `http`, `image_picker`, `cached_network_image`, `url_launcher` | Cloudinary yükleme, Open-Meteo, önbellekli görseller ve harici ürün linkleri |
-| **UI & Tarih & Grafik** | `google_fonts`, `intl`, `flutter_staggered_grid_view`, `fl_chart` | Manrope/Fraunces/Space Mono fontları, Türkçe tarih, keşfet ızgarası, gardırop grafikleri |
+| **UI & Tarih & Grafik** | `google_fonts`, `intl`, `flutter_localizations`, `flutter_staggered_grid_view`, `fl_chart` | Manrope/Fraunces/Space Mono fontları, Türkçe yerelleştirme (`tr_TR`), keşfet ızgarası, gardırop grafikleri |
 
 > Yeni bir paket gereksinimi doğarsa önce bu dosya güncellenir ve `docs/03-changelog-prompts/` altında kayıt altına alınır.
 
@@ -95,14 +95,14 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
 1. **Merkezi Rota Tablosu:** Tüm ekran rotaları `lib/core/router/app_router.dart` dosyasında tanımlanır; `Navigator.push` ile dağınık geçişler yerine GoRouter (`context.go`, `context.push`) kullanılır.
 2. **Otomatik Oturum & Rol Koruması (`redirect`):**
    - Oturum yoksa yalnızca `/login` ve `/register` erişilebilirdir; diğer tüm rotalar `/login`'e yönlendirilir.
-   - Oturum varsa ancak `onboardingCompleted == false` ise kullanıcı `/onboarding`'e yönlendirilir.
-   - Rol gerektiren rotalar (`/stylist`, `/moderator`, `/admin`) aktif kullanıcının rolü yetmiyorsa `/wardrobe` rotasına yönlendirilir.
-3. **Ana Alt Menü (`StatefulShellRoute` — 4 Sade Sekmeli Yapı):**
-   - **Dolabım** (`/wardrobe` — 3/2 Sütunlu Dijital Gardırop, `Parçalar | Kombinler | Klasörler`, Arşivlenenler; üst çubukta İstatistikler, Stil Asistanı ve Takvim kısayolları)
-   - **Kombinler** (`/studio` — `Gidilecek Yere Göre` hava durumlu öneri, `Beni Giydir` *Dress Me* stüdyosu ve gömülü `Takvim`)
-   - **Keşfet** (`/discover` — Onaylı Keşfet Akışı, *"Parçaları Gör"*, Dolap Eşleştirme, Beğeni, Klasör/Valiz kaydetme & Şikayet)
-   - **Profil** (`/profile` — Bildirim Merkezi, Profil/Şehir/Stil Ayarları ve rol bazlı panel kısayolları)
-   - **İkincil & Rol Rotaları:** `/calendar`, `/assistant`, `/collections`, `/analytics`, `/stylist`, `/moderator`, `/admin` üst bar ve menülerden `context.push` ile açılır.
+   - Oturum varsa ancak `onboardingCompleted == false` ise `user` rolü `/onboarding`'e yönlendirilir.
+   - **Özel Rol Çalışma Alanları:** `stylist` girişte doğrudan `/stylist`, `moderator` doğrudan `/moderator`, `admin` doğrudan `/admin` rotasına yönlendirilir (`admin` üstteki `⊞` butonuyla diğer panellere geçebilir). Yetkisiz rol erişimleri kendi ana çalışma alanına yönlendirilir.
+3. **Ana Alt Menü (`StatefulShellRoute` — Standart Kullanıcı İçin 4 Sade Sekme):**
+   - **Dolabım** (`/wardrobe` — Doğrudan arama/çoklu filtre + 3/2 sütunlu stüdyo ızgarası + katlanabilir `Arşivlenenler (N)`; üst çubukta İstatistikler, Stil Asistanı ve Takvim kısayolları)
+   - **Kombinler** (`/studio` — 4 sekme: `Kayıtlılar` flat-lay kolajlar + `+ Kombin Oluştur`, `Öneri` otomatik konum/hava durumu, `Beni Giydir` *Dress Me* stüdyosu ve gömülü `Takvim`)
+   - **Keşfet** (`/discover` — 40 onaylı kombinlik akış, *"Parçaları Gör"*, Dolap Eşleştirme, Beğeni, `Beğendiklerim` galerisi, `👎` ve `⚠️` şikayet)
+   - **Profil** (`/profile` — 2 sekme: `Hesabım` monogram avatar + 3 metrik + `Profili Düzenle` 81 il seçici + `Çıkış Yap`, ve `Bildirimler`)
+   - **İkincil & Rol Rotaları:** `/calendar`, `/assistant`, `/collections` (`Beğendiklerim`), `/analytics`, `/stylist`, `/moderator`, `/admin`.
 
 ---
 

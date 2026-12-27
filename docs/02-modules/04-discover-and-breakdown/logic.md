@@ -5,7 +5,7 @@
 `DiscoverProvider.matchWithWardrobe(DiscoverPostItemModel piece, List<WardrobeItemModel> wardrobe, List<ColorModel> colors)` her alt parça için kullanıcının aktif dolabını tarar:
 
 1. **Tam Benzer (`exact`):** Aynı `categoryId` **ve** aynı `colorId` -> Yeşil rozet: **"Dolabında benzeri var ✓ (<Parça Adı>)"**.
-2. **Yakın Alternatif (`similar`):** Aynı `categoryId` (veya aynı `slotType`) **ve** aynı `colorGroup` -> Yumuşak lavanta rozet: **"Yakın alternatifin var (<Parça Adı>)"**.
+2. **Yakın Alternatif (`similar`):** Aynı `categoryId` (veya aynı `slotType`) **ve** aynı `colorGroup` -> Yumuşak sade gri rozet: **"Yakın alternatifin var (<Parça Adı>)"**.
 3. **Eşleşme Yok (`none`):** Nötr gri rozet: **"Dolabında benzeri yok"** (ve `productUrl` doluysa **"Ürüne Git ↗"** vurgulanır).
 
 ---

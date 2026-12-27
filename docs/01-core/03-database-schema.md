@@ -216,6 +216,8 @@ Bu doküman, **VarDrop** uygulamasının **16 anlamlı Cloud Firestore koleksiyo
 | `stylistId` | `string?` | Hayır | Yanıtlayan `stylist` / `admin` UID |
 | `stylistName` | `string?` | Hayır | Yanıtlayan danışman adı |
 | `answer` | `string?` | Hayır | Danışmanın tek yanıt metni |
+| `attachedItems` | `map[]` | Hayır | Kullanıcının soruya eklediği 1–5 kıyafet özeti (`{id, title, imageUrl, categoryName}`) |
+| `recommendedItems` | `map[]` | Hayır | Stil danışmanının seçerek önerdiği görsel parçalar (`{id, title, imageUrl, categoryName}`) |
 | `recommendedColorIds` | `string[]` | Hayır | Önerilen uyumlu renk ID'leri |
 | `createdAt` | `timestamp` | Evet | Soru oluşturma zamanı |
 | `answeredAt` | `timestamp?` | Hayır | Yanıtlanma zamanı |
@@ -226,7 +228,7 @@ Bu doküman, **VarDrop** uygulamasının **16 anlamlı Cloud Firestore koleksiyo
 | `postId` | `string` | Evet | Şikayet edilen `discover_posts` ID |
 | `postTitle` | `string` | Evet | Şikayet edilen gönderi başlığı |
 | `reporterId` | `string` | Evet | Şikayet eden kullanıcı UID |
-| `reason` | `string` | Evet | `inappropriate` \| `spam` \| `broken_link` \| `other` |
+| `reason` | `string` | Evet | `inappropriate` \| `spam` \| `broken_link` \| `low_quality` *(👎 olumsuz geri bildirim)* \| `other` |
 | `details` | `string?` | Hayır | Ek açıklama |
 | `status` | `string` | Evet | `open` \| `resolved` \| `dismissed` *(varsayılan: `open`)* |
 | `reviewedBy` | `string?` | Hayır | İnceleyen `moderator` / `admin` UID |

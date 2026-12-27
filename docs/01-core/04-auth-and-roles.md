@@ -112,12 +112,20 @@ service cloud.firestore {
 
 | Rota | İzin Verilen Roller | Yetkisiz Durumda Davranış |
 |---|---|---|
-| `/login`, `/register` | Yalnızca misafir | Oturum varsa `/wardrobe`'a yönlendir |
-| `/onboarding` | Oturum açık & `onboardingCompleted == false` | Tamamlandıysa `/wardrobe`'a yönlendir |
-| `/wardrobe`, `/outfits`, `/discover`, `/assistant`, `/analytics`, `/profile` | Oturum açık tüm aktif roller | Misafirse `/login`'e yönlendir |
-| `/stylist` | `stylist`, `admin` | Yetkisizse `/wardrobe` + uyarı Snackbar |
-| `/moderator` | `moderator`, `admin` | Yetkisizse `/wardrobe` + uyarı Snackbar |
-| `/admin` | Yalnızca `admin` | Yetkisizse `/wardrobe` + uyarı Snackbar |
+| `/login`, `/register` | Yalnızca misafir | Oturum varsa rolün ana ekranına yönlendir (`user→/wardrobe`, `stylist→/stylist`, `moderator→/moderator`, `admin→/admin`) |
+| `/onboarding` | `user` & `onboardingCompleted == false` | Tamamlandıysa `/wardrobe`'a yönlendir |
+| `/wardrobe`, `/studio`, `/calendar`, `/discover`, `/collections`, `/assistant`, `/analytics`, `/profile` | `user`, `admin` | `stylist→/stylist`, `moderator→/moderator`, misafir→`/login` |
+| `/stylist` | `stylist`, `admin` | Yetkisizse kendi ana ekranına yönlendir |
+| `/moderator` | `moderator`, `admin` | Yetkisizse kendi ana ekranına yönlendir |
+| `/admin` | Yalnızca `admin` | Yetkisizse kendi ana ekranına yönlendir |
+
+### Hazır Çoklu-Rol Test Hesapları (`LoginScreen` Seçici — 11 Kullanıcı, Şifre: `VarDrop123!`)
+- **Kullanıcı (Boş Dolap):** `melike@vardrop.app` (Melike Yetmen — Malatya)
+- **Kullanıcılar (Dolu Dolap):** `user1@vardrop.app` (Elif Kaya), `user2@vardrop.app` (Selin Demir), `user3@vardrop.app` (Mert Yılmaz), `user4@vardrop.app` (Can Arslan)
+- **Askıda Hesap (`isActive: false`):** `user5@vardrop.app` (Deniz Aydın → `/account-disabled`)
+- **Stil Danışmanları (`stylist` → `/stylist`):** `stylist1@vardrop.app`, `stylist2@vardrop.app`
+- **Moderatörler (`moderator` → `/moderator`):** `mod1@vardrop.app`, `mod2@vardrop.app`
+- **Yönetici (`admin` → `/admin`):** `admin@vardrop.app`
 
 ---
 

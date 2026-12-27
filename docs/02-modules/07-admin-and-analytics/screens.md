@@ -3,11 +3,11 @@
 ## 1. Ekran 16 — Gardırop İstatistikleri (`/analytics`)
 
 Gardırop İstatistikleri görünümü:
-- Lavanta üst özet başlığı (`Space Mono` ile `X / Y parça giyildi`).
-- **Kart 1 — Gardırop Kullanımı:** Turuncu yatay ilerleme çubuğu (`%X`) + `#C8FF00` rozet.
+- Sade beyaz üst özet başlığı (`Space Mono` ile `X / Y parça giyildi`).
+- **Kart 1 — Gardırop Kullanımı:** Turuncu yatay ilerleme çubuğu (`%X`) + `#111111` rozet.
 - **Kart 2 — Değer & Giyim Başına Maliyet:** Toplam gardırop değeri (`₺`), ortalama `₺ / giyim` ve toplam giyilme kaydı.
-- **Kart 3 — `#00AEFF` "Dolabımda Neler Var?":** Özel `CustomPainter` çok renkli halka grafik (`AppColors.chartPalette`) + kategori dağılım listesi.
-- **Kart 4 — En Çok Giyilenler:** 3 sütunlu mini kartlar (`#C8FF00` `X kez` rozeti + `₺/giyim`).
+- **Kart 3 — `#111111` "Dolabımda Neler Var?":** Özel `CustomPainter` çok renkli halka grafik (`AppColors.chartPalette`) + kategori dağılım listesi.
+- **Kart 4 — En Çok Giyilenler:** 3 sütunlu mini kartlar (`#111111` `X kez` rozeti + `₺/giyim`).
 - **Kart 5 — Dolapta Unutulanlar (`Hiç Giyilmeyenler`):** Hızlı inceleme listesi.
 
 ---
@@ -16,7 +16,7 @@ Gardırop İstatistikleri görünümü:
 
 2 çizgili editoryal sekme:
 1. **`Bildirimler`:** Okunmamış nokta işaretli bildirim kartları, dokununca okundu işaretleme ve silme.
-2. **`Profil & Ayarlar`:** Ad Soyad, Hava Durumu Şehri (`TurkeyCities`), 3 Stil Etiketi düzenleme + `#C8FF00` **`Profili Güncelle`** ve **`Çıkış Yap`**.
+2. **`Profil & Ayarlar`:** Ad Soyad, Hava Durumu Şehri (`TurkeyCities`), 3 Stil Etiketi düzenleme + `#111111` **`Profili Güncelle`** ve **`Çıkış Yap`**.
 
 ---
 

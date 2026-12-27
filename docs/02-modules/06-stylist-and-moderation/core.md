@@ -12,7 +12,7 @@ Bu modül, VarDrop'un çoklu rol mimarisindeki iki profesyonel operasyon panelin
 
 ---
 
-## 2. Kullanılan Cloud Firestore Koleksiyonları (5 Koleksiyon)
+## 2. Kullanılan Cloud Firestore Koleksiyonları (6 Koleksiyon)
 
 - `discover_posts` & `discover_post_items`
 - `style_requests`

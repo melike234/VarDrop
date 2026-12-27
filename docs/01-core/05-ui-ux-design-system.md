@@ -48,8 +48,8 @@ Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf bey
 
 ### Boşluk, Derinlik ve Köşe Yuvarlaklığı
 - **Sayfa Kenar Boşluğu:** `16dp` · **Izgara Boşluğu:** `10–12dp`
-- **Köşe Yuvarlaklıkları:** Kartlar `14–16dp`, Buton ve Form Alanları `12–14dp`, FAB `16dp` (yarı saydam inci kenarlıklı), Hap Butonlar/Çipler `999dp`, Bottom Sheet üst köşeleri `20–24dp`.
-- **Yumuşak Derinlik:** Boş durum simgesi pastel gradyan halka + yumuşak gül gölgesi (`alpha: 0.22`), ana CTA butonları hafif pastel gül gölgesi (`alpha: 0.34`) ile düz görünümden ayrılır.
+- **Köşe Yuvarlaklıkları:** Kartlar ve Ürün Kutuları `4–6dp` (keskin editoryal), Buton ve Form Alanları `4–6dp`, FAB `16dp` (`#111111` siyah), Hap Butonlar/Çipler `999dp`, Bottom Sheet üst köşeleri `16–20dp`.
+- **Sade Yüzey:** `PastelBackdrop` düz saf beyaz (`#FFFFFF`) zemin sunar; kartlar `1px #E5E5E5` ince kenarlıkla ayrılır.
 
 ---
 
@@ -59,7 +59,7 @@ Her veri çeken ekran aşağıdaki 3 ortak widget'ı (`lib/core/widgets/`) kulla
 
 1. **Yükleniyor (`AppLoadingView`):** Veri Firestore veya Open-Meteo'dan gelirken ortalanmış yükleme göstergesi ve kısa Türkçe metin (*"Dolabın yükleniyor..."*). Boş ekran gösterilmez.
 2. **Hata (`AppErrorView`):** Bağlantı veya yetki hatasında anlaşılır Türkçe açıklama + **"Tekrar Dene"** butonu.
-3. **Boş Durum (`AppEmptyView`):** Pastel halka ikon, kısa yönlendirici mesaj ve doğrudan aksiyon butonu (CTA):
+3. **Boş Durum (`AppEmptyView`):** Sade `#F4F4F4` ikon halkası, kısa yönlendirici mesaj ve siyah `#111111` aksiyon butonu (CTA):
    - Boş gardırop → *"Dolabın henüz boş"* + **"İlk Parçanı Ekle"**
    - Boş klasör/valiz → *"Bu listede henüz kayıt yok"* + **"Parça veya Keşfet Ekle"**
    - Boş takvim günü → *"Bu gün için kombin planlanmadı"* + **"Kombin Planla"**
@@ -69,10 +69,10 @@ Her veri çeken ekran aşağıdaki 3 ortak widget'ı (`lib/core/widgets/`) kulla
 
 ## 5. Özellik Bazlı Bileşen Desenleri
 
-- **Dolabım (`WardrobeScreen` — `/wardrobe`):** `PastelBackdrop` üzerinde üstte `VARDROP` serif başlık + küçük hava durumu hapı + 3 yuvarlak kısayol (**İstatistiklerim**, **Stil Asistanı**, **Takvim**); altında 3'lü üst sekme (`PARÇALAR | KOMBİNLER | KLASÖRLER`); arama + 3/2 sütun değiştirici + filtre butonu; katlanabilir `Arşivlenenler (N)` satırı ve sağ altta `#F0AAB9` pastel gül `+` FAB.
-- **Kombinler (`StudioScreen` — `/studio`):** `PastelBackdrop` üzerinde üstte `Kombinler` başlığı + `Stil Asistanı` kısayolu ve 3 sekme: **Gidilecek Yere Göre** (Open-Meteo hava durumu + ortam çipleri + kombin önerisi), **Beni Giydir** (*Dress Me* 3/4 katmanlı kaydırma + Sabitle/Pin + Karıştır), **Takvim** (haftalık 7 günlük şerit + aylık takvim + valiz kısayolu).
-- **Keşfet (`DiscoverScreen` — `/discover`):** `PastelBackdrop` üzerinde ortam filtre çipleri, üstte `Klasörlerim` kısayolu, onaylı sosyal kombin kartları, **`Parçaları Gör`** çekmecesi (*"Dolabımda Benzeri Var mı?"* + opsiyonel **`Ürüne Git ↗`**), beğeni, klasöre/valize kaydetme ve şikayet akışı.
-- **Profil & Bildirimler (`ProfileNotificationsScreen` — `/profile`):** `PastelBackdrop` üzerinde 2 sekme (`Bildirimler` | `Profil & Ayarlar`), şehir/stil etiketi düzenleme, rol bazlı panel kısayolları ve güvenli çıkış.
+- **Dolabım (`WardrobeScreen` — `/wardrobe`):** Saf beyaz zeminde üstte `VARDROP` serif başlık + küçük hava durumu hapı + 3 yuvarlak kısayol (**İstatistiklerim**, **Stil Asistanı**, **Takvim**); alt sekme çubuğu olmadan doğrudan arama + 3/2 sütun değiştirici + çoklu seçimli filtre butonu; katlanabilir `Arşivlenenler (N)` satırı ve sağ altta `#111111` keskin siyah `+` FAB.
+- **Kombinler (`StudioScreen` — `/studio`):** Üstte `Kombinler` başlığı + `Stil Asistanı` kısayolu ve 4 sekme: **Kayıtlılar** (flat-lay kolaj kartları + `+ Kombin Oluştur`), **Öneri** (GeoJS otomatik konum + Open-Meteo hava durumu + ortam çipleri), **Beni Giydir** (*Dress Me* 3/4 katmanlı kaydırma + `< >` oklar + Sabitle/Pin + Karıştır), **Takvim** (haftalık 7 günlük şerit + aylık takvim + doğrudan dolaptan kombin atama).
+- **Keşfet (`DiscoverScreen` — `/discover`):** Ortam filtre çipleri, üstte `Beğendiklerim (N)` butonu, 40 onaylı kombin kartı, **`Parçaları Gör`** çekmecesi (yalnızca gerçek parça kırılımı olan gönderilerde — *"Dolabımda Benzeri Var mı?"* + opsiyonel **`Ürüne Git ↗`**), kalp beğeni, `👎` olumsuz geri bildirim ve `⚠️` şikayet akışı.
+- **Profil & Bildirimler (`ProfileNotificationsScreen` — `/profile`):** 2 sekme (`Hesabım` | `Bildirimler`), monogram avatar, 3 metrik şeridi, `Profili Düzenle` (81 il aramalı seçici + stil etiketleri) ve güvenli `Çıkış Yap`.
 - **İstatistiklerim (`AnalyticsScreen` — `/analytics`):** `Space Mono` metrikler, kullanım oranı çubuğu, kategori halka grafiği (`fl_chart`), en çok giyilenler (`X kez giyildi` + `₺ / giyim` Cost-Per-Wear) ve hiç giyilmeyenler.
 
 ---
@@ -84,4 +84,4 @@ Uygulama hem küçük (`360×640`) hem büyük (`430×932+`) ekranlarda **sıfı
 1. Tüm form ekranları `SafeArea` + `SingleChildScrollView` ile sarılır (klavye açıldığında taşma olmaz).
 2. Kart başlıkları ve satır metinleri her zaman `Expanded` / `Flexible` içinde `maxLines` ve `TextOverflow.ellipsis` kullanır.
 3. Filtre çipleri ve kategori çemberleri yatay `ListView` veya `Wrap` bileşeniyle yerleştirilir.
-4. Görseller sabit oranlı (`AspectRatio`) ve `AppNetworkImage` (`CachedNetworkImage` + pastel shimmer) ile yüklenir; kırık link veya yavaş ağda zarif bir placeholder/hata ikonu gösterilir.
+4. Görseller sabit oranlı (`AspectRatio`) ve `AppNetworkImage` (`Image.asset` + `Image.memory` + `CachedNetworkImage` + `#F0F0F0` gri shimmer) ile yüklenir; kırık link veya yavaş ağda zarif bir placeholder/hata ikonu gösterilir.

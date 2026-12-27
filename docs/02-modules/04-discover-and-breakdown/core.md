@@ -6,7 +6,7 @@ Bu modül, kullanıcının editoryal sosyal akış düzeninde onaylı kombinleri
 
 ---
 
-## 2. Kullanılan Cloud Firestore Koleksiyonları (5 Koleksiyon)
+## 2. Kullanılan Cloud Firestore Koleksiyonları (6 Koleksiyon)
 
 1. **`discover_posts`:** Onaylı (`status == 'approved'`) Keşfet kombin gönderileri.
 2. **`discover_post_items`:** Gönderiyi oluşturan alt parçalar (`postId`, `title`, `categoryId`, `slotType`, `colorId`, `brand`, opsiyonel `productUrl`, `sortOrder`).

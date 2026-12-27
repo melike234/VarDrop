@@ -3,7 +3,7 @@
 - **Tarih:** 2026-12-26
 - **Kapsam:** `lib/core/router/app_router.dart`, `lib/core/constants/turkey_cities.dart`, `lib/core/widgets/turkey_city_picker_sheet.dart`, `lib/core/services/weather_service.dart`, `lib/core/widgets/app_network_image.dart`, `lib/features/wardrobe/*`, `lib/features/outfits/*`, `lib/features/discover/*`, `lib/features/style_assistant/*`, `lib/features/moderation/*`, `lib/features/admin_analytics/*`, `assets/discover/*`, `tool/seed_discover_gallery.mjs`, `test/role_routing_and_cities_test.dart`
 
-> **Tekrarlanabilirlik Notu (Hoca / Çoklu-AI Doğrulama Standardı):** Bu dokümandaki her prompt, `00-master-prompt.md` + `01-core/*` + `02-modules/*` + `003-hm-editorial-and-studio-assets.md` üzerine uygulandığında başka bir yapay zekâ modelinin bire bir aynı ekran düzenini, sekme hiyerarşisini ve rol akışlarını üretmesi için kesin ve yoruma kapalı yazılmıştır.
+> **Tekrarlanabilirlik Notu (Hoca / Çoklu-AI Doğrulama Standardı):** Bu dokümandaki her prompt, `00-master-prompt.md` + `01-core/*` + `02-modules/*` + `003-minimalist-editorial-and-studio-assets.md` üzerine uygulandığında başka bir yapay zekâ modelinin bire bir aynı ekran düzenini, sekme hiyerarşisini ve rol akışlarını üretmesi için kesin ve yoruma kapalı yazılmıştır.
 
 ---
 
