@@ -24,7 +24,9 @@ docs/
 │   ├── 02-architecture-rules.md       # Klasör yapısı, state management, kod standartları
 │   ├── 03-database-schema.md          # 16+ Firestore koleksiyonu, alanlar, ilişkiler
 │   ├── 04-auth-and-roles.md           # 4 rol, CRUD yetki matrisi, Firestore Security Rules
-│   └── 05-ui-ux-design-system.md      # Tasarım dili, renk/tipografi, loading/error/empty kuralları
+│   ├── 05-ui-ux-design-system.md      # Tasarım dili, renk/tipografi, loading/error/empty kuralları
+│   ├── 06-functional-requirements.md  # Fonksiyonel (FR-01..FR-24) ve fonksiyonel olmayan (NFR-01..07) gereksinimler
+│   └── 07-test-plan.md                # Otomatik test envanteri (31 test), güvenlik ve 5 aşamalı QA planı
 │
 ├── 02-modules/                        # Her modül kendi içinde 5 standart dosyadan oluşur:
 │   │                                  #   core.md   -> modül amacı, veri modelleri, koleksiyonlar
@@ -60,6 +62,8 @@ docs/
 | Core 3 | `01-core/03-database-schema.md` | — | ✅ Tamamlandı |
 | Core 4 | `01-core/04-auth-and-roles.md` | — | ✅ Tamamlandı |
 | Core 5 | `01-core/05-ui-ux-design-system.md` | `P-0.1` – `P-0.5` | ✅ Tamamlandı (Minimalist Editoryal + Sade UX) |
+| Core 6 | `01-core/06-functional-requirements.md` | `FR-01` – `FR-24`, `NFR-01` – `NFR-07` | ✅ Tamamlandı |
+| Core 7 | `01-core/07-test-plan.md` | `AC-0.1` – `AC-7.4`, `SEC-01` – `SEC-08` | ✅ Tamamlandı (31/31 otomatik test + QA + çapraz AI testi) |
 | Modül 1 | `02-modules/01-auth-and-onboarding/` | `P-1.1` – `P-1.3` | ✅ Tamamlandı (81 il aramalı seçici) |
 | Modül 2 | `02-modules/02-wardrobe-management/` | `P-2.1` – `P-2.4` | ✅ Tamamlandı (çoklu filtre, arşiv, galeri) |
 | Modül 3 | `02-modules/03-outfit-studio-and-planner/` | `P-3.1` – `P-3.4` | ✅ Tamamlandı (flat-lay, oto konum/hava) |

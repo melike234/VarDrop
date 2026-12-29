@@ -30,12 +30,14 @@ vardrop/
     ├── README.md                         # PDD metodolojisi ve ilerleme tablosu
     ├── 00-master-prompt.md               # Tüm projeyi yöneten ana orkestrasyon promptu
     ├── traceability.md                   # Prompt (P-x.y) -> Kod -> Test (AC-x.y) izlenebilirlik matrisi
-    ├── 01-core/                          # Değişmez proje anayasası (5 çekirdek doküman)
+    ├── 01-core/                          # Değişmez proje anayasası (7 çekirdek doküman)
     │   ├── 01-project-overview.md        # Vizyon, kapsam, 18 ekran envanteri, başarı kriterleri
     │   ├── 02-architecture-rules.md      # Sade Feature-First mimari, Provider, GoRouter, servisler
     │   ├── 03-database-schema.md         # 16 Cloud Firestore koleksiyonu, ER ilişkileri, indeksler
     │   ├── 04-auth-and-roles.md          # 4 rol (user/stylist/moderator/admin) ve firestore.rules
-    │   └── 05-ui-ux-design-system.md     # Minimalist Editoryal tasarım dili, renk/tipografi, 4 durum kuralları
+    │   ├── 05-ui-ux-design-system.md     # Minimalist Editoryal tasarım dili, renk/tipografi, 4 durum kuralları
+    │   ├── 06-functional-requirements.md # Fonksiyonel (FR-01..FR-24) ve fonksiyonel olmayan (NFR-01..07) gereksinimler
+    │   └── 07-test-plan.md               # Otomatik test envanteri (31 test), güvenlik senaryoları ve QA planı
     ├── 02-modules/                       # 7 modülün PDD dosyaları (core/roles/logic/screens/prompt + P-x.y/AC-x.y)
     └── 03-changelog-prompts/             # Revizyon prompt kayıtları
         ├── 001-modular-wardrobe-design-system.md  # İlk modüler gardırop tasarım sistemi ve 4 ek özellik revizyonu

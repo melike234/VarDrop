@@ -19,8 +19,10 @@ Herhangi bir modülü geliştirirken aşağıdaki sırayı takip et:
 3. `docs/01-core/03-database-schema.md` — Cloud Firestore koleksiyonları (16+), alan tipleri ve ilişkiler
 4. `docs/01-core/04-auth-and-roles.md` — 4 kullanıcı rolü (`user`, `stylist`, `moderator`, `admin`), yetki matrisi ve `firestore.rules`
 5. `docs/01-core/05-ui-ux-design-system.md` — Görsel tasarım dili, bileşen kuralları, Loading/Error/Empty durumları
-6. İlgili modül klasörü: `docs/02-modules/<modul-adi>/` (`core.md`, `roles.md`, `logic.md`, `screens.md`, `prompt.md`)
-7. Güncel tasarım ve UX revizyonları: `docs/03-changelog-prompts/` (`001` → `004`, özellikle `003-minimalist-editorial-and-studio-assets.md` ve `004-ux-simplification-and-dedicated-role-workspaces.md`)
+6. `docs/01-core/06-functional-requirements.md` — Fonksiyonel (`FR-01`–`FR-24`) ve fonksiyonel olmayan (`NFR-01`–`NFR-07`) gereksinimler
+7. `docs/01-core/07-test-plan.md` — Otomatik test envanteri (31 test), güvenlik senaryoları ve çoklu-rol QA planı
+8. İlgili modül klasörü: `docs/02-modules/<modul-adi>/` (`core.md`, `roles.md`, `logic.md`, `screens.md`, `prompt.md`)
+9. Güncel tasarım ve UX revizyonları: `docs/03-changelog-prompts/` (`001` → `004`, özellikle `003-minimalist-editorial-and-studio-assets.md` ve `004-ux-simplification-and-dedicated-role-workspaces.md`)
 
 ---
 
