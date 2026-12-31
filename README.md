@@ -59,7 +59,6 @@ vardrop/
 ├── test/                             # 11 otomatik test dosyası (31/31 test geçti)
 ├── tool/                             # Canlı Firestore seed scriptleri (2 dosya)
 ├── firestore.rules                   # Backend (Firestore) 16 koleksiyon rol bazlı güvenlik kuralları
-├── DOSYA_HARITASI.md                 # Tüm klasör ve dosyaların güncel Türkçe rehberi
 └── DeveloperDocs.md                  # Ayrıntılı geliştirici dokümantasyonu
 ```
 
