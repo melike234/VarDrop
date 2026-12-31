@@ -26,8 +26,8 @@ Bu proje, **Prompt Driven Development (PDD)** yaklaşımıyla geliştirilmektedi
 | **Kimlik Doğrulama** | Firebase Authentication |
 | **Veritabanı** | Cloud Firestore (16 koleksiyon) |
 | **Yetkilendirme** | Çoklu Rol (RBAC) + Firestore Security Rules |
-| **Görsel Depolama** | Cloudinary (Ücretsiz katman) |
-| **Hava Durumu** | Open-Meteo (Ücretsiz, API anahtarsız) |
+| **Görsel Depolama** | Cloudinary (Ücretsiz katman) + yerel galeri `base64` fallback |
+| **Konum & Hava Durumu** | GeoJS (Otomatik IP konum) + Open-Meteo (Ücretsiz, API anahtarsız) |
 | **Geliştirme Metodolojisi** | Prompt Driven Development (PDD) |
 
 ---
@@ -50,11 +50,17 @@ vardrop/
 ├── docs/
 │   ├── README.md                     # PDD metodolojisi ve ilerleme indeksi
 │   ├── 00-master-prompt.md           # Tüm projeyi yöneten ana orkestrasyon promptu
-│   ├── 01-core/                      # Proje anayasası (mimari, 16 koleksiyon, roller, UI)
-│   ├── 02-modules/                   # Modül bazlı hiyerarşik promptlar (core, roles, logic, screens, prompt)
-│   └── 03-changelog-prompts/         # Geliştirme sürecindeki revizyon prompt kayıtları
-├── firestore.rules                   # Backend (Firestore) rol bazlı güvenlik kuralları
-└── lib/                              # Flutter uygulama kaynak kodu
+│   ├── traceability.md               # 29 Prompt -> Kod -> 31 Test izlenebilirlik matrisi
+│   ├── 01-core/                      # Proje anayasası (7 çekirdek doküman: FR-01..24 ve Test Planı dâhil)
+│   ├── 02-modules/                   # 7 modül × 5 hiyerarşik prompt (core, roles, logic, screens, prompt)
+│   └── 03-changelog-prompts/         # Geliştirme sürecindeki revizyon prompt kayıtları (001–004)
+├── assets/                           # 97 yerel görsel (branding/, wardrobe/ 62, discover/ 34)
+├── lib/                              # 79 Dart dosyası: core/ (18) + features/ (58) + kök (3)
+├── test/                             # 11 otomatik test dosyası (31/31 test geçti)
+├── tool/                             # Canlı Firestore seed scriptleri (2 dosya)
+├── firestore.rules                   # Backend (Firestore) 16 koleksiyon rol bazlı güvenlik kuralları
+├── DOSYA_HARITASI.md                 # Tüm klasör ve dosyaların güncel Türkçe rehberi
+└── DeveloperDocs.md                  # Ayrıntılı geliştirici dokümantasyonu
 ```
 
 ---

@@ -23,6 +23,7 @@ vardrop/
 │   ├── ref_play_08_week_planner.jpg      # Haftalık takvim & planlama akışı
 │   ├── ref_web_calendar_modal.jpg        # Aylık takvim & planlama çekmecesi
 │   └── ref_web_collection_packing.jpg    # Koleksiyon 2 sütunlu görünüm
+├── assets/branding/vardrop_icon.png      # Özel minimalist VARDROP uygulama ikonu (1024×1024, #222222)
 ├── assets/wardrobe/                      # 62 yerel stüdyo görseli (women/ 39 + men/ 23, 0ms yükleme)
 ├── assets/discover/                      # 34 yerel Keşfet stüdyo görseli (look_01..34.jpg, 0ms yükleme)
 ├── README.md                             # Proje genel tanıtımı ve yol haritası
