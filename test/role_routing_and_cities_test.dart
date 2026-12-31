@@ -1,4 +1,4 @@
-// P-0.5 / P-1.4 / P-6.3 — 81 il araması, görsel stil öneri kontratı, Stüdyo Kataloğu ve Dislike şikayet testleri.
+// AC-0.9 & AC-6.3 (0. Çekirdek & 6. Modül · Kabul Kriterleri · P-0.5 / P-6.3) — 81 il Türkçe arama, 8 kategorili Stüdyo Kataloğu, çoklu fotoğraflı soru ve Dislike şikayet testleri.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/core/constants/turkey_cities.dart';
 import 'package:vardrop/features/moderation/models/content_report_model.dart';

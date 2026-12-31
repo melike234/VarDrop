@@ -1,4 +1,4 @@
-// P-6.1 · AC-6.2 — Stylist/Admin gönderi başlangıç durumu RBAC kontrat testleri.
+// AC-6.2 (6. Modül: Moderasyon · 2. Kabul Kriteri · P-6.1) — Stylist/Admin gönderi başlangıç durumu RBAC kontrat testleri.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/features/moderation/providers/moderation_provider.dart';

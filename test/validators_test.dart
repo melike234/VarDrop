@@ -1,4 +1,4 @@
-// P-1.1 · AC-1.2 / AC-1.5 — Form doğrulama (Validators) birim testleri.
+// AC-1.2 & AC-1.5 (1. Modül: Giriş · 2. ve 5. Kabul Kriteri · P-1.1) — Form doğrulama (Validators) birim testleri.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/core/utils/validators.dart';
 

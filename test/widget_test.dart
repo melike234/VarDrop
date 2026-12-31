@@ -1,4 +1,4 @@
-// P-1.3 · AC-1.2 / AC-1.5 — Oturumsuz kullanıcının Türkçe LoginScreen yönlendirme testi.
+// AC-1.2 & AC-1.5 (1. Modül: Giriş · 2. ve 5. Kabul Kriteri · P-1.3) — Oturumsuz kullanıcının Türkçe LoginScreen yönlendirme testi.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';

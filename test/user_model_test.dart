@@ -1,4 +1,4 @@
-// P-1.2 · AC-1.2 / AC-1.3 — UserModel varsayılan rol ve rol yükseltme engeli testleri.
+// AC-1.2 & AC-1.3 (1. Modül: Giriş · 2. ve 3. Kabul Kriteri · P-1.2) — Yeni kullanıcı varsayılan role: 'user' ve rol yükseltme engeli testleri.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/features/auth/models/user_model.dart';
