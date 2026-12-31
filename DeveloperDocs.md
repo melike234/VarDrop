@@ -13,16 +13,6 @@ Proje **Prompt Driven Development (PDD)** metodolojisiyle geliştirilmiştir: ö
 ```text
 vardrop/
 ├── DeveloperDocs.md                      # Kök geliştirici dokümantasyonu (bu dosya)
-├── DevDocs_Media/                        # Arşivlenmiş tasarım akış görselleri (.jpg, q=90)
-│   ├── ref_play_01_intro.jpg             # Açılış ve marka kimliği akışı
-│   ├── ref_play_02_wardrobe.jpg          # Dolabım, profil, arşiv, 2 sütunlu ızgara akışı
-│   ├── ref_play_03_stats.jpg             # İstatistiklerim ve Cost-Per-Wear akışı
-│   ├── ref_play_04_dress_me.jpg          # Dress Me 3 katmanlı kaydırma & Pin akışı
-│   ├── ref_play_05_discover.jpg          # Sosyal Keşfet akışı & parça önizleme
-│   ├── ref_play_07_weather_suggest.jpg   # Hava durumlu günlük kombin önerisi akışı
-│   ├── ref_play_08_week_planner.jpg      # Haftalık takvim & planlama akışı
-│   ├── ref_web_calendar_modal.jpg        # Aylık takvim & planlama çekmecesi
-│   └── ref_web_collection_packing.jpg    # Koleksiyon 2 sütunlu görünüm
 ├── assets/branding/vardrop_icon.png      # Özel minimalist VARDROP uygulama ikonu (1024×1024, #222222)
 ├── assets/wardrobe/                      # 62 yerel stüdyo görseli (women/ 39 + men/ 23, 0ms yükleme)
 ├── assets/discover/                      # 34 yerel Keşfet stüdyo görseli (look_01..34.jpg, 0ms yükleme)
@@ -147,16 +137,6 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 - **Navigasyon:** 4 sade ikonlu alt menü (`Dolabım · Kombinler · Keşfet · Profil`) ve 3/2 sütunlu ferah Dolabım ızgarası.
 - **Zorunlu Durumlar:** Her veri ekranı `AppLoadingView`, `AppErrorView` (*Tekrar Dene*) ve `AppEmptyView` (CTA) durumlarını taşmasız responsive düzenle sunar.
 
-### Mobil Ekran Akış Hedefleri
-
-![Dolabım ve 2 Sütunlu Izgara Akışı](DevDocs_Media/ref_play_02_wardrobe.jpg)
-
-![Hava Durumlu Günlük Kombin Önerisi Akışı](DevDocs_Media/ref_play_07_weather_suggest.jpg)
-
-![Dress Me 3 Katmanlı Kombin Stüdyosu Akışı](DevDocs_Media/ref_play_04_dress_me.jpg)
-
-![Gardırop İstatistikleri ve Cost-Per-Wear Akışı](DevDocs_Media/ref_play_03_stats.jpg)
-
 ---
 
 ## 6. Uygulanan Özellikler (Mevcut Durum)
@@ -268,15 +248,14 @@ Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 
 ---
 
-## 12. Arşivlenmiş Tasarım Medyaları (`DevDocs_Media/`)
+## 12. Özgün Tasarım Sistemi ve Marka Varlıkları
 
-| Ekran / Akış | Arşivlenmiş Yerel Medya | Projede Uygulanan Düzen Detayı |
+VarDrop'un arayüzü dış referans görsellerinden bağımsız, özgün **Minimalist Editoryal** tasarım sistemi üzerine kuruludur:
+
+| Bileşen / Kaynak | Dosya / Konum | Açıklama |
 |---|---|---|
-| **Açılış & Marka Kimliği** | **[`ref_play_01_intro.jpg`](DevDocs_Media/ref_play_01_intro.jpg)** | Editoryal serif marka başlığı ve sade giriş kartı düzeni |
-| **Dijital Gardırop & Profil** | **[`ref_play_02_wardrobe.jpg`](DevDocs_Media/ref_play_02_wardrobe.jpg)** | Katlanabilir `Arşivlenenler` satırı ve ferah `#F4F4F4` kıyafet ızgarası |
-| **Gardırop İstatistikleri & CPW** | **[`ref_play_03_stats.jpg`](DevDocs_Media/ref_play_03_stats.jpg)** | Kullanım çubuğu, kategori halka grafiği ve Giyim Başına Maliyet (`₺ / giyim`) kartları |
-| **Dress Me Kombin Stüdyosu** | **[`ref_play_04_dress_me.jpg`](DevDocs_Media/ref_play_04_dress_me.jpg)** | 3 yatay kaydırılabilir katman şeridi, Sabitle (Pin) ikonu, Kaydet ve Karıştır akışı |
-| **Sosyal Keşfet Akışı** | **[`ref_play_05_discover.jpg`](DevDocs_Media/ref_play_05_discover.jpg)** | Sosyal kombin kartları, *"Parçaları Gör"* parça önizleme çekmecesi ve beğeni aksiyonları |
-| **Hava Durumlu Kombin Önerisi** | **[`ref_play_07_weather_suggest.jpg`](DevDocs_Media/ref_play_07_weather_suggest.jpg)** | Otomatik konum/hava durumu rozeti ve *"Bugün Ne Giysem?"* öneri kartları |
-| **Haftalık & Aylık Takvim** | **[`ref_play_08_week_planner.jpg`](DevDocs_Media/ref_play_08_week_planner.jpg)**, **[`ref_web_calendar_modal.jpg`](DevDocs_Media/ref_web_calendar_modal.jpg)** | Haftalık/aylık kombin planlama ve seçili güne doğrudan kombin atama |
-| **Koleksiyon & Beğendiklerim** | **[`ref_web_collection_packing.jpg`](DevDocs_Media/ref_web_collection_packing.jpg)** | Sade beyaz üst bar ve 2 sütunlu görsel koleksiyon ızgarası |
+| **Tasarım Rehberi (PDD)** | **[`docs/01-core/05-ui-ux-design-system.md`](docs/01-core/05-ui-ux-design-system.md)** | Renk token'ları, tipografi (`Manrope`, `Fraunces`, `Space Mono`), köşe yuvarlaklıkları ve bileşen kuralları |
+| **Merkezi Tema Kodu** | **[`lib/core/theme/app_theme.dart`](lib/core/theme/app_theme.dart)** | `#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`, `#E5E5E5` paleti ve Material 3 tema ayarları |
+| **Marka & Uygulama İkonu** | **[`assets/branding/vardrop_icon.png`](assets/branding/vardrop_icon.png)** | Minimalist `V A R D R O P` ikonu (`1024×1024`, `#222222` zemin) ve Android adaptive/splash kaynakları |
+| **Gardırop Stüdyo Görselleri** | **`assets/wardrobe/`** | 39 kadın + 23 erkek olmak üzere toplam **62** yerel stüdyo görseli (`0ms` yükleme) |
+| **Keşfet Stüdyo Görselleri** | **`assets/discover/`** | **34** yerel Keşfet görünüm görseli (`look_01..34.jpg`, `0ms` yükleme) |

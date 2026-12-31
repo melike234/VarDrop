@@ -16,7 +16,6 @@
 | [`tool/`](tool/) | **Veri Tohumlama (Seed) Scriptleri** | Toplam **2 script**: canlı Firestore için demo hesap ve Keşfet galerisi yükleyicileri. |
 | [`android/`](android/) | **Android Yapılandırması** | Özel **`VARDROP`** adaptive/legacy ikonu (`#222222`), açılış ekranı (splash) ve ağ/izin ayarları. |
 | [`ios/`](ios/) | **iOS Yapılandırması** | iOS derleme ayarları. |
-| [`DevDocs_Media/`](DevDocs_Media/) | **Tasarım Akış Görselleri** | Geliştirici dokümantasyonunda kullanılan arşivlenmiş arayüz görselleri. |
 | [`firestore.rules`](firestore.rules) | **Veritabanı Güvenlik Kuralları** | **16 koleksiyon** ve **4 rol** (`user`, `stylist`, `moderator`, `admin`) için sunucu tarafı yetki kuralları. |
 | [`firestore.indexes.json`](firestore.indexes.json) | **Veritabanı İndeksleri** | Firestore bileşik sorgularının hızlı çalışması için indeks tanımları. |
 | [`pubspec.yaml`](pubspec.yaml) | **Paket & Asset Listesi** | Bağımlılıklar (`firebase_*`, `provider`, `go_router`, `fl_chart`, `flutter_localizations` vb.) ve `assets/` tanımları. |
