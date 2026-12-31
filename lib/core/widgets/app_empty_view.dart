@@ -1,4 +1,4 @@
-// P-0.2 · [BOŞ DURUM BİLEŞENİ] — Liste boşken yönlendirici butonla gösterilen ortak ekran.
+// P-0.2 (0. Çekirdek Tasarım · 2. Prompt) · [BOŞ DURUM BİLEŞENİ] — Liste boşken yönlendirici butonla gösterilen ortak ekran.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 

@@ -2,6 +2,7 @@
 
 Bu doküman, **VarDrop** projesinde **Prompt Driven Development (PDD)** kapsamında yazılan tüm prompt kimliklerinin (`P-0.1` – `P-7.4`), kaynak dokümanların (`docs/`), üretilen Flutter/Firebase kodlarının (`lib/`, `firestore.rules`) ve doğrulayan otomatik testlerin (`test/`, `AC-x.y`) birebir eşleşmesini tek tabloda sunar.
 
+> **Kodlama Anahtarı:** `P-x.y` = **x. modülün y. promptu** (ör. `P-1.3` = *1. Modül: Giriş · 3. Prompt*) · `AC-x.y` = **x. modülün y. kabul kriteri** (*Acceptance Criteria*).  
 > **Doğrulama Özeti:** `flutter analyze` (**0 hata / 0 uyarı**) · `flutter test` (**31/31 test geçti**, 11 test dosyası) · **16/16** canlı Cloud Firestore koleksiyonu & `firestore.rules`.  
 > **İlişkili Çekirdek Belgeler:** Gereksinim listesi (`FR-01` – `FR-24`, `NFR-01` – `NFR-07`) → `docs/01-core/06-functional-requirements.md` · Test ve QA planı → `docs/01-core/07-test-plan.md`.
 

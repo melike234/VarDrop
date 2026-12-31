@@ -1,4 +1,4 @@
-// P-1.3 / P-0.2 · [GİRİŞ EKRANI] — E-posta, şifre ve 10 hazır test hesabı seçici ile oturum açma ekranı.
+// P-1.3 (1. Modül: Giriş · 3. Prompt) · [GİRİŞ EKRANI] — E-posta, şifre ve 11 hazır test hesabı seçici ile oturum açma ekranı.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';

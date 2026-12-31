@@ -1,4 +1,4 @@
-// P-2.3 / P-0.2 · [DOLABIM (GARDIROP) EKRANI] — Pastel Rose & Creme üst bar, hava durumu, 3 sekme ve 3/2 sütunlu ızgara.
+// P-2.3 & P-2.4 (2. Modül: Dolabım · 3. ve 4. Prompt) · [DOLABIM (GARDIROP) EKRANI] — Üst bar, canlı hava durumu, çoklu filtre, 3/2 sütunlu ızgara ve katlanabilir Arşivlenenler.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';

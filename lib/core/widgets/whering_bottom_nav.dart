@@ -1,4 +1,4 @@
-// P-0.1 · [ALT MENÜ ÇUBUĞU] — 4 sade ince ikonlu sekme (Dolabım, Kombinler, Keşfet, Profil).
+// P-0.1 (0. Çekirdek Tasarım · 1. Prompt) · [ALT MENÜ ÇUBUĞU] — 4 sade ince ikonlu sekme (Dolabım, Kombinler, Keşfet, Profil).
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 

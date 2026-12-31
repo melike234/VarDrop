@@ -1,4 +1,4 @@
-// P-3.3 / P-0.2 · [KOMBİN STÜDYOSU EKRANI] — Gidilecek Yere Göre, Beni Giydir ve Takvim sekmeleri.
+// P-3.3 & P-3.4 (3. Modül: Kombinler · 3. ve 4. Prompt) · [KOMBİNLER STÜDYOSU EKRANI] — Kayıtlılar, Öneri, Beni Giydir ve Takvim sekmeleri.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vardrop/core/theme/app_theme.dart';

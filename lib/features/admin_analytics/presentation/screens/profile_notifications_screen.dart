@@ -1,4 +1,4 @@
-// P-7.2 / P-0.2 · [PROFİL VE BİLDİRİMLER EKRANI] — Sade editoryal profil, rol panelleri, düzenleme çekmecesi ve bildirimler.
+// P-7.2 & P-7.4 (7. Modül: Profil & Analitik · 2. ve 4. Prompt) · [PROFİL VE BİLDİRİMLER EKRANI] — Hesabım, 81 il seçicili düzenleme çekmecesi ve Bildirimler.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';

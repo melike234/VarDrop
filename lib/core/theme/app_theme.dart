@@ -1,4 +1,4 @@
-// P-0.1 · [TASARIM SİSTEMİ (H&M EDİTORYAL)] — Saf beyaz zemin, stüdyo grisi kutular, keskin siyah butonlar ve H&M kırmızı vurgular.
+// P-0.1 & P-0.3 (0. Çekirdek Tasarım · 1. ve 3. Prompt) · [TASARIM SİSTEMİ (MİNİMALİST EDİTORYAL)] — Saf beyaz zemin, stüdyo grisi kutular, keskin siyah butonlar ve editoryal kırmızı vurgular.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 

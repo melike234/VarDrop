@@ -1,4 +1,4 @@
-// P-4.3 / P-0.2 · [KEŞFET EKRANI] — Onaylı kombin akışı, beğenme, Parçaları Gör ve kaydetme.
+// P-4.3 & P-4.4 (4. Modül: Keşfet · 3. ve 4. Prompt) · [KEŞFET EKRANI] — 40 onaylı kombin akışı, beğeni, 👎/⚠️ geri bildirim, Parçaları Gör ve Beğendiklerim.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';

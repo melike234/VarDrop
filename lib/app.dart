@@ -1,4 +1,4 @@
-// P-1.3 · [ANA UYGULAMA ÇATISI] — Provider durum yöneticilerini, temayı, Türkçe yerelleştirmeyi ve yönlendirmeyi bağlar.
+// P-1.3 (1. Modül: Giriş & Altyapı · 3. Prompt) · [ANA UYGULAMA ÇATISI] — Provider durum yöneticilerini, temayı, Türkçe yerelleştirmeyi ve yönlendirmeyi bağlar.
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
