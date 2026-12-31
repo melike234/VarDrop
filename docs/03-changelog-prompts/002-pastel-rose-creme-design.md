@@ -3,7 +3,7 @@
 > **[TARİHSEL REVİZYON / SUPERSEDED]:** Bu dosya ara tasarım aşamasını belgeler. Renk paleti ve sade beyaz zemin `003-minimalist-editorial-and-studio-assets.md`, güncel ekran akışları ise `004-ux-simplification-and-dedicated-role-workspaces.md` ile güncellenmiştir.
 
 - **Tarih:** 2026-12-25
-- **Kapsam:** `docs/00-master-prompt.md`, `docs/README.md`, `docs/01-core/02-architecture-rules.md`, `docs/01-core/05-ui-ux-design-system.md`, `docs/02-modules/*/prompt.md`, `lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/whering_bottom_nav.dart`, `DeveloperDocs.md`
+- **Kapsam:** `docs/00-master-prompt.md`, `docs/README.md`, `docs/01-core/02-architecture-rules.md`, `docs/01-core/05-ui-ux-design-system.md`, `docs/02-modules/*/prompt.md`, `lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/app_bottom_nav.dart`, `DeveloperDocs.md`
 
 ## Promptlar
 
@@ -16,7 +16,7 @@ editoryal tasarım diline geçir:
 - brandForest / actionBlue: #F0AAB9 (pastel gül), brandSand: #F4CCD6, brandSandSoft/brandLime: #FCE6EB
 - brandLavender: #DCC9EC, brandLavenderSoft: #F4ECFA, actionIndigo: #D9879C, borderHairline: #F1E0E4
 - Pastel gül butonlar ve FAB üzerinde okunabilirlik için ön plan rengi AppColors.inkPrimary olsun.
-- Alt menü (WheringBottomNav) 4 sekme (Dolabım, Kombinler, Keşfet, Profil) ve aktif sekme
+- Alt menü (AppBottomNav) 4 sekme (Dolabım, Kombinler, Keşfet, Profil) ve aktif sekme
   ikonunda animasyonlu yumuşak pudra pembe hap (#FCE6EB) göstersin.
 ```
 
@@ -41,4 +41,4 @@ AppEmptyView ikonuna yumuşak pastel halka ve CTA butonuna hafif gül gölgesi e
 - Koyu tema (Dark Mode) varyantı ve animasyonlu arka plan parçacıkları.
 
 ## Çıktılar
-`lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/whering_bottom_nav.dart`, `lib/core/widgets/app_network_image.dart`, `lib/features/wardrobe/presentation/screens/wardrobe_screen.dart`, `lib/features/outfits/presentation/screens/studio_screen.dart`, `lib/features/discover/presentation/screens/discover_screen.dart`, `lib/features/admin_analytics/presentation/screens/profile_notifications_screen.dart`, `lib/features/auth/presentation/screens/login_screen.dart`
+`lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/app_bottom_nav.dart`, `lib/core/widgets/app_network_image.dart`, `lib/features/wardrobe/presentation/screens/wardrobe_screen.dart`, `lib/features/outfits/presentation/screens/studio_screen.dart`, `lib/features/discover/presentation/screens/discover_screen.dart`, `lib/features/admin_analytics/presentation/screens/profile_notifications_screen.dart`, `lib/features/auth/presentation/screens/login_screen.dart`

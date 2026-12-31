@@ -48,7 +48,7 @@ lib/
 │       ├── app_empty_view.dart       # Boş durum + CTA aksiyonlu görünüm
 │       ├── app_network_image.dart    # CachedNetworkImage + local asset + base64 sarmalayıcısı (#F0F0F0 shimmer)
 │       ├── pastel_backdrop.dart      # Saf beyaz (#FFFFFF) Minimalist Editoryal sayfa zemini
-│       ├── whering_bottom_nav.dart   # 4 ikonlu (#111111 / #F2F2F2 hap) alt navigasyon çubuğu
+│       ├── app_bottom_nav.dart   # 4 ikonlu (#111111 / #F2F2F2 hap) alt navigasyon çubuğu
 │       └── role_guard.dart           # Rol bazlı UI bileşen koruyucusu
 │
 └── features/

@@ -79,7 +79,7 @@ Tüm modüllerin ortaklaşa kullandığı sabitler, yönlendirme, servisler, tem
 | [`pastel_backdrop.dart`](lib/core/widgets/pastel_backdrop.dart) | Sade Sayfa Zemini | Minimalist Editoryal saf beyaz (`#FFFFFF`) arka plan sarmalayıcısı. |
 | [`role_guard.dart`](lib/core/widgets/role_guard.dart) | Rol Koruyucu | Yetkisiz rollerin özel buton veya panelleri görmesini engeller. |
 | [`turkey_city_picker_sheet.dart`](lib/core/widgets/turkey_city_picker_sheet.dart) | 81 İl Seçici Pencere | Türkçe karakter duyarsız arama destekli alt çekmece şehir seçici. |
-| [`whering_bottom_nav.dart`](lib/core/widgets/whering_bottom_nav.dart) | 4 Sekmeli Alt Menü Çubuğu | Standart kullanıcı alt barı: **Dolabım · Kombinler · Keşfet · Profil** (sekme geçişinde klavyeyi kapatır). |
+| [`app_bottom_nav.dart`](lib/core/widgets/app_bottom_nav.dart) | 4 Sekmeli Alt Menü Çubuğu | Standart kullanıcı alt barı: **Dolabım · Kombinler · Keşfet · Profil** (sekme geçişinde klavyeyi kapatır). |
 
 ---
 
@@ -196,7 +196,7 @@ Her özellik modülü kendi içinde tutarlı **Feature-First** katman yapısın�
 | [`test/color_harmony_test.dart`](test/color_harmony_test.dart) | Test (2) | Renk uyumu çipleri ve tamamlayıcı katman eşleştirme. |
 | [`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart) | Test (1) | `stylist` → `pending`, `admin` → `approved` RBAC kontratı. |
 | [`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart) | Test (2) | Hava durumuna göre otomatik dış giyim ekleme / çıkarma. |
-| [`test/pastel_theme_test.dart`](test/pastel_theme_test.dart) | Test (3) | Minimalist Editoryal token'ları, `PastelBackdrop` ve 4 sekmeli `WheringBottomNav`. |
+| [`test/pastel_theme_test.dart`](test/pastel_theme_test.dart) | Test (3) | Minimalist Editoryal token'ları, `PastelBackdrop` ve 4 sekmeli `AppBottomNav`. |
 | [`test/role_routing_and_cities_test.dart`](test/role_routing_and_cities_test.dart) | Test (5) | 81 il Türkçe arama, 8 kategorili Stüdyo Kataloğu, çoklu fotoğraflı soru ve `low_quality` etiketi. |
 | [`test/user_model_test.dart`](test/user_model_test.dart) | Test (3) | Varsayılan `user` rolü, rol yükseltme engeli ve `fromMap`. |
 | [`test/validators_test.dart`](test/validators_test.dart) | Test (5) | Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları. |

@@ -8,7 +8,7 @@
 
 ### P-1.1 – Güvenlik Kuralları, İndeksler ve Çekirdek Tema/Altyapı
 ```text
-`firestore.rules` (16 koleksiyon, 4 rol RBAC), `firestore.indexes.json`, sabitler (`app_config.dart`, `app_roles.dart`, `firestore_paths.dart`, `turkey_cities.dart`), `AppTheme` (Minimalist Editoryal token'ları + `Manrope`/`Fraunces`/`Space Mono`), `Validators`, `ErrorMapper`, ortak durum bileşenleri (`AppLoadingView`, `AppErrorView`, `AppEmptyView`, `PastelBackdrop`, `RoleGuard`, `WheringBottomNav`) ve 4 sekmeli rol korumalı `AppRouter` (`StatefulShellRoute`) altyapısını üret.
+`firestore.rules` (16 koleksiyon, 4 rol RBAC), `firestore.indexes.json`, sabitler (`app_config.dart`, `app_roles.dart`, `firestore_paths.dart`, `turkey_cities.dart`), `AppTheme` (Minimalist Editoryal token'ları + `Manrope`/`Fraunces`/`Space Mono`), `Validators`, `ErrorMapper`, ortak durum bileşenleri (`AppLoadingView`, `AppErrorView`, `AppEmptyView`, `PastelBackdrop`, `RoleGuard`, `AppBottomNav`) ve 4 sekmeli rol korumalı `AppRouter` (`StatefulShellRoute`) altyapısını üret.
 ```
 
 ### P-1.2 – Auth Veri Katmanı ve Durum Yönetimi

@@ -26,7 +26,7 @@ AppColors ve AppTheme tanımlarını Minimalist Editoryal diline geçir:
   koruması uygula (hot restart ve soğuk başlatmada firebaseReady=false düşmesini önle).
 - lib/core/utils/error_mapper.dart içinde CertPathValidatorException / Trust anchor hatalarına
   açıklayıcı Türkçe SSL mesajı ekle.
-- LoginScreen giriş aksiyonlarında ve WheringBottomNav sekme geçişlerinde açık sanal klavyeyi
+- LoginScreen giriş aksiyonlarında ve AppBottomNav sekme geçişlerinde açık sanal klavyeyi
   FocusManager.instance.primaryFocus?.unfocus() ile otomatik kapat.
 ```
 
@@ -37,4 +37,4 @@ AppColors ve AppTheme tanımlarını Minimalist Editoryal diline geçir:
 - [x] **AC-0.8** `flutter analyze` sıfır uyarı, `flutter test` **25/25** geçer.
 
 ## Çıktılar
-`assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `pubspec.yaml`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/core/widgets/app_network_image.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/whering_bottom_nav.dart`, `lib/features/auth/presentation/screens/login_screen.dart`, `lib/features/wardrobe/presentation/screens/wardrobe_screen.dart`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`
+`assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `pubspec.yaml`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/core/widgets/app_network_image.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/app_bottom_nav.dart`, `lib/features/auth/presentation/screens/login_screen.dart`, `lib/features/wardrobe/presentation/screens/wardrobe_screen.dart`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`

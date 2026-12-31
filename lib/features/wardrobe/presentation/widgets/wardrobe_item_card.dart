@@ -1,11 +1,11 @@
-// [KIYAFET KARTI] — Indyx tarzı saf beyaz, ince çerçeveli sade kıyafet kutusu.
+// [KIYAFET KARTI] — Saf beyaz, ince çerçeveli sade editoryal kıyafet kutusu.
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/app_network_image.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 
-/// Indyx esintili saf beyaz, göz yormayan sade kıyafet kartı.
+/// Saf beyaz, göz yormayan minimalist editoryal kıyafet kartı.
 class WardrobeItemCard extends StatelessWidget {
   const WardrobeItemCard({
     super.key,

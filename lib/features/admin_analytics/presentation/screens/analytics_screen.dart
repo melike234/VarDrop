@@ -10,7 +10,7 @@ import 'package:vardrop/features/admin_analytics/models/analytics_summary.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
-/// Ekran 16 — Whering Play Store Screen 3 & Web My Stats referanslı
+/// Ekran 16 — Gardırop İstatistikleri ve Giyim Başına Maliyet (CPW) ekranı.
 /// Gardırop İstatistikleri, Halka Grafik ve Giyim Başına Maliyet (Cost-Per-Wear).
 class AnalyticsScreen extends StatefulWidget {
   const AnalyticsScreen({super.key});
@@ -88,7 +88,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              // Kart 1 — Gardırop Kullanım Çubuğu (Whering Play Store Screen 3)
+              // Kart 1 — Gardırop Kullanım Çubuğu
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -326,7 +326,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                 children: [
                                   CustomPaint(
                                     size: const Size(118, 118),
-                                    painter: _WheringDonutPainter(
+                                    painter: _WardrobeDonutPainter(
                                       segments: summary.categorySegments,
                                       total: summary.totalActiveItems,
                                     ),
@@ -482,8 +482,8 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
   }
 }
 
-class _WheringDonutPainter extends CustomPainter {
-  _WheringDonutPainter({
+class _WardrobeDonutPainter extends CustomPainter {
+  _WardrobeDonutPainter({
     required this.segments,
     required this.total,
   });
@@ -511,6 +511,6 @@ class _WheringDonutPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _WheringDonutPainter oldDelegate) =>
+  bool shouldRepaint(covariant _WardrobeDonutPainter oldDelegate) =>
       oldDelegate.total != total || oldDelegate.segments != segments;
 }

@@ -146,7 +146,7 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 - **Durum:** 18 ekranlık kapsam, 16 Firestore koleksiyonu, 4 rol yetki matrisi, tasarım sistemi ve Modül 1 PDD dokümanları tamamlandı.
 
 ### 2. Flutter İskeleti, Tema Sistemi, 16 Koleksiyonluk `firestore.rules` ve Modül 1 Auth (Faz 2 — Adım 2)
-- **Dosyalar:** **[`firestore.rules`](firestore.rules#L1)**, **[`firestore.indexes.json`](firestore.indexes.json#L1)**, **[`AppTheme`](lib/core/theme/app_theme.dart#L36)**, **[`WheringBottomNav`](lib/core/widgets/whering_bottom_nav.dart#L6)**, **[`AppRouter`](lib/core/router/app_router.dart#L17)**, **[`AuthProvider`](lib/features/auth/providers/auth_provider.dart#L11)**, **[`UserModel`](lib/features/auth/models/user_model.dart#L6)**
+- **Dosyalar:** **[`firestore.rules`](firestore.rules#L1)**, **[`firestore.indexes.json`](firestore.indexes.json#L1)**, **[`AppTheme`](lib/core/theme/app_theme.dart#L36)**, **[`AppBottomNav`](lib/core/widgets/app_bottom_nav.dart#L6)**, **[`AppRouter`](lib/core/router/app_router.dart#L17)**, **[`AuthProvider`](lib/features/auth/providers/auth_provider.dart#L11)**, **[`UserModel`](lib/features/auth/models/user_model.dart#L6)**
 - **Davranış:** Merkezi renk token'ları ve `Manrope`/`Fraunces`/`Space Mono` tipografisi kuruldu; 4 rol korumalı `GoRouter`, Splash/Giriş/Kayıt/Onboarding/Pasif Hesap ekranları ve 16 koleksiyonluk sunucu tarafı `firestore.rules` eklendi.
 - **Sınırlar:** Firebase projesi (`vardrop-74854`), Email/Password Authentication, Cloud Firestore (`eur3`) ve 16 koleksiyonluk `firestore.rules` canlı yayında bağlıdır (`lib/firebase_options.dart`).
 
@@ -198,7 +198,7 @@ flutter test
 | **[`test/color_harmony_test.dart`](test/color_harmony_test.dart#L1)** | 2 | `AC-5.2` — Renk uyumu çipleri ve farklı katman tamamlayıcı eşleştirme |
 | **[`test/moderation_rules_contract_test.dart`](test/moderation_rules_contract_test.dart#L1)** | 1 | `AC-6.2` — Stylist gönderilerinin `pending`, Admin gönderilerinin `approved` başlaması (RBAC kontratı) |
 | **[`test/outfit_suggestion_test.dart`](test/outfit_suggestion_test.dart#L1)** | 2 | `AC-3.2` — Soğuk/yağışlı havada otomatik dış giyim ekleme, sıcak yaz havasında dış giyimi çıkarma |
-| **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.5` / `AC-0.1` — Minimalist Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `WheringBottomNav` |
+| **[`test/pastel_theme_test.dart`](test/pastel_theme_test.dart#L1)** | 3 | `AC-0.5` / `AC-0.1` — Minimalist Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `AppBottomNav` |
 | **[`test/role_routing_and_cities_test.dart`](test/role_routing_and_cities_test.dart#L1)** | 5 | `AC-0.9` / `AC-6.3` — 81 il (Malatya dahil) & Türkçe arama, 8 kategorili Stüdyo Kataloğu, çoklu görsel stil sorusu ve `👎` şikayet etiketi |
 | **[`test/user_model_test.dart`](test/user_model_test.dart#L1)** | 3 | `AC-1.2` / `AC-1.3` — Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`), `fromMap` ayrıştırma |
 | **[`test/validators_test.dart`](test/validators_test.dart#L1)** | 5 | `AC-1.2` / `AC-1.5` — Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat validasyonları |
@@ -222,7 +222,7 @@ Faz 2 ve sonrasında `Pixel_6a` emülatöründe doğrulanacak temel kontroller:
 
 | Belirti | Çözüm |
 |---|---|
-| `fast-web-inspect` Play Store gibi dinamik sayfalarda `fetch failed` döndürüyor | Tier 3 tarayıcı incelemesine geçilir; statik sayfalar için önce `inspect_url.mjs` çalıştırılır. |
+| Dinamik web sayfalarında `fetch failed` dönmesi | Harici bağlantılar yalnızca `url_launcher` ile cihaz tarayıcısında açılır. |
 | Open-Meteo isteği zaman aşımına uğruyor | 8 sn timeout sonrası manuel sıcaklık/hava durumu seçici devreye girer. |
 | Cloudinary görsel yükleme hatası | `app_config.dart` içindeki `cloudName` ve Unsigned `uploadPreset` değerlerinin Cloudinary paneliyle eşleştiğini doğrula. |
 | Gradle `PKIX path building failed` veya Emülatörde `Giriş işlemi sırasında bir hata oluştu (unknown)` (`CertPathValidatorException`) | Bilgisayardaki antivirüsün (ör. **Avast Web Kalkanı — HTTPS Taraması**) HTTPS trafiğini kendi kök sertifikasıyla yeniden imzalamasından kaynaklanır; Android emülatörü bu sertifikaya güvenmediği için Firebase Auth/Firestore bağlantısı reddedilir. Avast'ta **HTTPS Taraması**nı kapatın (veya `qemu-system-x86_64.exe` istisnasına ekleyin) ya da uygulamayı doğrudan gerçek Android telefonda çalıştırın. |

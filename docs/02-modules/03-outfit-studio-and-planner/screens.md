@@ -18,7 +18,7 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 - Altta katman sayısı göstergesi (3 katman / 4 katman) ve siyah yuvarlak-kare **Zar (`Karıştır`)** butonu.
 - Dolapta yeterli parça yoksa `AppEmptyView` (*"Kombin oluşturmak için dolabına en az 2 parça ekle"* -> **"Dolabıma Git"**).
 
-### 1.2. Ekran 7 — "Bugün Ne Giysem?" (Play Store Screen 7 Referanslı)
+### 1.2. Ekran 7 — "Bugün Ne Giysem?" (Hava Durumlu Öneri)
 - Üstte sol köşede Open-Meteo hava durumu hap rozeti (**`17°C | İstanbul · Parçalı Bulutlu`**; ağ hatasında manuel hava seçici çipi), sağda takvim kısayolu.
 - Altında yatay **Gidilecek Yer** hap çipleri (`Günlük`, `Ofis`, `Okul`, `Davet`, `Spor`, `Akşam Yemeği`).
 - Ortada yuvarlatılmış beyaz kombin öneri kartı (parça fotoğrafları, renk uyum etiketi ve kombin adı).

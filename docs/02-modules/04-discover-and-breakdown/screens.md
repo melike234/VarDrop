@@ -21,6 +21,6 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 ## 2. Ekran 11 — Klasörlerim, Valiz Listeleri ve Beğendiklerim (`/collections`)
 
 - **2 Çizgili Sekme:** **`Klasörler & Valizler`** | **`Beğendiklerim`**.
-- **Klasör / Valiz Izgarası & Detay (Mallorca Düzeni):**
+- **Koleksiyon Izgarası & Detay:**
   - 2 sütunlu klasör kartları (üzerinde *Valiz* veya *Klasör* rozeti ve öğe sayısı), sağ altta siyah `#111111` `+ Yeni Klasör / Valiz` FAB'ı.
   - Bir klasöre girildiğinde içinde hem kullanıcının kendi dolap parçaları/kombinleri hem de Keşfet paylaşımları 2 sütunlu `#F4F4F4` ızgarada listelenir ve tek dokunuşla çıkarılabilir.

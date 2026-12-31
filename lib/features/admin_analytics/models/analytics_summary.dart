@@ -2,7 +2,7 @@
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 
-/// Whering halka grafiği segmenti.
+/// Kategori halka grafiği segmenti.
 class ChartSegment {
   const ChartSegment({
     required this.label,

@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 
 /// `wardrobe_items` koleksiyonunu temsil eden kıyafet modeli.
-/// Whering özellikleri: `price` ile Giyim Başına Maliyet (CPW) ve `isArchived` ile Arşivlenenler.
+/// Gardırop parça özellikleri: `price` ile Giyim Başına Maliyet (CPW) ve `isArchived` ile Arşivlenenler.
 class WardrobeItemModel {
   const WardrobeItemModel({
     required this.id,

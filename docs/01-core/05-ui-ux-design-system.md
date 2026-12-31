@@ -10,7 +10,7 @@ Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf bey
 - **Ferah 3/2 Sütunlu Stüdyo Izgarası:** `Dolabım` ekranında insansız stüdyo ürün fotoğrafları `#F4F4F4` temiz kutular içinde, keskin `4–6dp` köşelerle sergilenir.
 - **Sade Beyaz Zemin (`PastelBackdrop`):** Göz yorucu desen veya kalabalık arka plan kullanılmaz; saf beyaz (`#FFFFFF`) zemin ürünlere maksimum nefes alanı verir.
 - **Sıfır Emoji, İnce Vektör İkonografi:** İnce çizgili Material Rounded/Outlined vektör ikonlar kullanılır.
-- **4 İkonlu Alt Navigasyon (`WheringBottomNav`):** `Dolabım · Kombinler · Keşfet · Profil` — aktif sekme keskin siyah (`#111111`) ikon ve hafif gri hap (`#F2F2F2`) ile vurgulanır.
+- **4 İkonlu Alt Navigasyon (`AppBottomNav`):** `Dolabım · Kombinler · Keşfet · Profil` — aktif sekme keskin siyah (`#111111`) ikon ve hafif gri hap (`#F2F2F2`) ile vurgulanır.
 
 ---
 

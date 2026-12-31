@@ -29,7 +29,7 @@ flutter test
 | 2 | `test/color_harmony_test.dart` | 2 | `AC-5.2` / `FR-18` | Ana parçaya göre uyumlu renk çipleri ve farklı katmandan tamamlayıcı eşleştirme | ✅ Geçti |
 | 3 | `test/moderation_rules_contract_test.dart` | 1 | `AC-6.2` / `FR-20`, `FR-21` | `stylist` gönderilerinin `pending`, `admin` gönderilerinin `approved` başlaması (RBAC kontratı) | ✅ Geçti |
 | 4 | `test/outfit_suggestion_test.dart` | 2 | `AC-3.2` / `FR-11` | Soğuk/yağışlı havada (`<17°C`) otomatik dış giyim ekleme; sıcak havada (`≥23°C`) dış giyimi çıkarma | ✅ Geçti |
-| 5 | `test/pastel_theme_test.dart` | 3 | `AC-0.1`, `AC-0.5` / `NFR-04` | Minimalist Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `WheringBottomNav` | ✅ Geçti |
+| 5 | `test/pastel_theme_test.dart` | 3 | `AC-0.1`, `AC-0.5` / `NFR-04` | Minimalist Editoryal token'ları (`#FFFFFF`, `#F4F4F4`, `#111111`, `#E50010`), `PastelBackdrop` ve 4 sekmeli `AppBottomNav` | ✅ Geçti |
 | 6 | `test/role_routing_and_cities_test.dart` | 5 | `AC-0.9`, `AC-6.3` / `FR-03`, `FR-17`, `FR-20` | 81 il (Malatya dâhil) & Türkçe karakter duyarsız arama, 8 kategorili `StylistStudioCatalog`, çoklu fotoğraflı `StyleRequestModel` ve `low_quality` (`👎`) şikayet etiketi | ✅ Geçti |
 | 7 | `test/user_model_test.dart` | 3 | `AC-1.2`, `AC-1.3` / `FR-01` | Varsayılan `user` rolü, kayıtta rol yükseltme engeli (`toCreateFirestoreMap`) ve `fromMap` ayrıştırması | ✅ Geçti |
 | 8 | `test/validators_test.dart` | 5 | `AC-1.2`, `AC-1.5` / `FR-01`, `FR-02` | Ad soyad, e-posta, şifre, şifre tekrar ve opsiyonel fiyat doğrulamaları | ✅ Geçti |

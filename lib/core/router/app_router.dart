@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
-import 'package:vardrop/core/widgets/whering_bottom_nav.dart';
+import 'package:vardrop/core/widgets/app_bottom_nav.dart';
 import 'package:vardrop/features/admin_analytics/presentation/screens/admin_panel_screen.dart';
 import 'package:vardrop/features/admin_analytics/presentation/screens/analytics_screen.dart';
 import 'package:vardrop/features/admin_analytics/presentation/screens/profile_notifications_screen.dart';
@@ -121,7 +121,7 @@ class AppRouter {
           builder: (context, state, navigationShell) {
             return Scaffold(
               body: navigationShell,
-              bottomNavigationBar: WheringBottomNav(
+              bottomNavigationBar: AppBottomNav(
                 currentIndex: navigationShell.currentIndex,
                 onTap: (index) => navigationShell.goBranch(
                   index,

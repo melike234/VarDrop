@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 
-/// Ekran 1 — Sade Editoryal Splash ve Oturum Yönlendirme (Indyx krem zemin).
+/// Ekran 1 — Sade Editoryal Splash ve Oturum Yönlendirme ekranı.
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 

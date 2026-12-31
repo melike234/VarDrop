@@ -12,7 +12,7 @@ Bu doküman, **VarDrop** projesinde **Prompt Driven Development (PDD)** kapsamı
 
 | Prompt ID | Başlık | Kaynak Prompt Dosyası | Üretilen Ana Kod / Varlıklar | Doğrulayan Test & Kabul Kriteri | Durum |
 |---|---|---|---|---|---|
-| **P-0.1** | Tema Token'ları ve 4'lü Alt Navigasyon | `docs/03-changelog-prompts/002-pastel-rose-creme-design.md` | `lib/core/theme/app_theme.dart`, `lib/core/widgets/whering_bottom_nav.dart` | `test/pastel_theme_test.dart` (`AC-0.1`) | ✅ Tamamlandı |
+| **P-0.1** | Tema Token'ları ve 4'lü Alt Navigasyon | `docs/03-changelog-prompts/002-pastel-rose-creme-design.md` | `lib/core/theme/app_theme.dart`, `lib/core/widgets/app_bottom_nav.dart` | `test/pastel_theme_test.dart` (`AC-0.1`) | ✅ Tamamlandı |
 | **P-0.2** | Sade Zemin (`PastelBackdrop`) ve Boş Durum Bileşeni | `docs/03-changelog-prompts/002-pastel-rose-creme-design.md` | `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart` | `test/pastel_theme_test.dart` (`AC-0.2`) | ✅ Tamamlandı |
 | **P-0.3** | Minimalist Editoryal Tema ve 62 Yerel Stüdyo Görseli | `docs/03-changelog-prompts/003-minimalist-editorial-and-studio-assets.md` | `lib/core/theme/app_theme.dart`, `lib/core/widgets/app_network_image.dart`, `assets/wardrobe/` | `test/pastel_theme_test.dart` (`AC-0.5`, `AC-0.6`) | ✅ Tamamlandı |
 | **P-0.4** | Türkçe Yerelleştirme (`tr_TR`), Firebase Başlatma & Klavye UX | `docs/03-changelog-prompts/003-minimalist-editorial-and-studio-assets.md` | `lib/app.dart`, `lib/main.dart`, `lib/core/utils/error_mapper.dart`, `pubspec.yaml` | `test/widget_test.dart` (`AC-0.7`, `AC-0.8`) | ✅ Tamamlandı |

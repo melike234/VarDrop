@@ -15,7 +15,7 @@ import 'package:vardrop/features/discover/presentation/widgets/outfit_breakdown_
 import 'package:vardrop/features/discover/providers/discover_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 
-/// Ekran 10 — Whering Sosyal Keşfet Akışı + "Parçaları Gör" + Klasöre Kaydet + Şikayet.
+/// Ekran 10 — Editoryal Keşfet Akışı + "Parçaları Gör" + Beğendiklerim + Şikayet.
 class DiscoverScreen extends StatelessWidget {
   const DiscoverScreen({super.key});
 

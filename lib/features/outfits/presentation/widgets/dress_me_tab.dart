@@ -12,7 +12,7 @@ import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
-/// Ekran 8 — Whering Play Store Screen 4 referanslı Dress Me Kombin Stüdyosu.
+/// Ekran 8 — Dress Me (Beni Giydir) katmanlı kombin stüdyosu.
 class DressMeTab extends StatefulWidget {
   const DressMeTab({super.key});
 
@@ -495,7 +495,7 @@ class _DressMeTabState extends State<DressMeTab> {
             },
           ),
         ),
-        // Whering alt kontrol çubuğu + Siyah Zar (Karıştır) butonu
+        // Alt kontrol çubuğu + Siyah Zar (Karıştır) butonu
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
           child: Container(

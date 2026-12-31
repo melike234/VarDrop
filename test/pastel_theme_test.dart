@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/core/widgets/pastel_backdrop.dart';
-import 'package:vardrop/core/widgets/whering_bottom_nav.dart';
+import 'package:vardrop/core/widgets/app_bottom_nav.dart';
 
 void main() {
   group('Minimalist Editorial Design System (AC-0.1 / AC-0.5)', () {
@@ -21,23 +21,23 @@ void main() {
         const MaterialApp(
           home: Scaffold(
             body: PastelBackdrop(
-              child: Center(child: Text('VarDrop H&M')),
+              child: Center(child: Text('VarDrop Editorial')),
             ),
           ),
         ),
       );
 
-      expect(find.text('VarDrop H&M'), findsOneWidget);
+      expect(find.text('VarDrop Editorial'), findsOneWidget);
       expect(find.byType(ColoredBox), findsWidgets);
     });
 
-    testWidgets('WheringBottomNav displays 4 tabs and switches selection',
+    testWidgets('AppBottomNav displays 4 tabs and switches selection',
         (tester) async {
       var tappedIndex = -1;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            bottomNavigationBar: WheringBottomNav(
+            bottomNavigationBar: AppBottomNav(
               currentIndex: 0,
               onTap: (i) => tappedIndex = i,
             ),

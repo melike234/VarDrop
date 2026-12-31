@@ -6,7 +6,7 @@ import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/features/auth/providers/auth_provider.dart';
 
-/// Whering Dolabım üst profil bandı, kısayollar, rol menüsü ve 4'lü metrik sekmeleri.
+/// Dolabım üst profil bandı, kısayollar ve rol menüsü.
 class WardrobeProfileHeader extends StatelessWidget {
   const WardrobeProfileHeader({
     super.key,

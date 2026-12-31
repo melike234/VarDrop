@@ -13,7 +13,7 @@ import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
-/// Ekran 9 — Whering Play Store Screen 8 & Web Takvim referanslı
+/// Ekran 9 — Haftalık şerit ve aylık kombin takvimi ekranı.
 /// Haftalık Hızlı Plan Şeridi + Açılır Aylık Kombin Takvimi + Valiz Kısayolu.
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key, this.embedded = false});
@@ -282,7 +282,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   ],
                 ),
               ),
-            // 7 Günlük Hızlı Plan Şeridi (Whering Play Store Screen 8)
+            // 7 Günlük Hızlı Plan Şeridi
             SizedBox(
               height: 82,
               child: ListView.separated(

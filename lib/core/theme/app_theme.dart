@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// VarDrop H&M Editoryal tasarım token'ları.
-/// Saf beyaz zemin, temiz stüdyo grisi ürün kutuları, keskin siyah tipografi/butonlar ve H&M kırmızı vurgular.
+/// VarDrop Minimalist Editoryal tasarım token'ları.
+/// Saf beyaz zemin, temiz stüdyo grisi ürün kutuları, keskin siyah tipografi/butonlar ve editoryal kırmızı vurgular.
 class AppColors {
   const AppColors._();
 
@@ -19,7 +19,7 @@ class AppColors {
   static const Color brandSand = Color(0xFFD6D6D6);
   static const Color brandSandSoft = Color(0xFFF2F2F2);
 
-  // Geriye dönük uyumlu H&M Editoryal token eşlemeleri.
+  // Geriye dönük uyumlu Minimalist Editoryal token eşlemeleri.
   static const Color brandLime = brandSandSoft;
   static const Color brandLavender = Color(0xFF222222);
   static const Color brandLavenderSoft = Color(0xFFF4F4F4);
@@ -44,7 +44,7 @@ class AppColors {
   ];
 }
 
-/// VarDrop H&M Editoryal Material 3 tema ve tipografi (Manrope + Fraunces + Space Mono).
+/// VarDrop Minimalist Editoryal Material 3 tema ve tipografi (Manrope + Fraunces + Space Mono).
 class AppTheme {
   const AppTheme._();
 

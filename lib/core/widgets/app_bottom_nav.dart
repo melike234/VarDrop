@@ -4,8 +4,8 @@ import 'package:vardrop/core/theme/app_theme.dart';
 
 /// alt navigasyon çubuğu:
 /// 0: Dolabım, 1: Kombinler, 2: Keşfet, 3: Profil.
-class WheringBottomNav extends StatelessWidget {
-  const WheringBottomNav({
+class AppBottomNav extends StatelessWidget {
+  const AppBottomNav({
     super.key,
     required this.currentIndex,
     required this.onTap,

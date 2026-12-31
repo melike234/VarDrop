@@ -11,7 +11,7 @@ import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
 import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
 import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
 
-/// Ekran 7 — Whering Play Store Screen 7 ("Know what to wear") referanslı
+/// Ekran 7 — Hava durumu ve gidilecek yere göre günlük kombin önerisi.
 /// Hava Durumu + Gidilecek Yer tabanlı "Bugün Ne Giysem?" sekmesi.
 class TodaySuggestionTab extends StatefulWidget {
   const TodaySuggestionTab({super.key});
@@ -346,7 +346,7 @@ class _TodaySuggestionTabState extends State<TodaySuggestionTab> {
             },
           ),
           const SizedBox(height: 16),
-          // Play Store Screen 7 alt aksiyon çubuğu: #C8FF00 Kaydet + 👍 / 👎
+          // Alt aksiyon çubuğu: Kaydet + 👍 / 👎
           Row(
             children: [
               Expanded(
