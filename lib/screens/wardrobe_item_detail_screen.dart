@@ -162,82 +162,140 @@ class WardrobeItemDetailScreen extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _TelemetryBadge(
-                    text: '${item.wearCount} kez giyildi',
-                    backgroundColor: AppColors.brandLime,
-                  ),
-                  if (item.formattedCostPerWear != null)
-                    _TelemetryBadge(
-                      text: item.formattedCostPerWear!,
-                      backgroundColor: AppColors.surfaceTile,
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceTile,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    _MetricCell(
+                      value: '${item.wearCount}x',
+                      label: 'Giyildi',
                     ),
-                  if (item.price != null)
-                    _TelemetryBadge(
-                      text: 'Fiyat: ₺${item.price!.toStringAsFixed(0)}',
-                      backgroundColor: AppColors.surfaceTile,
+                    Container(
+                      width: 1,
+                      height: 28,
+                      color: AppColors.borderHairline,
                     ),
-                  _TelemetryBadge(
-                    text: 'Son: $lastWornText',
-                    backgroundColor: AppColors.surfaceTile,
+                    _MetricCell(
+                      value: item.costPerWear != null
+                          ? '₺${item.costPerWear!.toStringAsFixed(0)}'
+                          : '—',
+                      label: 'Giyim başı',
+                    ),
+                    Container(
+                      width: 1,
+                      height: 28,
+                      color: AppColors.borderHairline,
+                    ),
+                    _MetricCell(
+                      value: item.price != null
+                          ? '₺${item.price!.toStringAsFixed(0)}'
+                          : '—',
+                      label: 'Fiyat',
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppColors.borderHairline),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Theme(
+                  data: Theme.of(context).copyWith(
+                    dividerColor: Colors.transparent,
                   ),
-                ],
+                  child: ExpansionTile(
+                    tilePadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 2,
+                    ),
+                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    iconColor: AppColors.inkPrimary,
+                    collapsedIconColor: AppColors.inkSecondary,
+                    title: const Text(
+                      'Parça Detayları',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.inkPrimary,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '${color.name} · Son giyilme: $lastWornText',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.inkSecondary,
+                      ),
+                    ),
+                    children: [
+                      const Divider(height: 1),
+                      const SizedBox(height: 12),
+                      _InfoRow(
+                        label: 'Kategori & Katman',
+                        value:
+                            '${category.name} · ${SlotTypes.labelOf(item.slotType)}',
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          SizedBox(
+                            width: 124,
+                            child: Text(
+                              'Renk',
+                              style: Theme.of(context).textTheme.labelMedium,
+                            ),
+                          ),
+                          Container(
+                            width: 13,
+                            height: 13,
+                            decoration: BoxDecoration(
+                              color: color.colorValue,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.borderHairline,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            color.name,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(fontWeight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      _InfoRow(
+                        label: 'Mevsimler',
+                        value: item.seasons.map(AppSeasons.labelOf).join(', '),
+                      ),
+                      const SizedBox(height: 10),
+                      _InfoRow(
+                        label: 'Gidilecek Yerler',
+                        value: item.occasionIds
+                            .map((id) => catalog.occasionById(id)?.name ?? id)
+                            .join(', '),
+                      ),
+                      const SizedBox(height: 10),
+                      _InfoRow(label: 'Son Giyilme', value: lastWornText),
+                      if (item.notes?.isNotEmpty == true) ...[
+                        const SizedBox(height: 10),
+                        _InfoRow(label: 'Not', value: item.notes!),
+                      ],
+                    ],
+                  ),
+                ),
               ),
               const SizedBox(height: 20),
-              const Divider(),
-              const SizedBox(height: 14),
-              _InfoRow(
-                label: 'Kategori & Katman',
-                value: '${category.name} · ${SlotTypes.labelOf(item.slotType)}',
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  SizedBox(
-                    width: 130,
-                    child: Text(
-                      'Renk',
-                      style: Theme.of(context).textTheme.labelMedium,
-                    ),
-                  ),
-                  Container(
-                    width: 14,
-                    height: 14,
-                    decoration: BoxDecoration(
-                      color: color.colorValue,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.borderHairline),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    color.name,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              _InfoRow(
-                label: 'Mevsimler',
-                value: item.seasons.map(AppSeasons.labelOf).join(', '),
-              ),
-              const SizedBox(height: 10),
-              _InfoRow(
-                label: 'Gidilecek Yerler',
-                value: item.occasionIds
-                    .map((id) => catalog.occasionById(id)?.name ?? id)
-                    .join(', '),
-              ),
-              if (item.notes?.isNotEmpty == true) ...[
-                const SizedBox(height: 10),
-                _InfoRow(label: 'Not', value: item.notes!),
-              ],
-              const SizedBox(height: 26),
               ElevatedButton.icon(
                 onPressed: () async {
                   final ok = await wardrobe.markWornToday(item);
@@ -299,29 +357,37 @@ class WardrobeItemDetailScreen extends StatelessWidget {
   }
 }
 
-class _TelemetryBadge extends StatelessWidget {
-  const _TelemetryBadge({
-    required this.text,
-    required this.backgroundColor,
+class _MetricCell extends StatelessWidget {
+  const _MetricCell({
+    required this.value,
+    required this.label,
   });
 
-  final String text;
-  final Color backgroundColor;
+  final String value;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        text,
-        style: AppTheme.telemetryMono(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w700,
-        ),
+    return Expanded(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            value,
+            style: AppTheme.telemetryMono(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.inkSecondary,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -342,7 +408,7 @@ class _InfoRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: 130,
+          width: 124,
           child: Text(label, style: Theme.of(context).textTheme.labelMedium),
         ),
         Expanded(

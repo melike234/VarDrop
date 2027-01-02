@@ -26,6 +26,6 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 ## 3. Ekran 6 — Kıyafet Detay (`/wardrobe/:id`)
 
 - Büyük `#F4F4F4` ürün görseli + sağ üstte Favori kalbi ve Düzenle/Sil aksiyonları.
-- `Space Mono` bilgi rozetleri: **`X kez giyildi`**, **`₺Y / giyim`** *(fiyat ve giyilme varsa)* ve son giyilme tarihi.
-- Kategori, renk noktası, mevsimler ve gidilecek yer etiketleri.
+- `Space Mono` 3 sütunlu sade özet şeridi (**`Xx Giyildi`** · **`₺Y Giyim başı`** · **`₺Z Fiyat`**).
+- Açılır-kapanır **`Parça Detayları`** (`ExpansionTile`): kategori, renk noktası, mevsimler, gidilecek yerler, son giyilme tarihi ve notlar.
 - Alt aksiyonlar: Tam genişlik `#111111` **`Bugün Giydim`** butonu + ikincil **`Arşivle / Arşivden Çıkar`** ve **`Sil`** (onay diyaloğu ile).
