@@ -27,6 +27,7 @@ class ModerationProvider extends ChangeNotifier {
   List<StyleRequestModel> _openStyleRequests = const [];
   List<DiscoverPostModel> _pendingPosts = const [];
   List<ContentReportModel> _openReports = const [];
+  Map<String, DiscoverPostModel> _reportedPosts = const {};
 
   bool get isLoading => _isLoading;
   bool get isSubmitting => _isSubmitting;
@@ -35,6 +36,7 @@ class ModerationProvider extends ChangeNotifier {
   List<StyleRequestModel> get openStyleRequests => _openStyleRequests;
   List<DiscoverPostModel> get pendingPosts => _pendingPosts;
   List<ContentReportModel> get openReports => _openReports;
+  DiscoverPostModel? postForReport(String postId) => _reportedPosts[postId];
 
   /// `firestore.rules` kontratı: Stylist her zaman `pending` oluşturur; Admin doğrudan `approved` yayınlayabilir.
   static String initialPostStatusForRole(String role) =>
@@ -163,6 +165,9 @@ class ModerationProvider extends ChangeNotifier {
       ]);
       _pendingPosts = results[0] as List<DiscoverPostModel>;
       _openReports = results[1] as List<ContentReportModel>;
+      _reportedPosts = await _repository.fetchPostsByIds(
+        _openReports.map((r) => r.postId),
+      );
     } catch (e) {
       _errorMessage = ErrorMapper.toTurkishMessage(e);
     } finally {

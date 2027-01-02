@@ -167,6 +167,26 @@ class ModerationRepository {
     return snap.docs.map(ContentReportModel.fromFirestore).toList();
   }
 
+  /// Şikayet edilen gönderilerin görsel, yazar ve açıklama detaylarını topluca çeker.
+  Future<Map<String, DiscoverPostModel>> fetchPostsByIds(
+    Iterable<String> postIds,
+  ) async {
+    final uniqueIds =
+        postIds.map((id) => id.trim()).where((id) => id.isNotEmpty).toSet();
+    if (uniqueIds.isEmpty) return const {};
+
+    final docs = await Future.wait(
+      uniqueIds.map((id) => _postsCol.doc(id).get()),
+    );
+    final result = <String, DiscoverPostModel>{};
+    for (final doc in docs) {
+      if (doc.exists && doc.data() != null) {
+        result[doc.id] = DiscoverPostModel.fromFirestore(doc);
+      }
+    }
+    return result;
+  }
+
   Future<void> resolveReport({
     required ContentReportModel report,
     required String reviewerUid,

@@ -16,6 +16,6 @@ Sağ üstte **Yenile** ve **Çıkış Yap** ikonları ile 3 çizgili editoryal s
 
 2 çizgili editoryal sekme:
 1. **`Onay Kuyruğu (Pending)`:**
-   - Onay bekleyen Lookbook kartları, yazar bilgisi, açıklama ve yan yana **`#111111` "Onayla"** ile kırmızı **"Reddet / Gizle"** butonları.
-2. **`Kullanıcı Şikayetleri`:**
-   - Açık `content_reports` listesi (şikayet nedeni etiketi, detay metni, ilgili gönderi başlığı) + **"Gönderiyi Gizle & Çöz"** ve **"Şikayeti Reddet"** aksiyonları.
+   - İnce kenarlıklı beyaz kartlarda gönderi küçük görseli (`72×90`, tıklandığında tam görsel ve açıklama önizleme çekmecesi açılır), paylaşan yazar adı, açıklama ve yan yana **`#111111` "Onayla"** ile kırmızı **"Reddet"** butonları.
+2. **`Şikayetler`:**
+   - Açık `content_reports` listesi; her kartta şikayet edilen gönderinin küçük görseli (`72×90`, tıklandığında gönderi + şikayet önizleme çekmecesi açılır), paylaşan yazar adı, şikayet nedeni rozeti, açıklama metni + **"Sorun Yok"** ve **"Gönderiyi Gizle"** aksiyonları.

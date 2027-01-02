@@ -6,6 +6,8 @@ import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/widgets/app_empty_view.dart';
 import 'package:vardrop/widgets/app_loading_view.dart';
 import 'package:vardrop/widgets/app_network_image.dart';
+import 'package:vardrop/models/content_report_model.dart';
+import 'package:vardrop/models/discover_models.dart';
 import 'package:vardrop/providers/auth_provider.dart';
 import 'package:vardrop/providers/discover_provider.dart';
 import 'package:vardrop/providers/moderation_provider.dart';
@@ -68,6 +70,116 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
       post: post,
       newStatus: 'rejected',
       note: note.isEmpty ? null : note,
+    );
+  }
+
+  void _showPostPreview(
+    BuildContext context,
+    DiscoverPostModel post, {
+    ContentReportModel? report,
+  }) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.background,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppColors.borderHairline,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              AspectRatio(
+                aspectRatio: 4 / 5,
+                child: AppNetworkImage(
+                  imageUrl: post.imageUrl,
+                  borderRadius: 12,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                post.title,
+                style: AppTheme.displaySerif(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Paylaşan: ${post.authorName}',
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  color: AppColors.inkSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (post.description.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  post.description,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    height: 1.45,
+                    color: AppColors.inkPrimary,
+                  ),
+                ),
+              ],
+              if (report != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.errorSoft,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Şikayet Nedeni: ${report.reasonLabel}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.error,
+                        ),
+                      ),
+                      if (report.details?.isNotEmpty == true) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          report.details!,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.inkPrimary,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('Kapat'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -150,53 +262,79 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
                             return Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                color: AppColors.surfaceTile,
-                                borderRadius: BorderRadius.circular(18),
+                                color: AppColors.background,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: AppColors.borderHairline,
+                                ),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 64,
-                                        height: 64,
-                                        child: AppNetworkImage(
-                                          imageUrl: post.imageUrl,
-                                          borderRadius: 12,
+                                  InkWell(
+                                    borderRadius: BorderRadius.circular(10),
+                                    onTap: () =>
+                                        _showPostPreview(context, post),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        SizedBox(
+                                          width: 72,
+                                          height: 90,
+                                          child: AppNetworkImage(
+                                            imageUrl: post.imageUrl,
+                                            borderRadius: 10,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              post.title,
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                            Text(
-                                              'Yazar: ${post.authorName}',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .labelMedium,
-                                            ),
-                                            if (post.description.isNotEmpty)
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
                                               Text(
-                                                post.description,
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
+                                                post.title,
                                                 style: const TextStyle(
-                                                  fontSize: 12,
+                                                  fontSize: 14.5,
+                                                  fontWeight: FontWeight.w700,
                                                 ),
                                               ),
-                                          ],
+                                              const SizedBox(height: 2),
+                                              Text(
+                                                'Paylaşan: ${post.authorName}',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelMedium,
+                                              ),
+                                              if (post.description.isNotEmpty) ...[
+                                                const SizedBox(height: 6),
+                                                Text(
+                                                  post.description,
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: const TextStyle(
+                                                    fontSize: 12.5,
+                                                    color:
+                                                        AppColors.inkSecondary,
+                                                  ),
+                                                ),
+                                              ],
+                                              const SizedBox(height: 6),
+                                              const Text(
+                                                'Görseli büyüt ›',
+                                                style: TextStyle(
+                                                  fontSize: 11.5,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.inkPrimary,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                   const SizedBox(height: 12),
                                   Row(
@@ -222,7 +360,19 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
                                               post: post,
                                               newStatus: 'approved',
                                             );
-                                            if (ok) await discover.loadAll();
+                                            if (ok) {
+                                              await discover.loadAll();
+                                              if (context.mounted) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  const SnackBar(
+                                                    content: Text(
+                                                      'Gönderi onaylandı ve Keşfet akışında yayınlandı.',
+                                                    ),
+                                                  ),
+                                                );
+                                              }
+                                            }
                                           },
                                           child: const Text('Onayla'),
                                         ),
@@ -248,45 +398,138 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
                               const SizedBox(height: 12),
                           itemBuilder: (context, index) {
                             final rep = mod.openReports[index];
+                            final post = mod.postForReport(rep.postId);
+
                             return Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                color: AppColors.surfaceTile,
-                                borderRadius: BorderRadius.circular(18),
+                                color: AppColors.background,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: AppColors.borderHairline,
+                                ),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  Text(
-                                    rep.postTitle,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w700,
+                                  InkWell(
+                                    borderRadius: BorderRadius.circular(10),
+                                    onTap: post != null
+                                        ? () => _showPostPreview(
+                                              context,
+                                              post,
+                                              report: rep,
+                                            )
+                                        : null,
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        SizedBox(
+                                          width: 72,
+                                          height: 90,
+                                          child: AppNetworkImage(
+                                            imageUrl: post?.imageUrl ?? '',
+                                            borderRadius: 10,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                post?.title ?? rep.postTitle,
+                                                style: const TextStyle(
+                                                  fontSize: 14.5,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                              if (post != null) ...[
+                                                const SizedBox(height: 2),
+                                                Text(
+                                                  'Paylaşan: ${post.authorName}',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .labelMedium,
+                                                ),
+                                              ],
+                                              const SizedBox(height: 6),
+                                              Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 3,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.errorSoft,
+                                                  borderRadius:
+                                                      BorderRadius.circular(6),
+                                                ),
+                                                child: Text(
+                                                  rep.reasonLabel,
+                                                  style: const TextStyle(
+                                                    color: AppColors.error,
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                                ),
+                                              ),
+                                              if (rep.details?.isNotEmpty ==
+                                                  true) ...[
+                                                const SizedBox(height: 6),
+                                                Text(
+                                                  rep.details!,
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: const TextStyle(
+                                                    fontSize: 12.5,
+                                                    color:
+                                                        AppColors.inkSecondary,
+                                                  ),
+                                                ),
+                                              ],
+                                              if (post != null) ...[
+                                                const SizedBox(height: 6),
+                                                const Text(
+                                                  'Gönderiyi incele ›',
+                                                  style: TextStyle(
+                                                    fontSize: 11.5,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: AppColors.inkPrimary,
+                                                  ),
+                                                ),
+                                              ],
+                                            ],
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    'Neden: ${rep.reasonLabel}',
-                                    style: const TextStyle(
-                                      color: AppColors.error,
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  if (rep.details?.isNotEmpty == true)
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 4),
-                                      child: Text(rep.details!),
-                                    ),
                                   const SizedBox(height: 12),
                                   Row(
                                     children: [
                                       Expanded(
                                         child: OutlinedButton(
-                                          onPressed: () => mod.handleReport(
-                                            report: rep,
-                                            reviewerUid: reviewerUid,
-                                            hidePost: false,
-                                          ),
+                                          onPressed: () async {
+                                            final ok = await mod.handleReport(
+                                              report: rep,
+                                              reviewerUid: reviewerUid,
+                                              hidePost: false,
+                                            );
+                                            if (ok && context.mounted) {
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                const SnackBar(
+                                                  content: Text(
+                                                    'Şikayet reddedildi, gönderi yayında kaldı.',
+                                                  ),
+                                                ),
+                                              );
+                                            }
+                                          },
                                           child: const Text('Sorun Yok'),
                                         ),
                                       ),
@@ -304,7 +547,19 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
                                               reviewerUid: reviewerUid,
                                               hidePost: true,
                                             );
-                                            if (ok) await discover.loadAll();
+                                            if (ok) {
+                                              await discover.loadAll();
+                                              if (context.mounted) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  const SnackBar(
+                                                    content: Text(
+                                                      'Gönderi Keşfet akışından gizlendi.',
+                                                    ),
+                                                  ),
+                                                );
+                                              }
+                                            }
                                           },
                                           child: const Text('Gönderiyi Gizle'),
                                         ),
