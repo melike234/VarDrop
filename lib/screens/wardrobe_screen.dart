@@ -7,6 +7,7 @@ import 'package:vardrop/widgets/app_empty_view.dart';
 import 'package:vardrop/widgets/app_error_view.dart';
 import 'package:vardrop/widgets/app_loading_view.dart';
 import 'package:vardrop/widgets/pastel_backdrop.dart';
+import 'package:vardrop/models/catalog_models.dart';
 import 'package:vardrop/providers/outfit_provider.dart';
 import 'package:vardrop/services/weather_service.dart';
 import 'package:vardrop/widgets/wardrobe_filter_sheet.dart';
@@ -240,7 +241,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${weather.cityName} · ${weather.recommendedSeason} katmanı önerilir',
+                          '${weather.cityName} · ${AppSeasons.labelOf(weather.recommendedSeason)} katmanı önerilir',
                           style: const TextStyle(
                             fontSize: 12.5,
                             color: AppColors.inkSecondary,

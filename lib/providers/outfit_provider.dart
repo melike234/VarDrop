@@ -95,10 +95,10 @@ class OutfitProvider extends ChangeNotifier {
         clear();
       } else {
         loadAll();
-        refreshWeather();
+        refreshWeather(autoDetectLocation: _cityName.trim().isEmpty);
       }
     } else if (cityChanged) {
-      refreshWeather();
+      refreshWeather(autoDetectLocation: false);
     }
   }
 
