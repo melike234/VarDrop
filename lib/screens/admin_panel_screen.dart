@@ -28,18 +28,40 @@ class _AdminPanelScreenState extends State<AdminPanelScreen>
   String _userQuery = '';
 
   static const List<String> _colorPresets = [
+    // Nötrler & Griler
     '#111111',
-    '#FFFFFF',
-    '#C8B8A6',
-    '#8B5A2B',
-    '#800020',
-    '#1E3A5F',
-    '#556B2F',
-    '#D4AF37',
-    '#C9A0DC',
-    '#E07A5F',
-    '#4A7C59',
+    '#343A40',
     '#6C757D',
+    '#ADB5BD',
+    '#F5F0E6',
+    '#FFFFFF',
+    // Toprak & Bej Tonları
+    '#D8C3A5',
+    '#C19A6B',
+    '#8B5A2B',
+    '#5C4033',
+    // Kırmızı, Bordo & Pembe Tonları
+    '#E50010',
+    '#800020',
+    '#C0392B',
+    '#E07A5F',
+    '#F4A7B9',
+    '#D46A92',
+    // Sarı, Hardal & Turuncu
+    '#D4AF37',
+    '#E6B800',
+    // Yeşil & Haki Tonları
+    '#556B2F',
+    '#2E5A44',
+    '#4A7C59',
+    '#98C1A8',
+    // Mavi, Lacivert & Mor Tonları
+    '#1E3A5F',
+    '#3B6998',
+    '#7BAFD4',
+    '#2A9D8F',
+    '#5E3A8C',
+    '#C9A0DC',
   ];
 
   @override
