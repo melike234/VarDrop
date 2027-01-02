@@ -6,7 +6,7 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 
 ## 1. Ekran 4 — Dijital Gardırop (`/wardrobe`)
 
-- **Minimalist Tek Satır Üst Bar:** Sol üstte `VARDROP` marka başlığı ve hemen yanında canlı hava durumu hapı (`3°`); sağ üstte **yalnızca 3 ikon butonu**: **İstatistiklerim** (`/analytics`), **Stil** (`/assistant`), **Takvim** (`/calendar`). (Ayrı profil bandı veya alt sekme şeridi bulunmaz; profil bilgileri `/profile` sekmesindedir.)
+- **Minimalist Tek Satır Üst Bar:** Sol üstte `VARDROP` marka başlığı ve hemen yanında canlı hava durumu hapı (`3°` — dokunulduğunda şehir, anlık sıcaklık, hava durumu ve **Günün Giyim Notu** alt penceresini açar); sağ üstte **yalnızca 3 ikon butonu**: **İstatistiklerim** (`/analytics`), **Stil** (`/assistant`), **Takvim** (`/calendar`). (Ayrı profil bandı veya alt sekme şeridi bulunmaz; profil bilgileri `/profile` sekmesindedir.)
 - **Arama ve Filtre Satırı:** Yuvarlatılmış `#F4F4F4` `Ara` alanı + 3/2 sütun geçiş butonu + Favori / Çoklu Filtre çekmecesi (Kategori, Mevsim, Gidilecek Yer çoklu seçimi).
 - **Arşivlenenler Satırı:** Arşivli parça varsa katlanabilir **`Arşivlenenler (N)`** satırı; açıldığında arşivli parçalar görüntülenip tek dokunuşla arşivden çıkarılabilir.
 - **3/2 Sütunlu Ferah Kıyafet Izgarası:** Çerçevesiz `#F4F4F4` kartlar (varsayılan 3 sütun, tek dokunuşla 2 sütun), sağ üstte favori kalbi, altta sade marka/parça adı.

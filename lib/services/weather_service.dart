@@ -54,6 +54,29 @@ class WeatherSnapshot {
   }
 
   String get badgeText => '${temperatureC.round()}°C | $cityName';
+
+  /// Hava durumu ve sıcaklığa göre günlük Türkçe giyim notu.
+  String get stylingNote {
+    if (weatherCode >= 68 && weatherCode <= 77) {
+      return 'Bugün kar yağışlı ve soğuk; kalın bir kaban, sıcak tutacak triko ve kaymaz tabanlı bot tercih etmeyi unutma.';
+    }
+    if (weatherCode >= 83) {
+      return 'Bugün fırtınalı ve rüzgarlı; rüzgar geçirmeyen bir dış giyim ve kapalı bir ayakkabı seçmen iyi olur.';
+    }
+    if (isRainyOrSnowy) {
+      return 'Bugün yağış görünüyor; su geçirmez bir trençkot veya ceket ve kapalı ayakkabı tercih etmeyi unutma.';
+    }
+    if (temperatureC < 10) {
+      return 'Bugün hava oldukça soğuk; kalın bir kaban veya mont ile katmanlı giyinmeyi unutma.';
+    }
+    if (temperatureC < 17) {
+      return 'Bugün hava serin ve bulutlu; üzerine en azından bir ceket veya hırka almayı unutma.';
+    }
+    if (temperatureC < 23) {
+      return 'Bugün hava ılık ve dengeli; tek kat rahat giyinebilir, akşam serinliği için ince bir ceket alabilirsin.';
+    }
+    return 'Bugün hava oldukça sıcak; ince, nefes alan kumaşlar ve açık tonlar tercih etmen çok rahat ettirir.';
+  }
 }
 
 /// Manuel hava durumu seçenekleri (ağ kesintisinde veya başka bir gün planlarken kullanılır).
