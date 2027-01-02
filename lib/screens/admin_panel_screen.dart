@@ -534,51 +534,140 @@ class _AdminPanelScreenState extends State<AdminPanelScreen>
                       separatorBuilder: (_, _) => const SizedBox(height: 10),
                       itemBuilder: (ctx, i) {
                         final p = posts[i];
-                        return Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: AppColors.background,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: AppColors.borderHairline,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              SizedBox(
-                                width: 52,
-                                height: 64,
-                                child: AppNetworkImage(
-                                  imageUrl: p.imageUrl,
-                                  borderRadius: 8,
-                                ),
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => showModalBottomSheet<void>(
+                            context: ctx,
+                            isScrollControlled: true,
+                            backgroundColor: AppColors.background,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(18),
                               ),
-                              const SizedBox(width: 12),
-                              Expanded(
+                            ),
+                            builder: (previewCtx) => SafeArea(
+                              child: SingleChildScrollView(
+                                padding: const EdgeInsets.fromLTRB(
+                                  20,
+                                  12,
+                                  20,
+                                  24,
+                                ),
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
-                                    Text(
-                                      p.title,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 13.5,
+                                    Center(
+                                      child: Container(
+                                        width: 36,
+                                        height: 4,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.borderHairline,
+                                          borderRadius:
+                                              BorderRadius.circular(999),
+                                        ),
                                       ),
                                     ),
-                                    const SizedBox(height: 2),
+                                    const SizedBox(height: 16),
+                                    AspectRatio(
+                                      aspectRatio: 4 / 5,
+                                      child: AppNetworkImage(
+                                        imageUrl: p.imageUrl,
+                                        borderRadius: 12,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 14),
+                                    Text(
+                                      p.title,
+                                      style: AppTheme.displaySerif(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
                                     Text(
                                       '${p.authorName} · ${p.likeCount} beğeni',
                                       style: const TextStyle(
-                                        fontSize: 12,
+                                        fontSize: 12.5,
                                         color: AppColors.inkSecondary,
+                                        fontWeight: FontWeight.w600,
                                       ),
+                                    ),
+                                    if (p.description.isNotEmpty) ...[
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        p.description,
+                                        style: const TextStyle(
+                                          fontSize: 13.5,
+                                          height: 1.45,
+                                          color: AppColors.inkPrimary,
+                                        ),
+                                      ),
+                                    ],
+                                    const SizedBox(height: 16),
+                                    OutlinedButton(
+                                      onPressed: () =>
+                                          Navigator.of(previewCtx).pop(),
+                                      child: const Text('Kapat'),
                                     ),
                                   ],
                                 ),
                               ),
-                            ],
+                            ),
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: AppColors.background,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: AppColors.borderHairline,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  width: 52,
+                                  height: 64,
+                                  child: AppNetworkImage(
+                                    imageUrl: p.imageUrl,
+                                    borderRadius: 8,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        p.title,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 13.5,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        '${p.authorName} · ${p.likeCount} beğeni',
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          color: AppColors.inkSecondary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const Icon(
+                                  Icons.chevron_right_rounded,
+                                  size: 18,
+                                  color: AppColors.inkSecondary,
+                                ),
+                              ],
+                            ),
                           ),
                         );
                       },
