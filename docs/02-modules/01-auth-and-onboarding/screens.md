@@ -40,7 +40,7 @@ Tüm ekranlar **`docs/01-core/05-ui-ux-design-system.md`** (Minimalist Editoryal
 ## 4. Ekran — Pasif Hesap Bilgilendirmesi (`/account-disabled`)
 
 - Admin tarafından `isActive == false` yapılmış kullanıcı oturum açarsa gösterilir.
-- İkon + *"Hesabınız şu anda pasif durumda. Destek için sistem yöneticisiyle iletişime geçin."* + **`Çıkış Yap`** butonu.
+- İkon + *"Hesabınız şu anda yönetici tarafından devre dışı bırakılmış. Yeniden aktifleştirme için talep gönderebilirsiniz."* + **`Aktiflik Talebi Gönder`** (not eklemeli talep diyaloğu) + **`Çıkış Yap`** butonu.
 
 ---
 
