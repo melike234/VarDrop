@@ -1,4 +1,6 @@
 // [ASKIYA ALINAN HESAP EKRANI] — Pasife alınan hesaplar için bilgilendirme ve aktiflik talebi ekranı.
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
@@ -13,9 +15,45 @@ class AccountDisabledScreen extends StatefulWidget {
 }
 
 class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
+  static final Set<String> _memorySentUids = {};
   bool _requestSent = false;
 
-  void _sendReactivationRequest() {
+  File _flagFile(String uid) =>
+      File('${Directory.systemTemp.path}/vardrop_reactivation_$uid.flag');
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadSentState());
+  }
+
+  Future<void> _loadSentState() async {
+    final uid = context.read<AuthProvider>().currentUser?.uid;
+    if (uid == null || uid.isEmpty) return;
+
+    var sent = _memorySentUids.contains(uid);
+    if (!sent && !kIsWeb) {
+      try {
+        sent = await _flagFile(uid).exists();
+        if (sent) _memorySentUids.add(uid);
+      } catch (_) {}
+    }
+    if (mounted && sent != _requestSent) {
+      setState(() => _requestSent = sent);
+    }
+  }
+
+  Future<void> _sendReactivationRequest() async {
+    final uid = context.read<AuthProvider>().currentUser?.uid;
+    if (uid != null && uid.isNotEmpty) {
+      _memorySentUids.add(uid);
+      if (!kIsWeb) {
+        try {
+          await _flagFile(uid).writeAsString('sent');
+        } catch (_) {}
+      }
+    }
+    if (!mounted) return;
     setState(() => _requestSent = true);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
