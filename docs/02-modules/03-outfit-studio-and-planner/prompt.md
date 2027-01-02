@@ -18,7 +18,7 @@
 
 ### P-3.3 – Kombinler Stüdyosu ve Haftalık/Aylık Takvim Ekranları
 ```text
-`StudioScreen` (`PastelBackdrop` üzerinde `Gidilecek Yere Göre` | `Beni Giydir` | `Takvim`), `TodaySuggestionTab`, `DressMeTab`, `CalendarScreen` ve `test/outfit_suggestion_test.dart` testlerini uygula.
+`StudioScreen` (4 çizgili sekme: `Kayıtlılar` | `Öneri` | `Beni Giydir` | `Takvim`), `SavedOutfitsTab`, `TodaySuggestionTab`, `DressMeTab`, `CalendarScreen` ve `test/outfit_suggestion_test.dart` testlerini uygula.
 ```
 
 ## Kabul Kriterleri

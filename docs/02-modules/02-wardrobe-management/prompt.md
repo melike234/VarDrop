@@ -18,7 +18,7 @@
 
 ### P-2.3 – Dolabım, Ekleme/Düzenleme ve Detay Ekranları
 ```text
-`WardrobeScreen` (`PastelBackdrop` üzerinde `PARÇALAR | KOMBİNLER | KLASÖRLER`, 3/2 sütun seçici, `Arşivlenenler`, keskin siyah `+` FAB), `WardrobeItemFormScreen`, `WardrobeItemDetailScreen` ve `test/wardrobe_item_model_test.dart` birim testlerini uygula.
+`WardrobeScreen` (`VARDROP` + canlı hava durumu + `İstatistiklerim` / `Stil` / `Takvim` tek satır üst bar, 3/2 sütun seçici, çoklu filtre, `Arşivlenenler`, keskin siyah `+` FAB), `WardrobeItemFormScreen`, `WardrobeItemDetailScreen` ve `test/wardrobe_item_model_test.dart` birim testlerini uygula.
 ```
 
 ## Kabul Kriterleri

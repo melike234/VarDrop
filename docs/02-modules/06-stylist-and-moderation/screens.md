@@ -2,12 +2,13 @@
 
 ## 1. Ekran 14 — Stylist Stüdyosu (`/stylist`)
 
-2 çizgili editoryal sekme:
-1. **`Lookbook Gönderilerim`:**
-   - Sağ altta **`#111111` "+ Yeni Lookbook"** butonu -> Tam ekran/çekmece form (kombin görseli + dinamik **"+ Parça Ekle"** listesi: ad, kategori, renk, marka, opsiyonel `productUrl`).
-   - Gönderi kartlarında durum rozeti (`Onay Bekliyor` turuncu / `Yayında` yeşil / `Gizlendi` kırmızı) ve silme seçeneği.
-2. **`Açık Stil Talepleri`:**
-   - Kullanıcıların açık soruları, varsa parça fotoğrafı ve **`#111111` "Yanıtla"** çekmecesi (yanıt metni + önerilen renk çipleri seçimi).
+Sağ üstte **Yenile** ve **Çıkış Yap** ikonları ile 3 çizgili editoryal sekme:
+1. **`Sorular (N)`:**
+   - Kullanıcıların açık stil soruları (1–5 adet ekli parça fotoğrafı dahil) ve **`#111111` "Parça Öner & Yanıtla"** çekmecesi (`StylistStudioCatalog` 8 kategorili görsel parça seçimi + yanıt metni).
+2. **`Gardırop`:**
+   - 8 kategorili stüdyo kataloğu (`StylistStudioCatalog`) ve tek dokunuşla yeni kombin paylaşımı oluşturma.
+3. **`Paylaşımlar (N)`:**
+   - Stilistin kendi gönderileri, durum rozetleri (`Onay Bekliyor` / `Yayında` / `Reddedildi`) ve silme seçeneği.
 
 ---
 

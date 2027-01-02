@@ -6,11 +6,11 @@
 - **Aktif vs. Arşiv Ayrımı:**
   - `activeItems`: `isArchived == false` olan parçalar (ana 2 sütunlu ızgarada filtrelenir).
   - `archivedItems`: `isArchived == true` olan parçalar (katlanabilir `Arşivlenenler (N)` bölümünde görünür).
-- **Anlık Filtreler:**
+- **Anlık Filtreler (Çoklu Seçim Destekli):**
   - Arama metni (`title` veya `brand` içinde büyük/küçük harf duyarsız arama)
-  - Kategori filtresi (`selectedCategoryId` — `null` ise `Tümü`)
+  - Çoklu kategori filtresi (`Set<String> selectedCategoryIds` — boş ise `Tümü`)
   - Yalnızca favoriler (`favoritesOnly`)
-  - Mevsim (`selectedSeason`) ve Gidilecek Yer (`selectedOccasionId`) filtre çekmecesi
+  - Çoklu mevsim (`Set<String> selectedSeasons`) ve çoklu gidilecek yer (`Set<String> selectedOccasionIds`) filtre çekmecesi
 - **Atomik "Bugün Giydim" Akışı:**
   - Tek `WriteBatch` içinde hem `wardrobe_items/{id}` üzerinde `wearCount: FieldValue.increment(1)` ve `lastWornAt: serverTimestamp()` güncellenir, hem de `wear_logs` koleksiyonuna `YYYY-MM-DD` tarihli yeni kayıt eklenir.
 

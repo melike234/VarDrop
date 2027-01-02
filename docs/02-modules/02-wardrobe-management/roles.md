@@ -13,4 +13,4 @@
 
 - Tüm sorgular zorunlu `.where('userId', isEqualTo: currentUid)` filtresiyle çalışır.
 - `firestore.rules` üzerinde `isOwner(resource.data.userId)` ve `request.resource.data.userId == resource.data.userId` kontrolleri aktiftir; bir kullanıcı başka bir kullanıcının dolabını okuyamaz, güncelleyemez veya silemez.
-- Dolabım ekranındaki `⋮` profil menüsünde rol panelleri (`Stylist Stüdyosu`, `Moderatör Paneli`, `Admin Paneli`) yalnızca yetkili rollere `RoleGuard` ile gösterilir.
+- Özel roller (`stylist`, `moderator`, `admin`) girişte doğrudan kendi panellerine (`/stylist`, `/moderator`, `/admin`) yönlendirilir; diğer panellere geçiş menüsü (`⊞`) yalnızca `/admin` ekranında `admin` rolüne gösterilir.

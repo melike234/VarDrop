@@ -85,15 +85,15 @@ Gereksiz üçüncü parti bağımlılık eklenmez. Temel paket seti aşağıdad�
    - **Kombinler** (`/studio` — 4 sekme: `Kayıtlılar` flat-lay kolajlar + `+ Kombin Oluştur`, `Öneri` otomatik konum/hava durumu, `Beni Giydir` *Dress Me* stüdyosu ve gömülü `Takvim`)
    - **Keşfet** (`/discover` — 40 onaylı kombinlik akış, *"Parçaları Gör"*, Dolap Eşleştirme, Beğeni, `Beğendiklerim` galerisi, `👎` ve `⚠️` şikayet)
    - **Profil** (`/profile` — 2 sekme: `Hesabım` monogram avatar + 3 metrik + `Profili Düzenle` 81 il seçici + `Çıkış Yap`, ve `Bildirimler`)
-   - **İkincil & Rol Rotaları:** `/calendar`, `/assistant`, `/collections` (`Beğendiklerim`), `/analytics`, `/stylist`, `/moderator`, `/admin`.
+   - **İkincil & Rol Rotaları:** `/wardrobe/new`, `/wardrobe/:id`, `/wardrobe/:id/edit`, `/calendar`, `/assistant`, `/collections` (`Beğendiklerim`), `/analytics`, `/stylist`, `/moderator`, `/admin`.
 
 ---
 
 ## 6. Harici Servis Entegrasyon Kuralları
 
 ### 6.1. Cloudinary (Ücretsiz Katman — Kartsız Görsel Depolama)
-- Fotoğraflar `image_picker` ile seçilirken istemci tarafında boyut/kalite sınırı uygulanır (`maxWidth: 1080`, `imageQuality: 80`).
-- Yükleme işlemi **Unsigned Upload Preset** kullanılarak `POST https://api.cloudinary.com/v1_1/<cloud_name>/image/upload` adresine `multipart/form-data` ile yapılır.
+- Fotoğraflar `image_picker` ile seçilirken istemci tarafında boyut/kalite sınırı uygulanır (`maxWidth: 720`, `imageQuality: 78`).
+- Yükleme işlemi **Unsigned Upload Preset** kullanılarak `POST https://api.cloudinary.com/v1_1/<cloud_name>/image/upload` adresine `multipart/form-data` ile yapılır; Cloudinary yapılandırılmamışsa veya çevrimdışı fallback gerektiğinde görsel doğrudan `data:image/jpeg;base64,...` formatında Firestore'a kaydedilir.
 - **Güvenlik:** Cloudinary `api_secret` **asla** uygulama kodunda yer almaz. Yalnızca `cloudName` ve `uploadPreset` kullanılır (`lib/core/constants/app_config.dart`).
 - Dönen `secure_url` ve `public_id` değerleri ilgili Cloud Firestore dökümanına kaydedilir.
 

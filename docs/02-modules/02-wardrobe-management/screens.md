@@ -4,16 +4,13 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 
 ---
 
-## 1. Ekran 4 — Dijital Gardırop & Profil (`/wardrobe`)
+## 1. Ekran 4 — Dijital Gardırop (`/wardrobe`)
 
-- **Sade beyaz Üst Profil Bandı (`#F4F4F4`):** Yuvarlak kullanıcı avatarı (baş harfler veya fotoğraf), sağ üstte 3 yuvarlak kısayol butonu (**Klasörlerim**, **İstatistiklerim**, **Bildirimler**) + `⋮` menü *(Rol panelleri + Çıkış Yap)*.
-- **Kimlik & Etiketler:** Ortalanmış Ad Soyad, `@kullaniciadi`, rol rozeti + şehir (`İstanbul`) ve kullanıcının 3 stil etiketi hapları.
-- **4'lü Metrik Sekme Çubuğu:** `Parçalar (N) | Kombinler (N) | Klasörler (N) | Beğeniler (N)` (seçili sekmede ince `#111111` alt çizgi).
-- **Kategori Çemberleri:** Yatay kayan yuvarlak kategori çemberleri (`Tümü` `#111111` lime halkalı aktif, `Üst`, `Alt`, `Dış Giyim`, `Ayakkabı`, `Elbise`, `Aksesuar`).
+- **Minimalist Tek Satır Üst Bar:** Sol üstte `VARDROP` marka başlığı ve hemen yanında canlı hava durumu hapı (`3°`); sağ üstte **yalnızca 3 ikon butonu**: **İstatistiklerim** (`/analytics`), **Stil** (`/assistant`), **Takvim** (`/calendar`). (Ayrı profil bandı veya alt sekme şeridi bulunmaz; profil bilgileri `/profile` sekmesindedir.)
+- **Arama ve Filtre Satırı:** Yuvarlatılmış `#F4F4F4` `Ara` alanı + 3/2 sütun geçiş butonu + Favori / Çoklu Filtre çekmecesi (Kategori, Mevsim, Gidilecek Yer çoklu seçimi).
 - **Arşivlenenler Satırı:** Arşivli parça varsa katlanabilir **`Arşivlenenler (N)`** satırı; açıldığında arşivli parçalar görüntülenip tek dokunuşla arşivden çıkarılabilir.
-- **Arama ve Filtre Satırı:** Yuvarlatılmış `#F4F4F4` `Ara` alanı + Favori (Kalp) ve Filtre (Mevsim / Gidilecek Yer) ikon butonları.
-- **2 Sütunlu Ferah Kıyafet Izgarası:** Çerçevesiz `#F4F4F4` kare kartlar, sağ üstte favori kalbi, altta sade parça adı ve `Space Mono` giyilme rozeti.
-- **FAB:** Sağ altta belirgin yuvarlak `+` kıyafet ekleme butonu (`/wardrobe/new`).
+- **3/2 Sütunlu Ferah Kıyafet Izgarası:** Çerçevesiz `#F4F4F4` kartlar (varsayılan 3 sütun, tek dokunuşla 2 sütun), sağ üstte favori kalbi, altta sade marka/parça adı.
+- **FAB:** Sağ altta belirgin keskin siyah `+` kıyafet ekleme butonu (`/wardrobe/new`).
 
 ---
 

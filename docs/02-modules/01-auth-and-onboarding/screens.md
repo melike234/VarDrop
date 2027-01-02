@@ -31,7 +31,7 @@ Tüm ekranlar **`docs/01-core/05-ui-ux-design-system.md`** (Minimalist Editoryal
 - Başarılı kayıtta `role: 'user'` atanır ve kullanıcı otomatik `/onboarding` ekranına geçer.
 
 ### 3.2. İlk Stil Profili — Onboarding (`/onboarding`)
-- **Adım 1 — Şehir Seçimi:** Open-Meteo hava durumu için hazır Türkiye şehirleri listesi (İstanbul, Ankara, İzmir, Bursa, Antalya, Adana, Konya, Eskişehir vb. — her şehrin hazır enlem/boylam çiftiyle).
+- **Adım 1 — Şehir Seçimi:** Open-Meteo hava durumu için **81 il aramalı `TurkeyCityPickerSheet`** (Türkçe karakter duyarsız arama + her ilin hazır enlem/boylam çifti).
 - **Adım 2 — Stil Etiketleri (En az 1, en fazla 3):** Minimalist hap (*pill*) seçiciler (`MİNİMALİST`, `GÜNLÜK`, `ŞIK`, `SPOR`, `SOKAK MODASI`, `KLASİK`, `BOHEM`, `RAHAT`); seçilenler `#111111` koyu zemin + beyaz metin olur.
 - Altta `#111111` **`Dolabıma Başla`** butonu -> `onboardingCompleted = true` kaydedilip `/wardrobe` (Dolabım) sekmesine geçilir.
 
