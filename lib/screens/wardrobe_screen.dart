@@ -487,113 +487,144 @@ class _SquareIconButton extends StatelessWidget {
   }
 }
 
-/// Dolabım ve Takvim üst çubuklarından açılan ortak canlı hava durumu & giyim notu penceresi.
+/// Dolabım ve Takvim üst çubuklarından üstten kayarak açılan ortak canlı hava durumu & giyim notu penceresi.
 void showWeatherNoteSheet(BuildContext context, WeatherSnapshot weather) {
-  showModalBottomSheet<void>(
+  showGeneralDialog<void>(
     context: context,
-    backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-    ),
-    builder: (ctx) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.borderHairline,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-              ),
-            ),
-            const SizedBox(height: 18),
-            Row(
+    barrierDismissible: true,
+    barrierLabel: 'Hava Durumu',
+    barrierColor: Colors.black.withValues(alpha: 0.42),
+    transitionDuration: const Duration(milliseconds: 240),
+    pageBuilder: (ctx, animation, secondaryAnimation) => Align(
+      alignment: Alignment.topCenter,
+      child: Material(
+        color: Colors.white,
+        elevation: 8,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
+        clipBehavior: Clip.antiAlias,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 46,
+                      height: 46,
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceCard,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.borderHairline),
+                      ),
+                      child: Icon(
+                        weather.iconData,
+                        size: 23,
+                        color: AppColors.inkPrimary,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${weather.temperatureC.round()}°C · ${weather.conditionLabel}',
+                            style: AppTheme.displaySerif(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${weather.cityName} · ${AppSeasons.labelOf(weather.recommendedSeason)} katmanı önerilir',
+                            style: const TextStyle(
+                              fontSize: 12.5,
+                              color: AppColors.inkSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        size: 20,
+                        color: AppColors.inkSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
                 Container(
-                  width: 48,
-                  height: 48,
+                  padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceCard,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: AppColors.borderHairline),
                   ),
-                  child: Icon(
-                    weather.iconData,
-                    size: 24,
-                    color: AppColors.inkPrimary,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        '${weather.temperatureC.round()}°C · ${weather.conditionLabel}',
-                        style: AppTheme.displaySerif(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w500,
+                      const Text(
+                        'GÜNÜN GİYİM NOTU',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.0,
+                          color: AppColors.inkSecondary,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 6),
                       Text(
-                        '${weather.cityName} · ${AppSeasons.labelOf(weather.recommendedSeason)} katmanı önerilir',
+                        weather.stylingNote,
                         style: const TextStyle(
-                          fontSize: 12.5,
-                          color: AppColors.inkSecondary,
+                          fontSize: 14,
+                          height: 1.45,
+                          color: AppColors.inkPrimary,
                         ),
                       ),
                     ],
                   ),
                 ),
+                const SizedBox(height: 14),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: const Text('Tamam'),
+                ),
+                const SizedBox(height: 10),
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.borderHairline,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceCard,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.borderHairline),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'GÜNÜN GİYİM NOTU',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.0,
-                      color: AppColors.inkSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    weather.stylingNote,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      height: 1.45,
-                      color: AppColors.inkPrimary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Tamam'),
-            ),
-          ],
+          ),
         ),
       ),
     ),
+    transitionBuilder: (ctx, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+      );
+      return SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, -1),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      );
+    },
   );
 }
