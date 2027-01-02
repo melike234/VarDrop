@@ -207,6 +207,73 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  Future<void> _openForgotPasswordDialog() async {
+    final resetCtrl = TextEditingController(
+      text: _emailController.text.trim(),
+    );
+    final dialogFormKey = GlobalKey<FormState>();
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Şifremi Unuttum'),
+        content: Form(
+          key: dialogFormKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Kayıtlı e-posta adresini gir; şifre sıfırlama bağlantısını hemen gönderelim.',
+                style: TextStyle(fontSize: 13, color: AppColors.inkSecondary),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: resetCtrl,
+                keyboardType: TextInputType.emailAddress,
+                autofocus: true,
+                validator: Validators.email,
+                decoration: const InputDecoration(
+                  hintText: 'ornek@mail.com',
+                  prefixIcon: Icon(Icons.mail_outline_rounded, size: 19),
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () {
+              if (dialogFormKey.currentState?.validate() ?? false) {
+                Navigator.of(ctx).pop(true);
+              }
+            },
+            child: const Text('Bağlantı Gönder'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+    final targetEmail = resetCtrl.text.trim();
+    final auth = context.read<AuthProvider>();
+    final ok = await auth.sendPasswordResetEmail(targetEmail);
+    if (!mounted) return;
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Şifre sıfırlama bağlantısı $targetEmail adresine gönderildi.',
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
@@ -342,7 +409,31 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 22),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 4,
+                            ),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: auth.isLoading
+                              ? null
+                              : _openForgotPasswordDialog,
+                          child: const Text(
+                            'Şifremi Unuttum',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.inkSecondary,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
                       ElevatedButton(
                         onPressed: auth.isLoading ? null : _submit,
                         child: auth.isLoading

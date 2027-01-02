@@ -23,6 +23,10 @@ class AuthRepository {
 
   User? get currentFirebaseUser => _auth.currentUser;
 
+  Future<void> sendPasswordResetEmail(String email) async {
+    await _auth.sendPasswordResetEmail(email: email.trim());
+  }
+
   Future<UserModel?> fetchUserProfile(String uid) async {
     final doc = await _usersCol.doc(uid).get();
     if (!doc.exists) return null;

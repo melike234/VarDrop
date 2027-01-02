@@ -99,6 +99,24 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> sendPasswordResetEmail(String email) async {
+    if (!_firebaseReady || _repository == null) {
+      _errorMessage = 'Firebase bağlantısı hazır değil.';
+      notifyListeners();
+      return false;
+    }
+    try {
+      await _repository.sendPasswordResetEmail(email);
+      _errorMessage = null;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _errorMessage = ErrorMapper.toTurkishMessage(e);
+      notifyListeners();
+      return false;
+    }
+  }
+
   Future<bool> register({
     required String email,
     required String password,
