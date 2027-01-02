@@ -78,7 +78,7 @@ flowchart LR
 
 #### Minimalist Editoryal Görsel Kimlik ve Yerel Stüdyo Ürün Varlıkları
 - **Bağlam / Gerekçe:** Göz yormayan, tamamen ürün fotoğraflarını öne çıkaran modern bir moda uygulaması estetiği yakalamak; yavaş/kırık dış görsel URL'lerini ortadan kaldırmak.
-- **Karar:** Merkezi **[`AppColors`](lib/core/theme/app_theme.dart#L7)** token'ları **Minimalist Editoryal** (`#FFFFFF` saf beyaz, `#F4F4F4` stüdyo grisi, `#111111` keskin siyah butonlar/FAB, `#E50010` editoryal imza kırmızısı) ve 4 sade alt sekme (`Dolabım · Kombinler · Keşfet · Profil`) olarak standardize edildi. 62 kategorize edilmiş insansız stüdyo görseli (`assets/wardrobe/women/` + `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir. Düşük eforlu 4 özellik (*Cost-Per-Wear*, *Valiz/Seyahat Modu*, *Arşivlenenler*, *Haftalık Plan Şeridi*) kapsamda tutulur.
+- **Karar:** Merkezi **[`AppColors`](lib/core/theme/app_theme.dart#L7)** token'ları **Minimalist Editoryal** (`#FFFFFF` saf beyaz, `#F4F4F4` stüdyo grisi, `#111111` keskin siyah butonlar/FAB, `#E50010` editoryal imza kırmızısı) ve 4 sade alt sekme (`Dolabım · Kombinler · Keşfet · Profil`) olarak standardize edildi. 62 kategorize edilmiş insansız stüdyo görseli (`assets/wardrobe/women/` + `assets/wardrobe/men/`) **[`AppNetworkImage`](lib/widgets/app_network_image.dart#L8)** üzerinden `0ms` gecikmeyle yüklenir. *Cost-Per-Wear*, *Arşivlenenler* ve *Haftalık/Aylık Takvim* özellikleri kapsamda tutulur.
 
 ---
 
@@ -88,7 +88,7 @@ flowchart LR
 - **Flutter:** `3.47.7` · **Dart:** `3.13.5`
 - **Android SDK:** `36` · **Emülatör:** `Pixel_6a`
 - **Git:** `2.53.0` · **Node.js:** `v24.16.0`
-- **Firebase CLI / FlutterFire CLI:** Faz 2 başında kurulup bağlanacaktır.
+- **Firebase Projesi:** `vardrop-74854` (Email/Password Auth, Cloud Firestore `eur3`, 16 koleksiyonluk `firestore.rules` canlı bağlı).
 
 ### Standart Çalışma Akışı (PDD Disiplini)
 1. Yeni bir modüle veya değişikliğe başlamadan önce **`docs/00-master-prompt.md`** ve ilgili **`docs/01-core/`** dokümanlarını oku.
@@ -105,7 +105,7 @@ flowchart LR
 |---|---|---|---|
 | **Kimlik & Oturum** | Firebase Auth | `FirebaseAuth.instance` | E-posta/şifre oturumu ve UID üretimi |
 | **Uygulama Verisi** | Cloud Firestore | 16 üst düzey koleksiyon | Tüm kullanıcı, katalog, gardırop, kombin, keşfet, klasör, moderasyon ve bildirim verileri |
-| **Kıyafet & Kombin Görselleri** | Cloudinary Free Tier | `imageUrl` + `imagePublicId` | Sıkıştırılmış (`maxWidth: 1080`, `imageQuality: 80`) fotoğraf depolama |
+| **Kıyafet & Kombin Görselleri** | Cloudinary Free Tier + Base64 Fallback | `imageUrl` + `imagePublicId` | Sıkıştırılmış (`maxWidth: 720`, `imageQuality: 78`) fotoğraf depolama (Cloudinary yoksa `data:image/jpeg;base64,...` fallback) |
 
 ### 16 Koleksiyon Özeti
 Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.md`](docs/01-core/03-database-schema.md#L17)** dosyasında tanımlıdır:
@@ -152,21 +152,21 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ### 3. Modül 2 — İnteraktif Dijital Gardırop CRUD ve Dolabım Ekranı (Faz 3)
 - **Dosyalar:** **[`WardrobeItemModel`](lib/models/wardrobe_item_model.dart#L6)**, **[`DefaultCatalogs`](lib/models/catalog_models.dart#L204)**, **[`CloudinaryService`](lib/services/cloudinary_service.dart#L19)**, **[`WardrobeRepository`](lib/repositories/wardrobe_repository.dart#L7)**, **[`WardrobeProvider`](lib/providers/wardrobe_provider.dart#L7)**, **[`WardrobeScreen`](lib/screens/wardrobe_screen.dart#L16)**, **[`WardrobeItemFormScreen`](lib/screens/wardrobe_item_form_screen.dart#L16)**, **[`WardrobeItemDetailScreen`](lib/screens/wardrobe_item_detail_screen.dart#L14)**
-- **Davranış:** Lavanta üst profil şeridi, 4'lü metrik sekmeleri, yatay yuvarlak kategori çemberleri, katlanabilir `Arşivlenenler (N)` satırı, arama/favori/mevsim/ortam/renk filtreleri, 2 sütunlu `#F5F5F5` kıyafet kartları, `#00AEFF` yuvarlak `+` FAB, Cloudinary fotoğraf yükleme (veya URL/örnek görsel), opsiyonel fiyat ile `₺ / giyim` (*Cost-Per-Wear*) ve atomik *"Bugün Giydim"* (`wearCount` + `wear_logs`) canlı Firestore ile çalışır.
+- **Davranış:** Minimalist tek satır üst bar (`VARDROP`, canlı hava durumu, `İstatistiklerim` / `Stil` / `Takvim`), arama ve çoklu filtreleme (kategori/mevsim/ortam/favori), katlanabilir `Arşivlenenler (N)` satırı, 3/2 sütunlu `#F4F4F4` kıyafet kartları, keskin siyah `#111111` `+` FAB, Cloudinary / yerel galeri `base64` fotoğraf yükleme, opsiyonel fiyat ile `₺ / giyim` (*Cost-Per-Wear*) ve atomik *"Bugün Giydim"* (`wearCount` + `wear_logs`) canlı Firestore ile çalışır.
 - **Sınırlar:** Cloudinary `cloudName`/`uploadPreset` henüz girilmediyse kullanıcı doğrudan görsel URL'si veya hazır örnek moda fotoğraflarıyla kesintisiz kayıt açabilir.
 
 ### 4. Modül 3 — *Dress Me* Kombin Stüdyosu, Open-Meteo "Bugün Ne Giysem?" ve Takvim (Faz 3)
 - **Dosyalar:** **[`WeatherService`](lib/services/weather_service.dart#L100)**, **[`OutfitModel`](lib/models/outfit_model.dart#L5)**, **[`OutfitScheduleModel`](lib/models/outfit_schedule_model.dart#L4)**, **[`OutfitRepository`](lib/repositories/outfit_repository.dart#L7)**, **[`OutfitProvider`](lib/providers/outfit_provider.dart#L25)**, **[`StudioScreen`](lib/screens/studio_screen.dart#L8)**, **[`DressMeTab`](lib/widgets/dress_me_tab.dart#L14)**, **[`TodaySuggestionTab`](lib/widgets/today_suggestion_tab.dart#L15)**, **[`CalendarScreen`](lib/screens/calendar_screen.dart#L15)**
-- **Davranış:** Open-Meteo + GeoJS otomatik konum/hava durumu algılama + gidilecek yer + renk uyumu ile kombin önerisi (`👍/👎` + Kaydet & Bugüne Planla), **`ManualOutfitPickerSheet`** ile dolaptan doğrudan çoklu parça seçerek kombin oluşturma/planlama, *Dress Me* 3/4 katmanlı kaydırma + Sabitle (Pin) + Zarla Karıştır, 7 günlük hızlı plan şeridi + açılır aylık takvim + yalnızca Valiz Listelerini açan valiz kısayolu ve atomik *"Giyildi İşaretle"* (`outfit_schedules`, `outfits`, `wardrobe_items`, `wear_logs`) çalışır.
+- **Davranış:** Open-Meteo + GeoJS otomatik konum/hava durumu algılama + gidilecek yer + renk uyumu ile kombin önerisi (`👍/👎` + Kaydet & Bugüne Planla), **`ManualOutfitPickerSheet`** ile dolaptan doğrudan çoklu parça seçerek kombin oluşturma/planlama, *Dress Me* 3/4 katmanlı kaydırma + Sabitle (Pin) + Zarla Karıştır, 7 günlük hızlı plan şeridi + açılır aylık takvim ve atomik *"Giyildi İşaretle"* (`outfit_schedules`, `outfits`, `wardrobe_items`, `wear_logs`) çalışır.
 - **Sınırlar:** Ağ kesintisinde Open-Meteo 8 sn içinde manuel hava durumu ön ayarlarına (*Sıcak / Ilık / Serin / Yağmurlu / Soğuk*) düşer. Android NDK `28.2.13676358` kurulumu da tamamlanmıştır.
 
-### 5. Modül 4 — Keşfet Akışı, "Parçaları Gör", Dolap Eşleştirme ve Klasörler / Valizler (Faz 3)
-- **Dosyalar:** **[`DiscoverPostModel`](lib/models/discover_models.dart#L6)**, **[`DiscoverRepository`](lib/repositories/discover_repository.dart#L6)**, **[`DiscoverProvider`](lib/providers/discover_provider.dart#L9)**, **[`DiscoverScreen`](lib/screens/discover_screen.dart#L17)**, **[`CollectionsScreen`](lib/screens/collections_screen.dart#L11)**, **[`OutfitBreakdownSheet`](lib/widgets/outfit_breakdown_sheet.dart#L12)**, **[`SaveToCollectionSheet`](lib/widgets/save_to_collection_sheet.dart#L9)**
-- **Davranış:** Onaylı (`status == 'approved'`) Keşfet akışı, tekil beğeni (`post_likes/{uid}_{postId}`), şikayet oluşturma (`content_reports`), *"Parçaları Gör"* çekmecesinde **"Dolabımda Benzeri Var mı?"** (*Tam Benzer / Yakın Alternatif / Eşleşme Yok*) + opsiyonel harici **`Ürüne Git ↗`** linki ve hem kendi parçalarını/kombinlerini hem Keşfet gönderilerini toplayan **`Kombin Klasörü` / `Valiz Listesi`** çalışır.
+### 5. Modül 4 — Keşfet Akışı, "Parçaları Gör", Dolap Eşleştirme ve Beğendiklerim Galerisi (Faz 3 & Revizyon 004)
+- **Dosyalar:** **[`DiscoverPostModel`](lib/models/discover_models.dart#L6)**, **[`DiscoverRepository`](lib/repositories/discover_repository.dart#L6)**, **[`DiscoverProvider`](lib/providers/discover_provider.dart#L9)**, **[`DiscoverScreen`](lib/screens/discover_screen.dart#L17)**, **[`CollectionsScreen`](lib/screens/collections_screen.dart#L11)**, **[`OutfitBreakdownSheet`](lib/widgets/outfit_breakdown_sheet.dart#L12)**
+- **Davranış:** Onaylı (`status == 'approved'`) 40 kombinlik Keşfet akışı, tekil beğeni (`post_likes/{uid}_{postId}`), doğrudan `👎` (`low_quality`) ve `⚠️` şikayet oluşturma (`content_reports`), *"Parçaları Gör"* çekmecesinde **"Dolabımda Benzeri Var mı?"** (*Tam Benzer / Yakın Alternatif / Eşleşme Yok*) + opsiyonel harici **`Ürüne Git ↗`** linki ve 2 sütunlu **`Beğendiklerim`** galerisi çalışır.
 
-### 6. Modül 5 — Stil Asistanı ve Renk Uyumu Motoru (Faz 3)
+### 6. Modül 5 — Stil Asistanı ve Renk Uyumu Motoru (Faz 3 & Revizyon 004)
 - **Dosyalar:** **[`StyleRequestModel`](lib/models/style_request_model.dart#L4)**, **[`StyleRequestRepository`](lib/repositories/style_request_repository.dart#L6)**, **[`StyleAssistantProvider`](lib/providers/style_assistant_provider.dart#L9)**, **[`StyleAssistantScreen`](lib/screens/style_assistant_screen.dart#L7)**, **[`ColorHarmonyTab`](lib/widgets/color_harmony_tab.dart#L14)**, **[`StyleRequestsTab`](lib/widgets/style_requests_tab.dart#L13)**
-- **Davranış:** `colors.compatibleColorIds` renk teorisi matrisiyle uyumlu renk paleti çipleri (*Color Swatches*), dolaptan farklı katman tamamlayıcı eşleştirme, tek dokunuşla *"İkiliyi Kombin Yap"* ve 1 soru + 1 stylist yanıtı (`style_requests`) akışı çalışır.
+- **Davranış:** `colors.compatibleColorIds` renk teorisi matrisiyle uyumlu renk paleti çipleri (*Color Swatches*), dolaptan tamamlayıcı parça seçimiyle çoklu **`Kombine Ekle`** + **`Kombin Yap`** ve 1–5 ekli parçalı soru + katlanabilir (`ExpansionTile`) görsel stilist yanıtı (`recommendedItems`) akışı çalışır.
 
 ### 7. Modül 6 — Özel Stilist Stüdyosu ve Moderatör Paneli (Faz 3 & Revizyon 004)
 - **Dosyalar:** **[`ContentReportModel`](lib/models/content_report_model.dart#L4)**, **[`StylistStudioCatalog`](lib/models/stylist_studio_catalog.dart#L17)**, **[`ModerationRepository`](lib/repositories/moderation_repository.dart#L9)**, **[`ModerationProvider`](lib/providers/moderation_provider.dart#L10)**, **[`StylistStudioScreen`](lib/screens/stylist_studio_screen.dart#L17)**, **[`CreateLookbookSheet`](lib/widgets/create_lookbook_sheet.dart#L14)**, **[`ModeratorPanelScreen`](lib/screens/moderator_panel_screen.dart#L14)**

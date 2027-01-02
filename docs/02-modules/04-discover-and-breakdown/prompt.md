@@ -1,6 +1,6 @@
 # Modül 4 — Uygulama Promptu (`04-discover-and-breakdown/prompt.md`)
 
-**Amaç:** Onaylı sosyal Keşfet akışı, *"Parçaları Gör"* çekmecesi, *"Dolabımda Benzeri Var mı?"* eşleştirme algoritması, opsiyonel harici ürün linki ve Klasörler / Valiz Listeleri yönetimini geliştirmek.
+**Amaç:** Onaylı sosyal Keşfet akışı, *"Parçaları Gör"* çekmecesi, *"Dolabımda Benzeri Var mı?"* eşleştirme algoritması, `👎`/`⚠️` geri bildirimi, opsiyonel harici ürün linki ve `Beğendiklerim` galerisini geliştirmek.
 
 **Bağlam:** `docs/00-master-prompt.md`, `docs/01-core/*` ile bu klasördeki `core.md`, `roles.md`, `logic.md`, `screens.md`.
 
@@ -16,9 +16,9 @@
 `DiscoverProvider` içinde *"Dolabımda Benzeri Var mı?"* (`exact` / `similar` / `none`) eşleştirme algoritmasını, beğeni, şikayet ve karma koleksiyon yönetimini yaz.
 ```
 
-### P-4.3 – Keşfet, Klasörler/Valizler Ekranları ve Çekmeceler
+### P-4.3 – Keşfet, Beğendiklerim Galerisi ve Çekmeceler
 ```text
-`DiscoverScreen` (`PastelBackdrop`), `CollectionsScreen`, `OutfitBreakdownSheet`, `SaveToCollectionSheet` ve `test/wardrobe_match_test.dart` testlerini uygula.
+`DiscoverScreen` (`Beğendiklerim (N)` butonu, ortam filtreleri, `👎` / `⚠️` kart aksiyonları), `CollectionsScreen` (2 sütunlu `Beğendiklerim` galerisi + `Parçayı Ara`), `OutfitBreakdownSheet` ve `test/wardrobe_match_test.dart` testlerini uygula.
 ```
 
 ## Kabul Kriterleri

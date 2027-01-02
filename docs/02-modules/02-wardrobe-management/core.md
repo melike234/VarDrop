@@ -27,4 +27,4 @@ Bu modül, kullanıcının kişisel **Dijital Gardırobunu** (CRUD) yönetmesini
 
 - **`WardrobeRepository`** (`lib/repositories/wardrobe_repository.dart`): `wardrobe_items` CRUD ve `WriteBatch` ile atomik *"Bugün Giydim"* (`wearCount + 1`, `lastWornAt` + `wear_logs` ekleme).
 - **`CatalogRepository`** (`lib/repositories/catalog_repository.dart`): `categories`, `colors`, `occasions` okuma ve güvenli Türkçe varsayılan katalog desteği.
-- **`CloudinaryService`** (`lib/services/cloudinary_service.dart`): Unsigned Upload Preset ile `maxWidth: 1080`, `imageQuality: 80` fotoğraf yükleme (`api_secret` istemcide bulunmaz).
+- **`CloudinaryService`** (`lib/services/cloudinary_service.dart`): Unsigned Upload Preset ile `maxWidth: 720`, `imageQuality: 78` fotoğraf yükleme (`api_secret` istemcide bulunmaz; Cloudinary yapılandırılmamışsa `data:image/jpeg;base64,...` fallback destekler).
