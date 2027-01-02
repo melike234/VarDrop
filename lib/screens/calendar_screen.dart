@@ -12,6 +12,7 @@ import 'package:vardrop/providers/outfit_provider.dart';
 import 'package:vardrop/models/wardrobe_item_model.dart';
 import 'package:vardrop/providers/catalog_provider.dart';
 import 'package:vardrop/providers/wardrobe_provider.dart';
+import 'package:vardrop/screens/wardrobe_screen.dart';
 
 /// Ekran 9 — Haftalık şerit ve aylık kombin takvimi ekranı.
 /// Haftalık Hızlı Plan Şeridi + Açılır Aylık Kombin Takvimi + Valiz Kısayolu.
@@ -224,21 +225,36 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ? null
           : AppBar(
               centerTitle: false,
-              title: Row(
-                children: [
-                  Icon(weather.iconData, size: 19, color: AppColors.inkPrimary),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      '${weather.temperatureC.round()}°C · ${_selectedDate.day} ${_trMonths[_selectedDate.month - 1]}',
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+              title: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => showWeatherNoteSheet(context, weather),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 4,
                   ),
-                ],
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        weather.iconData,
+                        size: 19,
+                        color: AppColors.inkPrimary,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          '${weather.temperatureC.round()}°C · ${_selectedDate.day} ${_trMonths[_selectedDate.month - 1]}',
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
               actions: [
                 IconButton(
