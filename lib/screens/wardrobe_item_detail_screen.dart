@@ -204,7 +204,10 @@ class WardrobeItemDetailScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.background,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.borderHairline),
+                  border: Border.all(
+                    color: AppColors.borderHairline,
+                    width: 0.8,
+                  ),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Theme(
@@ -214,81 +217,84 @@ class WardrobeItemDetailScreen extends StatelessWidget {
                   child: ExpansionTile(
                     tilePadding: const EdgeInsets.symmetric(
                       horizontal: 16,
-                      vertical: 2,
+                      vertical: 0,
                     ),
-                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    iconColor: AppColors.inkPrimary,
+                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                    iconColor: AppColors.inkSecondary,
                     collapsedIconColor: AppColors.inkSecondary,
                     title: const Text(
                       'Parça Detayları',
                       style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.inkPrimary,
                       ),
                     ),
-                    subtitle: Text(
-                      '${color.name} · Son giyilme: $lastWornText',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.inkSecondary,
-                      ),
-                    ),
                     children: [
-                      const Divider(height: 1),
-                      const SizedBox(height: 12),
+                      const Divider(height: 1, thickness: 0.6),
                       _InfoRow(
-                        label: 'Kategori & Katman',
-                        value:
-                            '${category.name} · ${SlotTypes.labelOf(item.slotType)}',
+                        label: 'Kategori',
+                        value: category.name == SlotTypes.labelOf(item.slotType)
+                            ? category.name
+                            : '${category.name} · ${SlotTypes.labelOf(item.slotType)}',
                       ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 124,
-                            child: Text(
+                      const Divider(height: 1, thickness: 0.5),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
                               'Renk',
-                              style: Theme.of(context).textTheme.labelMedium,
-                            ),
-                          ),
-                          Container(
-                            width: 13,
-                            height: 13,
-                            decoration: BoxDecoration(
-                              color: color.colorValue,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.borderHairline,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: AppColors.inkSecondary,
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            color.name,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
-                          ),
-                        ],
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 11,
+                                  height: 11,
+                                  decoration: BoxDecoration(
+                                    color: color.colorValue,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: AppColors.borderHairline,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 7),
+                                Text(
+                                  color.name,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.inkPrimary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: 10),
+                      const Divider(height: 1, thickness: 0.5),
                       _InfoRow(
                         label: 'Mevsimler',
                         value: item.seasons.map(AppSeasons.labelOf).join(', '),
                       ),
-                      const SizedBox(height: 10),
+                      const Divider(height: 1, thickness: 0.5),
                       _InfoRow(
                         label: 'Gidilecek Yerler',
                         value: item.occasionIds
                             .map((id) => catalog.occasionById(id)?.name ?? id)
                             .join(', '),
                       ),
-                      const SizedBox(height: 10),
+                      const Divider(height: 1, thickness: 0.5),
                       _InfoRow(label: 'Son Giyilme', value: lastWornText),
                       if (item.notes?.isNotEmpty == true) ...[
-                        const SizedBox(height: 10),
+                        const Divider(height: 1, thickness: 0.5),
                         _InfoRow(label: 'Not', value: item.notes!),
                       ],
                     ],
@@ -404,22 +410,32 @@ class _InfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 124,
-          child: Text(label, style: Theme.of(context).textTheme.labelMedium),
-        ),
-        Expanded(
-          child: Text(
-            value,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 11),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12.5,
+              color: AppColors.inkSecondary,
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w400,
+                color: AppColors.inkPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
