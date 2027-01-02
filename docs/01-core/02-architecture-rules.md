@@ -4,18 +4,21 @@ Bu doküman, **VarDrop** Flutter uygulamasının klasör yapısını, katman sı
 
 ---
 
-## 1. Mimari Yaklaşım: Sade Feature-First Katmanlı Yapı
+## 1. Mimari Yaklaşım: Sade Katmanlı Yapı (Layer-First)
 
-VarDrop, gereksiz soyutlama (use-case/DTO kopyalama) oluşturmayan **sade, okunabilir ve modüler** bir Feature-First mimari kullanır.
+VarDrop, gereksiz soyutlama (use-case/DTO kopyalama) oluşturmayan **sade, okunabilir ve katmanlı (Layer-First)** bir Flutter mimarisi kullanır.
 
-Her özellik (`lib/features/<modul>/`) en fazla 4 net alt katmandan oluşur:
+Uygulama kodları (`lib/`) net sorumluluk sınırlarıyla 7 katmana ayrılır:
 
 | Katman | Klasör | Sorumluluk |
 |---|---|---|
-| **Model** | `models/` | Firestore dökümanlarını temsil eden immutable Dart sınıfları (`fromFirestore`, `toFirestore`, `copyWith`). |
-| **Veri / Servis** | `data/` | Cloud Firestore CRUD sorguları ve harici API çağrıları. `FirebaseFirestore` erişimi **yalnızca** bu katmanda yapılır. |
-| **Durum Yönetimi** | `providers/` | `ChangeNotifier` (Provider) sınıfları; `loading / error / data` durumlarını, filtreleri ve UI aksiyonlarını yönetir. |
-| **Arayüz** | `presentation/` | Ekranlar (`screens/`) ve modüle özel bileşenler (`widgets/`). İş mantığı veya doğrudan veritabanı çağrısı içermez. |
+| **Çekirdek** | `lib/core/` | Sabitler (`constants/`), tema (`theme/`), yönlendirme (`router/`) ve yardımcılar (`utils/`). |
+| **Model** | `lib/models/` | Firestore dökümanlarını temsil eden immutable Dart sınıfları (`fromFirestore`, `toFirestore`, `copyWith`). |
+| **Veri Deposu** | `lib/repositories/` | Cloud Firestore CRUD sorguları. `FirebaseFirestore` erişimi **yalnızca** bu katmanda yapılır. |
+| **Harici Servisler** | `lib/services/` | Cloudinary görsel yükleme (`cloudinary_service.dart`) ve GeoJS / Open-Meteo hava durumu (`weather_service.dart`). |
+| **Durum Yönetimi** | `lib/providers/` | `ChangeNotifier` (Provider) sınıfları; `loading / error / data` durumlarını, filtreleri ve iş kurallarını yönetir. |
+| **Ekranlar** | `lib/screens/` | 18 tam sayfa ekran; iş mantığı veya doğrudan veritabanı çağrısı içermez. |
+| **Bileşenler** | `lib/widgets/` | Ortak durum bileşenleri (`AppLoadingView`, `AppErrorView`, `AppEmptyView`, `AppBottomNav`, `RoleGuard`) ve sekme/alt çekmece widget'ları. |
 
 ---
 
@@ -24,41 +27,21 @@ Her özellik (`lib/features/<modul>/`) en fazla 4 net alt katmandan oluşur:
 ```text
 lib/
 ├── main.dart                         # Firebase başlatma ve MultiProvider kökü
-├── app.dart                          # MaterialApp.router, tema ve GoRouter bağlantısı
+├── app.dart                          # MaterialApp.router, tema, Locale('tr', 'TR') ve GoRouter bağlantısı
 ├── firebase_options.dart             # FlutterFire CLI tarafından üretilir
 │
 ├── core/
-│   ├── constants/
-│   │   ├── app_config.dart           # Cloudinary cloudName, uploadPreset, Open-Meteo URL
-│   │   ├── firestore_paths.dart      # 16 koleksiyon adının tek merkezi sabiti
-│   │   └── app_roles.dart            # user, stylist, moderator, admin sabitleri
-│   ├── theme/
-│   │   └── app_theme.dart            # Renk paleti, tipografi, Material 3 ThemeData
-│   ├── router/
-│   │   └── app_router.dart           # GoRouter tanımları ve rol bazlı redirect koruması
-│   ├── services/
-│   │   ├── cloudinary_service.dart   # Unsigned fotoğraf yükleme servisi
-│   │   └── weather_service.dart      # Open-Meteo anlık hava durumu servisi
-│   ├── utils/
-│   │   ├── validators.dart           # Form doğrulama yardımcıları
-│   │   └── error_mapper.dart         # Firebase / ağ hatalarını Türkçe mesajlara çevirir
-│   └── widgets/
-│       ├── app_loading_view.dart     # Standart yükleniyor görünümü
-│       ├── app_error_view.dart       # Hata + "Tekrar Dene" aksiyonlu görünüm
-│       ├── app_empty_view.dart       # Boş durum + CTA aksiyonlu görünüm
-│       ├── app_network_image.dart    # CachedNetworkImage + local asset + base64 sarmalayıcısı (#F0F0F0 shimmer)
-│       ├── pastel_backdrop.dart      # Saf beyaz (#FFFFFF) Minimalist Editoryal sayfa zemini
-│       ├── app_bottom_nav.dart   # 4 ikonlu (#111111 / #F2F2F2 hap) alt navigasyon çubuğu
-│       └── role_guard.dart           # Rol bazlı UI bileşen koruyucusu
+│   ├── constants/                    # app_config, app_roles, firestore_paths, turkey_cities (81 il)
+│   ├── router/                       # app_router.dart (GoRouter + rol bazlı redirect koruması)
+│   ├── theme/                        # app_theme.dart (Minimalist Editoryal palet & tipografi)
+│   └── utils/                        # validators.dart, error_mapper.dart
 │
-└── features/
-    ├── auth/                         # Modül 1: Giriş, Kayıt, Onboarding, Oturum
-    ├── wardrobe/                     # Modül 2: Gardırop CRUD, Filtre, Detay
-    ├── outfits/                      # Modül 3: Bugün Ne Giysem, Swipe Stüdyo, Takvim
-    ├── discover/                     # Modül 4: Keşfet, Parçaları Gör, Dolap Eşleştirme
-    ├── style_assistant/              # Modül 5: Renk Uyumu Motoru & Stil Talepleri
-    ├── moderation/                   # Modül 6: Stylist Stüdyosu & Moderatör Paneli
-    └── admin_analytics/              # Modül 7: Admin Paneli, Profil, Bildirim, İstatistikler
+├── models/                           # 11 veri modeli (UserModel, WardrobeItemModel, OutfitModel, StyleRequestModel vb.)
+├── repositories/                     # 8 Firestore deposu (Auth, Wardrobe, Catalog, Outfit, Discover, StyleRequest, Moderation, AdminAnalytics)
+├── providers/                        # 8 ChangeNotifier Provider (Auth, Wardrobe, Catalog, Outfit, Discover, StyleAssistant, Moderation, AdminAnalytics)
+├── services/                         # cloudinary_service.dart, weather_service.dart
+├── screens/                          # 18 uygulama ekranı (Giriş, Dolabım, Kombinler, Keşfet, Stil Asistanı, Stilist, Moderatör, Yönetici, Profil vb.)
+└── widgets/                          # 21 ortak ve ekrana özel bileşen (AppBottomNav, RoleGuard, filtre/kolaj/çekmece widget'ları)
 ```
 
 ---

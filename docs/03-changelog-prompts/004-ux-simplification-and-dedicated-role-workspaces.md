@@ -1,7 +1,7 @@
 # Changelog Prompt 004 — Uçtan Uca UX Sadeleştirmesi, Flat-Lay Kolajlar, Otomatik Konum/Hava, 81 İl Seçici ve Özel Rol Çalışma Alanları
 
 - **Tarih:** 2026-12-26
-- **Kapsam:** `lib/core/router/app_router.dart`, `lib/core/constants/turkey_cities.dart`, `lib/core/widgets/turkey_city_picker_sheet.dart`, `lib/core/services/weather_service.dart`, `lib/core/widgets/app_network_image.dart`, `lib/features/wardrobe/*`, `lib/features/outfits/*`, `lib/features/discover/*`, `lib/features/style_assistant/*`, `lib/features/moderation/*`, `lib/features/admin_analytics/*`, `assets/discover/*`, `tool/seed_discover_gallery.mjs`, `test/role_routing_and_cities_test.dart`
+- **Kapsam:** `lib/core/router/app_router.dart`, `lib/core/constants/turkey_cities.dart`, `lib/widgets/turkey_city_picker_sheet.dart`, `lib/services/weather_service.dart`, `lib/widgets/app_network_image.dart`, `lib/models/{catalog_models,wardrobe_item_model}.dart`, `lib/repositories/{catalog,wardrobe}_repository.dart`, `lib/providers/{catalog,wardrobe}_provider.dart`, `lib/screens/wardrobe*.dart`, `lib/widgets/wardrobe*.dart`, `lib/models/outfit*.dart`, `lib/repositories/outfit_repository.dart`, `lib/providers/outfit_provider.dart`, `lib/screens/{studio,calendar}_screen.dart`, `lib/widgets/{dress_me_tab,today_suggestion_tab,saved_outfits_tab,manual_outfit_picker_sheet,outfit_collage_preview}.dart`, `lib/models/discover_models.dart`, `lib/repositories/discover_repository.dart`, `lib/providers/discover_provider.dart`, `lib/screens/{discover,collections}_screen.dart`, `lib/widgets/{outfit_breakdown_sheet,save_to_collection_sheet}.dart`, `lib/models/style_request_model.dart`, `lib/repositories/style_request_repository.dart`, `lib/providers/style_assistant_provider.dart`, `lib/screens/style_assistant_screen.dart`, `lib/widgets/{color_harmony_tab,style_requests_tab}.dart`, `lib/models/{content_report_model,stylist_studio_catalog}.dart`, `lib/repositories/moderation_repository.dart`, `lib/providers/moderation_provider.dart`, `lib/screens/{stylist_studio,moderator_panel}_screen.dart`, `lib/widgets/create_lookbook_sheet.dart`, `lib/models/{analytics_summary,notification_model}.dart`, `lib/repositories/admin_analytics_repository.dart`, `lib/providers/admin_analytics_provider.dart`, `lib/screens/{analytics,profile_notifications,admin_panel}_screen.dart`, `assets/discover/*`, `tool/seed_discover_gallery.mjs`, `test/role_routing_and_cities_test.dart`
 
 > **Tekrarlanabilirlik Notu (Çoklu-AI Doğrulama Standardı):** Bu dokümandaki her prompt, `00-master-prompt.md` + `01-core/*` + `02-modules/*` + `003-minimalist-editorial-and-studio-assets.md` üzerine uygulandığında başka bir yapay zekâ modelinin bire bir aynı ekran düzenini, sekme hiyerarşisini ve rol akışlarını üretmesi için kesin ve yoruma kapalı yazılmıştır.
 
@@ -14,10 +14,10 @@
 1. lib/core/constants/turkey_cities.dart içinde Türkiye'nin 81 ilini (Adana -> Zonguldak) alfabetik
    ve gerçek enlem/boylam koordinatlarıyla tanımla (Malatya dahil) ve Türkçe karakter toleranslı
    normalizeForSearch() yardımcı fonksiyonunu ekle.
-2. lib/core/widgets/turkey_city_picker_sheet.dart altında aramalı şehir seçici Bottom Sheet
+2. lib/widgets/turkey_city_picker_sheet.dart altında aramalı şehir seçici Bottom Sheet
    (useRootNavigator: true) oluştur; hem OnboardingScreen hem ProfileNotificationsScreen >
    Profili Düzenle içinde Dropdown yerine bu aramalı seçiciyi kullan.
-3. lib/core/services/weather_service.dart içine GeoJS (https://get.geojs.io/v1/ip/geo.json, UTF-8)
+3. lib/services/weather_service.dart içine GeoJS (https://get.geojs.io/v1/ip/geo.json, UTF-8)
    ile otomatik şehir/koordinat algılayan detectCurrentLocation() ve fetchAutoWeather() ekle;
    OutfitProvider.refreshWeather() varsayılan olarak konumu otomatik algılayıp Open-Meteo'dan
    canlı sıcaklık çeksin (ağ yoksa profildeki yedek şehre düşsün).

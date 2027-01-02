@@ -1,8 +1,8 @@
 // AC-5.2 (5. Modül: Stil Asistanı · 2. Kabul Kriteri · P-5.1) — Renk uyumu çipleri ve farklı katman eşleştirme birim testleri.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vardrop/features/style_assistant/providers/style_assistant_provider.dart';
-import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
-import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
+import 'package:vardrop/providers/style_assistant_provider.dart';
+import 'package:vardrop/models/catalog_models.dart';
+import 'package:vardrop/models/wardrobe_item_model.dart';
 
 void main() {
   group('StyleAssistantProvider Color Harmony Engine', () {

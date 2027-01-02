@@ -31,4 +31,4 @@
 - Uygulama içi e-ticaret sepeti veya ödeme altyapısı (yalnızca harici `url_launcher` linki).
 
 ## Çıktılar
-`lib/features/discover/*`, `test/wardrobe_match_test.dart`
+`lib/models/discover_models.dart`, `lib/repositories/discover_repository.dart`, `lib/providers/discover_provider.dart`, `lib/screens/{discover,collections}_screen.dart`, `lib/widgets/{outfit_breakdown_sheet,save_to_collection_sheet}.dart`, `test/wardrobe_match_test.dart`

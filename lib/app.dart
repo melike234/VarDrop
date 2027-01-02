@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/router/app_router.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
-import 'package:vardrop/features/auth/providers/auth_provider.dart';
+import 'package:vardrop/providers/auth_provider.dart';
 
 /// VarDrop kök widget'ı: MaterialApp.router + Pastel Rose & Creme teması + Türkçe locale + GoRouter.
 class VarDropApp extends StatefulWidget {

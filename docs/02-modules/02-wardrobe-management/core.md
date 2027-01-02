@@ -16,15 +16,15 @@ Bu modül, kullanıcının kişisel **Dijital Gardırobunu** (CRUD) yönetmesini
 
 ## 3. Dart Veri Modelleri
 
-- **`WardrobeItemModel`** (`lib/features/wardrobe/models/wardrobe_item_model.dart`):
+- **`WardrobeItemModel`** (`lib/models/wardrobe_item_model.dart`):
   - `fromFirestore`, `fromMap`, `toFirestore`, `copyWith`
   - `double? get costPerWear`: Fiyat girilmiş ve `wearCount > 0` ise `price! / wearCount` döndürür.
-- **`CategoryModel`, `ColorModel`, `OccasionModel`** (`lib/features/wardrobe/models/catalog_models.dart`).
+- **`CategoryModel`, `ColorModel`, `OccasionModel`** (`lib/models/catalog_models.dart`).
 
 ---
 
 ## 4. Veri Katmanı ve Harici Servisler
 
-- **`WardrobeRepository`** (`lib/features/wardrobe/data/wardrobe_repository.dart`): `wardrobe_items` CRUD ve `WriteBatch` ile atomik *"Bugün Giydim"* (`wearCount + 1`, `lastWornAt` + `wear_logs` ekleme).
-- **`CatalogRepository`** (`lib/features/wardrobe/data/catalog_repository.dart`): `categories`, `colors`, `occasions` okuma ve güvenli Türkçe varsayılan katalog desteği.
-- **`CloudinaryService`** (`lib/core/services/cloudinary_service.dart`): Unsigned Upload Preset ile `maxWidth: 1080`, `imageQuality: 80` fotoğraf yükleme (`api_secret` istemcide bulunmaz).
+- **`WardrobeRepository`** (`lib/repositories/wardrobe_repository.dart`): `wardrobe_items` CRUD ve `WriteBatch` ile atomik *"Bugün Giydim"* (`wearCount + 1`, `lastWornAt` + `wear_logs` ekleme).
+- **`CatalogRepository`** (`lib/repositories/catalog_repository.dart`): `categories`, `colors`, `occasions` okuma ve güvenli Türkçe varsayılan katalog desteği.
+- **`CloudinaryService`** (`lib/services/cloudinary_service.dart`): Unsigned Upload Preset ile `maxWidth: 1080`, `imageQuality: 80` fotoğraf yükleme (`api_secret` istemcide bulunmaz).

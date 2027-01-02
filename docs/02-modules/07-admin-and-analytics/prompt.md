@@ -31,4 +31,4 @@
 - PDF/Excel rapor dışa aktarma.
 
 ## Çıktılar
-`lib/features/admin_analytics/*`, `test/analytics_summary_test.dart`
+`lib/models/{analytics_summary,notification_model}.dart`, `lib/repositories/admin_analytics_repository.dart`, `lib/providers/admin_analytics_provider.dart`, `lib/screens/{analytics,profile_notifications,admin_panel}_screen.dart`, `test/analytics_summary_test.dart`

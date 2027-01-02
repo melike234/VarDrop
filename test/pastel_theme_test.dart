@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
-import 'package:vardrop/core/widgets/pastel_backdrop.dart';
-import 'package:vardrop/core/widgets/app_bottom_nav.dart';
+import 'package:vardrop/widgets/pastel_backdrop.dart';
+import 'package:vardrop/widgets/app_bottom_nav.dart';
 
 void main() {
   group('Minimalist Editorial Design System (AC-0.1 / AC-0.5)', () {

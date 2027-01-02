@@ -20,6 +20,6 @@ Bu modül, kullanıcının dolabındaki aktif parçalardan **3 temel akışla** 
 
 ## 3. Dart Veri Modelleri
 
-- **`WeatherSnapshot`** (`lib/core/services/weather_service.dart`): `temperatureC`, `weatherCode`, `conditionLabel`, `recommendedSeason`, `needsOuterwear`, `isFallback`.
-- **`OutfitModel`** (`lib/features/outfits/models/outfit_model.dart`): `fromFirestore`, `fromMap`, `toCreateFirestoreMap`, `copyWith`.
-- **`OutfitScheduleModel`** (`lib/features/outfits/models/outfit_schedule_model.dart`): `fromFirestore`, `fromMap`, `toCreateFirestoreMap`, `copyWith`.
+- **`WeatherSnapshot`** (`lib/services/weather_service.dart`): `temperatureC`, `weatherCode`, `conditionLabel`, `recommendedSeason`, `needsOuterwear`, `isFallback`.
+- **`OutfitModel`** (`lib/models/outfit_model.dart`): `fromFirestore`, `fromMap`, `toCreateFirestoreMap`, `copyWith`.
+- **`OutfitScheduleModel`** (`lib/models/outfit_schedule_model.dart`): `fromFirestore`, `fromMap`, `toCreateFirestoreMap`, `copyWith`.

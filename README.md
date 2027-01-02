@@ -55,7 +55,7 @@ vardrop/
 │   ├── 02-modules/                   # 7 modül × 5 hiyerarşik prompt (core, roles, logic, screens, prompt)
 │   └── 03-changelog-prompts/         # Geliştirme sürecindeki revizyon prompt kayıtları (001–004)
 ├── assets/                           # 97 yerel görsel (branding/, wardrobe/ 62, discover/ 34)
-├── lib/                              # 79 Dart dosyası: core/ (18) + features/ (58) + kök (3)
+├── lib/                              # 79 Dart dosyası: core/, models/, repositories/, providers/, services/, screens/, widgets/
 ├── test/                             # 11 otomatik test dosyası (31/31 test geçti)
 ├── tool/                             # Canlı Firestore seed scriptleri (2 dosya)
 ├── firestore.rules                   # Backend (Firestore) 16 koleksiyon rol bazlı güvenlik kuralları

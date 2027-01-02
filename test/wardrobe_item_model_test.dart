@@ -1,8 +1,8 @@
 // AC-2.2 (2. Modül: Dolabım · 2. Kabul Kriteri · P-2.1 / P-2.4) — WardrobeItemModel (CPW) ve çoklu filtreleme birim testleri.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
-import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
-import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
+import 'package:vardrop/models/catalog_models.dart';
+import 'package:vardrop/models/wardrobe_item_model.dart';
+import 'package:vardrop/providers/wardrobe_provider.dart';
 
 void main() {
   group('WardrobeItemModel (CPW & Archive)', () {

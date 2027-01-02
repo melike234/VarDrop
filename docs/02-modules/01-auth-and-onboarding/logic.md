@@ -1,6 +1,6 @@
 # Modül 1 — İş Mantığı, Validasyon ve Hata Yönetimi (`01-auth-and-onboarding/logic.md`)
 
-## 1. `AuthProvider` Durum Yönetimi (`lib/features/auth/providers/auth_provider.dart`)
+## 1. `AuthProvider` Durum Yönetimi (`lib/providers/auth_provider.dart`)
 
 `AuthProvider` uygulama kökünde (`MultiProvider`) yaşar ve `GoRouter.refreshListenable` olarak bağlanır:
 

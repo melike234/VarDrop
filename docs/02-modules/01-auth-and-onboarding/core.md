@@ -13,7 +13,7 @@ Bu modül, **VarDrop** uygulamasının kimlik doğrulama (kayıt, giriş, çık�
 
 ---
 
-## 3. Dart Veri Modeli (`lib/features/auth/models/user_model.dart`)
+## 3. Dart Veri Modeli (`lib/models/user_model.dart`)
 
 ```dart
 class UserModel {
@@ -39,7 +39,7 @@ class UserModel {
 
 ---
 
-## 4. Veri Katmanı Kontratı (`lib/features/auth/data/auth_repository.dart`)
+## 4. Veri Katmanı Kontratı (`lib/repositories/auth_repository.dart`)
 
 | Metot | Sorumluluk |
 |---|---|

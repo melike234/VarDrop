@@ -15,6 +15,6 @@ Bu modül iki temel özelliği sade, hızlı ve tamamen ücretsiz/deterministik 
 
 ---
 
-## 3. Dart Veri Modeli (`lib/features/style_assistant/models/style_request_model.dart`)
+## 3. Dart Veri Modeli (`lib/models/style_request_model.dart`)
 
 - `StyleRequestModel` (`fromFirestore`, `toCreateFirestoreMap`, `isAnswered`).

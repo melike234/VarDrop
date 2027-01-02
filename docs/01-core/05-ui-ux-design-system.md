@@ -55,7 +55,7 @@ Kıyafet fotoğraflarının tamamen ön plana çıkması için arayüz **saf bey
 
 ## 4. Zorunlu Durum Yönetimi (Loading / Error / Empty / Feedback)
 
-Her veri çeken ekran aşağıdaki 3 ortak widget'ı (`lib/core/widgets/`) kullanmak zorundadır:
+Her veri çeken ekran aşağıdaki 3 ortak widget'ı (`lib/widgets/`) kullanmak zorundadır:
 
 1. **Yükleniyor (`AppLoadingView`):** Veri Firestore veya Open-Meteo'dan gelirken ortalanmış yükleme göstergesi ve kısa Türkçe metin (*"Dolabın yükleniyor..."*). Boş ekran gösterilmez.
 2. **Hata (`AppErrorView`):** Bağlantı veya yetki hatasında anlaşılır Türkçe açıklama + **"Tekrar Dene"** butonu.

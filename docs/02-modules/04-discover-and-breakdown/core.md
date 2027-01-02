@@ -17,7 +17,7 @@ Bu modül, kullanıcının editoryal sosyal akış düzeninde onaylı kombinleri
 
 ---
 
-## 3. Dart Veri Modelleri (`lib/features/discover/models/`)
+## 3. Dart Veri Modelleri (`lib/models/discover_models.dart`)
 
 - `DiscoverPostModel` & `DiscoverPostItemModel`
 - `PostLikeModel`

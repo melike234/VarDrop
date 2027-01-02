@@ -1,8 +1,8 @@
 // AC-7.2 (7. Modül: Analitik · 2. Kabul Kriteri · P-7.1) — Gardırop istatistik özeti (kullanım oranı, toplam değer, CPW) birim testleri.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vardrop/features/admin_analytics/models/analytics_summary.dart';
-import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
-import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
+import 'package:vardrop/models/analytics_summary.dart';
+import 'package:vardrop/models/catalog_models.dart';
+import 'package:vardrop/models/wardrobe_item_model.dart';
 
 void main() {
   group('WardrobeAnalyticsSummary', () {

@@ -33,4 +33,4 @@
 - Serbest sürükle-döndür/büyüt kolaj canvas editörü.
 
 ## Çıktılar
-`lib/core/services/weather_service.dart`, `lib/features/outfits/*`, `test/outfit_suggestion_test.dart`
+`lib/services/weather_service.dart`, `lib/models/outfit*.dart`, `lib/repositories/outfit_repository.dart`, `lib/providers/outfit_provider.dart`, `lib/screens/{studio,calendar}_screen.dart`, `lib/widgets/{dress_me_tab,today_suggestion_tab,saved_outfits_tab,manual_outfit_picker_sheet,outfit_collage_preview}.dart`, `test/outfit_suggestion_test.dart`

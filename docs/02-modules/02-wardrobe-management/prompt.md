@@ -32,4 +32,4 @@
 - Yapay zekâ tabanlı otomatik arka plan silme (AI Cutout).
 
 ## Çıktılar
-`lib/core/services/cloudinary_service.dart`, `lib/core/widgets/app_network_image.dart`, `lib/features/wardrobe/*`, `test/wardrobe_item_model_test.dart`
+`lib/services/cloudinary_service.dart`, `lib/widgets/app_network_image.dart`, `lib/models/{catalog_models,wardrobe_item_model}.dart`, `lib/repositories/{catalog,wardrobe}_repository.dart`, `lib/providers/{catalog,wardrobe}_provider.dart`, `lib/screens/wardrobe*.dart`, `lib/widgets/wardrobe*.dart`, `test/wardrobe_item_model_test.dart`

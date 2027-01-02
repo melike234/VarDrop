@@ -1,9 +1,9 @@
 // AC-3.2 (3. Modül: Kombinler · 2. Kabul Kriteri · P-3.2) — Hava durumu tabanlı kombin öneri motoru birim testleri.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vardrop/core/services/weather_service.dart';
-import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
-import 'package:vardrop/features/wardrobe/models/catalog_models.dart';
-import 'package:vardrop/features/wardrobe/models/wardrobe_item_model.dart';
+import 'package:vardrop/services/weather_service.dart';
+import 'package:vardrop/providers/outfit_provider.dart';
+import 'package:vardrop/models/catalog_models.dart';
+import 'package:vardrop/models/wardrobe_item_model.dart';
 
 void main() {
   group('WeatherSnapshot & OutfitProvider.generateSuggestions', () {

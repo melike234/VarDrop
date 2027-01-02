@@ -26,4 +26,4 @@
 - Çok mesajlı canlı sohbet (chat) oturumu.
 
 ## Çıktılar
-`lib/features/style_assistant/*`, `test/color_harmony_test.dart`
+`lib/models/style_request_model.dart`, `lib/repositories/style_request_repository.dart`, `lib/providers/style_assistant_provider.dart`, `lib/screens/style_assistant_screen.dart`, `lib/widgets/{color_harmony_tab,style_requests_tab}.dart`, `test/color_harmony_test.dart`

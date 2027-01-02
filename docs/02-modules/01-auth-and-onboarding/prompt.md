@@ -33,4 +33,4 @@
 - Sosyal medya OAuth (Google/Apple ile giriş) ve SMS doğrulama.
 
 ## Çıktılar
-`firestore.rules`, `firestore.indexes.json`, `lib/main.dart`, `lib/app.dart`, `lib/core/constants/*`, `lib/core/theme/app_theme.dart`, `lib/core/utils/*`, `lib/core/widgets/*`, `lib/core/router/app_router.dart`, `lib/features/auth/*`, `test/user_model_test.dart`, `test/validators_test.dart`, `test/widget_test.dart`
+`firestore.rules`, `firestore.indexes.json`, `lib/main.dart`, `lib/app.dart`, `lib/core/constants/*`, `lib/core/theme/app_theme.dart`, `lib/core/utils/*`, `lib/widgets/*`, `lib/core/router/app_router.dart`, `lib/models/user_model.dart`, `lib/repositories/auth_repository.dart`, `lib/providers/auth_provider.dart`, `lib/screens/{splash,login,register,onboarding,account_disabled}_screen.dart`, `test/user_model_test.dart`, `test/validators_test.dart`, `test/widget_test.dart`

@@ -1,7 +1,7 @@
 # Changelog Prompt 003 — Minimalist Editoryal Tasarım, 62 Yerel Stüdyo Görseli, Türkçe Yerelleştirme ve Başlatma Düzeltmeleri
 
 - **Tarih:** 2026-12-25
-- **Kapsam:** `docs/01-core/05-ui-ux-design-system.md`, `docs/README.md`, `DeveloperDocs.md`, `pubspec.yaml`, `assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/core/widgets/*`, `lib/features/auth/presentation/screens/login_screen.dart`, `lib/features/wardrobe/presentation/*`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`
+- **Kapsam:** `docs/01-core/05-ui-ux-design-system.md`, `docs/README.md`, `DeveloperDocs.md`, `pubspec.yaml`, `assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/widgets/*`, `lib/screens/login_screen.dart`, `lib/screens/wardrobe*.dart`, `lib/widgets/wardrobe*.dart`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`
 
 ## Promptlar
 
@@ -37,4 +37,4 @@ AppColors ve AppTheme tanımlarını Minimalist Editoryal diline geçir:
 - [x] **AC-0.8** `flutter analyze` sıfır uyarı, `flutter test` **25/25** geçer.
 
 ## Çıktılar
-`assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `pubspec.yaml`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/core/widgets/app_network_image.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/app_bottom_nav.dart`, `lib/features/auth/presentation/screens/login_screen.dart`, `lib/features/wardrobe/presentation/screens/wardrobe_screen.dart`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`
+`assets/wardrobe/women/*`, `assets/wardrobe/men/*`, `pubspec.yaml`, `lib/app.dart`, `lib/main.dart`, `lib/core/theme/app_theme.dart`, `lib/core/utils/error_mapper.dart`, `lib/widgets/app_network_image.dart`, `lib/widgets/pastel_backdrop.dart`, `lib/widgets/app_empty_view.dart`, `lib/widgets/app_bottom_nav.dart`, `lib/screens/login_screen.dart`, `lib/screens/wardrobe_screen.dart`, `tool/seed_demo_data.mjs`, `test/pastel_theme_test.dart`

@@ -26,4 +26,4 @@
 - Otomatik yapay zekâ içerik moderasyonu (NSFW tarama).
 
 ## Çıktılar
-`lib/features/moderation/*`, `test/moderation_rules_contract_test.dart`
+`lib/models/{content_report_model,stylist_studio_catalog}.dart`, `lib/repositories/moderation_repository.dart`, `lib/providers/moderation_provider.dart`, `lib/screens/{stylist_studio,moderator_panel}_screen.dart`, `lib/widgets/create_lookbook_sheet.dart`, `test/moderation_rules_contract_test.dart`

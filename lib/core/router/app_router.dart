@@ -2,26 +2,26 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
-import 'package:vardrop/core/widgets/app_bottom_nav.dart';
-import 'package:vardrop/features/admin_analytics/presentation/screens/admin_panel_screen.dart';
-import 'package:vardrop/features/admin_analytics/presentation/screens/analytics_screen.dart';
-import 'package:vardrop/features/admin_analytics/presentation/screens/profile_notifications_screen.dart';
-import 'package:vardrop/features/auth/presentation/screens/account_disabled_screen.dart';
-import 'package:vardrop/features/auth/presentation/screens/login_screen.dart';
-import 'package:vardrop/features/auth/presentation/screens/onboarding_screen.dart';
-import 'package:vardrop/features/auth/presentation/screens/register_screen.dart';
-import 'package:vardrop/features/auth/presentation/screens/splash_screen.dart';
-import 'package:vardrop/features/auth/providers/auth_provider.dart';
-import 'package:vardrop/features/discover/presentation/screens/collections_screen.dart';
-import 'package:vardrop/features/discover/presentation/screens/discover_screen.dart';
-import 'package:vardrop/features/moderation/presentation/screens/moderator_panel_screen.dart';
-import 'package:vardrop/features/moderation/presentation/screens/stylist_studio_screen.dart';
-import 'package:vardrop/features/outfits/presentation/screens/calendar_screen.dart';
-import 'package:vardrop/features/outfits/presentation/screens/studio_screen.dart';
-import 'package:vardrop/features/style_assistant/presentation/screens/style_assistant_screen.dart';
-import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_detail_screen.dart';
-import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_item_form_screen.dart';
-import 'package:vardrop/features/wardrobe/presentation/screens/wardrobe_screen.dart';
+import 'package:vardrop/widgets/app_bottom_nav.dart';
+import 'package:vardrop/screens/admin_panel_screen.dart';
+import 'package:vardrop/screens/analytics_screen.dart';
+import 'package:vardrop/screens/profile_notifications_screen.dart';
+import 'package:vardrop/screens/account_disabled_screen.dart';
+import 'package:vardrop/screens/login_screen.dart';
+import 'package:vardrop/screens/onboarding_screen.dart';
+import 'package:vardrop/screens/register_screen.dart';
+import 'package:vardrop/screens/splash_screen.dart';
+import 'package:vardrop/providers/auth_provider.dart';
+import 'package:vardrop/screens/collections_screen.dart';
+import 'package:vardrop/screens/discover_screen.dart';
+import 'package:vardrop/screens/moderator_panel_screen.dart';
+import 'package:vardrop/screens/stylist_studio_screen.dart';
+import 'package:vardrop/screens/calendar_screen.dart';
+import 'package:vardrop/screens/studio_screen.dart';
+import 'package:vardrop/screens/style_assistant_screen.dart';
+import 'package:vardrop/screens/wardrobe_item_detail_screen.dart';
+import 'package:vardrop/screens/wardrobe_item_form_screen.dart';
+import 'package:vardrop/screens/wardrobe_screen.dart';
 
 /// Merkezi GoRouter yapılandırması (18 fonksiyonel ekran + 4 sade alt sekme + 4 rol koruması).
 class AppRouter {

@@ -4,14 +4,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/app.dart';
-import 'package:vardrop/features/admin_analytics/providers/admin_analytics_provider.dart';
-import 'package:vardrop/features/auth/providers/auth_provider.dart';
-import 'package:vardrop/features/discover/providers/discover_provider.dart';
-import 'package:vardrop/features/moderation/providers/moderation_provider.dart';
-import 'package:vardrop/features/outfits/providers/outfit_provider.dart';
-import 'package:vardrop/features/style_assistant/providers/style_assistant_provider.dart';
-import 'package:vardrop/features/wardrobe/providers/catalog_provider.dart';
-import 'package:vardrop/features/wardrobe/providers/wardrobe_provider.dart';
+import 'package:vardrop/providers/admin_analytics_provider.dart';
+import 'package:vardrop/providers/auth_provider.dart';
+import 'package:vardrop/providers/discover_provider.dart';
+import 'package:vardrop/providers/moderation_provider.dart';
+import 'package:vardrop/providers/outfit_provider.dart';
+import 'package:vardrop/providers/style_assistant_provider.dart';
+import 'package:vardrop/providers/catalog_provider.dart';
+import 'package:vardrop/providers/wardrobe_provider.dart';
 
 void main() {
   setUpAll(() {

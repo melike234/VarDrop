@@ -3,7 +3,7 @@
 > **[TARİHSEL REVİZYON / SUPERSEDED]:** Bu dosya ara tasarım aşamasını belgeler. Renk paleti ve sade beyaz zemin `003-minimalist-editorial-and-studio-assets.md`, güncel ekran akışları ise `004-ux-simplification-and-dedicated-role-workspaces.md` ile güncellenmiştir.
 
 - **Tarih:** 2026-12-25
-- **Kapsam:** `docs/00-master-prompt.md`, `docs/README.md`, `docs/01-core/02-architecture-rules.md`, `docs/01-core/05-ui-ux-design-system.md`, `docs/02-modules/*/prompt.md`, `lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/app_bottom_nav.dart`, `DeveloperDocs.md`
+- **Kapsam:** `docs/00-master-prompt.md`, `docs/README.md`, `docs/01-core/02-architecture-rules.md`, `docs/01-core/05-ui-ux-design-system.md`, `docs/02-modules/*/prompt.md`, `lib/core/theme/app_theme.dart`, `lib/widgets/pastel_backdrop.dart`, `lib/widgets/app_empty_view.dart`, `lib/widgets/app_bottom_nav.dart`, `DeveloperDocs.md`
 
 ## Promptlar
 
@@ -22,7 +22,7 @@ editoryal tasarım diline geçir:
 
 ### P-0.2 – Zarif Pastel Arka Plan Deseni (`PastelBackdrop`) ve Boş Durum Derinliği
 ```text
-lib/core/widgets/pastel_backdrop.dart dosyasında RepaintBoundary + CustomPaint kullanan
+lib/widgets/pastel_backdrop.dart dosyasında RepaintBoundary + CustomPaint kullanan
 PastelBackdrop bileşenini oluştur:
 - İnci krem -> pudra gül -> şampanya geçişli zemin
 - Köşelerde yumuşak pastel suluboya haleleri (#F7CBD6, #F6E2D6, #E9DEF4, #F9D5DF)
@@ -41,4 +41,4 @@ AppEmptyView ikonuna yumuşak pastel halka ve CTA butonuna hafif gül gölgesi e
 - Koyu tema (Dark Mode) varyantı ve animasyonlu arka plan parçacıkları.
 
 ## Çıktılar
-`lib/core/theme/app_theme.dart`, `lib/core/widgets/pastel_backdrop.dart`, `lib/core/widgets/app_empty_view.dart`, `lib/core/widgets/app_bottom_nav.dart`, `lib/core/widgets/app_network_image.dart`, `lib/features/wardrobe/presentation/screens/wardrobe_screen.dart`, `lib/features/outfits/presentation/screens/studio_screen.dart`, `lib/features/discover/presentation/screens/discover_screen.dart`, `lib/features/admin_analytics/presentation/screens/profile_notifications_screen.dart`, `lib/features/auth/presentation/screens/login_screen.dart`
+`lib/core/theme/app_theme.dart`, `lib/widgets/pastel_backdrop.dart`, `lib/widgets/app_empty_view.dart`, `lib/widgets/app_bottom_nav.dart`, `lib/widgets/app_network_image.dart`, `lib/screens/wardrobe_screen.dart`, `lib/screens/studio_screen.dart`, `lib/screens/discover_screen.dart`, `lib/screens/profile_notifications_screen.dart`, `lib/screens/login_screen.dart`
