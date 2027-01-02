@@ -317,6 +317,161 @@ class _AdminPanelScreenState extends State<AdminPanelScreen>
     }
   }
 
+  Future<void> _showStyleRequestsSheet(
+    BuildContext context,
+    AdminAnalyticsProvider adminProv,
+  ) async {
+    final requests = adminProv.allStyleRequests;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.background,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.72,
+        minChildSize: 0.45,
+        maxChildSize: 0.92,
+        builder: (ctx, scrollCtrl) => Column(
+          children: [
+            const SizedBox(height: 10),
+            Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.borderHairline,
+                borderRadius: BorderRadius.circular(999),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Stil Soruları (${requests.length})',
+                    style: AppTheme.displaySerif(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    icon: const Icon(Icons.close_rounded, size: 20),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: requests.isEmpty
+                  ? const Center(
+                      child: Text('Henüz stil sorusu bulunmuyor.'),
+                    )
+                  : ListView.separated(
+                      controller: scrollCtrl,
+                      padding: const EdgeInsets.all(16),
+                      itemCount: requests.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (ctx, i) {
+                        final req = requests[i];
+                        final isAnswered = req.isAnswered;
+                        return Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppColors.background,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppColors.borderHairline,
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      req.userName,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 13.5,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isAnswered
+                                          ? AppColors.successSoft
+                                          : AppColors.surfaceTile,
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      isAnswered
+                                          ? 'Yanıtlandı'
+                                          : 'Yanıt Bekliyor',
+                                      style: TextStyle(
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: isAnswered
+                                            ? AppColors.success
+                                            : AppColors.inkSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                req.question,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  height: 1.4,
+                                  color: AppColors.inkPrimary,
+                                ),
+                              ),
+                              if (isAnswered &&
+                                  (req.answer?.isNotEmpty ?? false)) ...[
+                                const SizedBox(height: 8),
+                                Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.surfaceTile,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    '${req.stylistName ?? 'Stilist'}: ${req.answer!}',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.inkSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<void> _showDiscoverPostsSheet(BuildContext context) async {
     final discover = context.read<DiscoverProvider>();
     if (discover.posts.isEmpty) {
@@ -637,7 +792,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen>
                               label: 'Stil Sorusu',
                               value: '${stats.styleRequestCount}',
                               onTap: () =>
-                                  _openExternalPanel('/stylist', adminProv),
+                                  _showStyleRequestsSheet(context, adminProv),
                             ),
                             _StatCard(
                               icon: Icons.report_problem_outlined,

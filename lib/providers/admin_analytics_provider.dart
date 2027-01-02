@@ -4,6 +4,7 @@ import 'package:vardrop/core/utils/error_mapper.dart';
 import 'package:vardrop/repositories/admin_analytics_repository.dart';
 import 'package:vardrop/models/analytics_summary.dart';
 import 'package:vardrop/models/notification_model.dart';
+import 'package:vardrop/models/style_request_model.dart';
 import 'package:vardrop/models/user_model.dart';
 
 /// Bildirim Merkezi ve Admin Paneli durum yöneticisi.
@@ -25,6 +26,7 @@ class AdminAnalyticsProvider extends ChangeNotifier {
 
   List<NotificationModel> _notifications = const [];
   List<UserModel> _allUsers = const [];
+  List<StyleRequestModel> _allStyleRequests = const [];
   AdminSystemStats _systemStats = const AdminSystemStats();
 
   bool get isLoading => _isLoading;
@@ -33,6 +35,7 @@ class AdminAnalyticsProvider extends ChangeNotifier {
   List<NotificationModel> get notifications => _notifications;
   int get unreadCount => _notifications.where((n) => !n.isRead).length;
   List<UserModel> get allUsers => _allUsers;
+  List<StyleRequestModel> get allStyleRequests => _allStyleRequests;
   AdminSystemStats get systemStats => _systemStats;
 
   void syncUser(String? userId) {
@@ -104,9 +107,11 @@ class AdminAnalyticsProvider extends ChangeNotifier {
       final results = await Future.wait([
         _repository.fetchAllUsers(),
         _repository.fetchSystemStats(),
+        _repository.fetchAllStyleRequests(),
       ]);
       _allUsers = results[0] as List<UserModel>;
       _systemStats = results[1] as AdminSystemStats;
+      _allStyleRequests = results[2] as List<StyleRequestModel>;
     } catch (e) {
       _errorMessage = ErrorMapper.toTurkishMessage(e);
     } finally {

@@ -4,6 +4,7 @@ import 'package:vardrop/core/constants/app_roles.dart';
 import 'package:vardrop/core/constants/firestore_paths.dart';
 import 'package:vardrop/models/analytics_summary.dart';
 import 'package:vardrop/models/notification_model.dart';
+import 'package:vardrop/models/style_request_model.dart';
 import 'package:vardrop/models/user_model.dart';
 import 'package:vardrop/models/catalog_models.dart';
 
@@ -52,6 +53,18 @@ class AdminAnalyticsRepository {
     final users = snap.docs.map(UserModel.fromFirestore).toList()
       ..sort((a, b) => a.displayName.compareTo(b.displayName));
     return users;
+  }
+
+  Future<List<StyleRequestModel>> fetchAllStyleRequests() async {
+    final snap =
+        await _firestore.collection(FirestorePaths.styleRequests).get();
+    final list = snap.docs.map(StyleRequestModel.fromFirestore).toList()
+      ..sort((a, b) {
+        final aDate = a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        final bDate = b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        return bDate.compareTo(aDate);
+      });
+    return list;
   }
 
   Future<void> updateUserRole({
