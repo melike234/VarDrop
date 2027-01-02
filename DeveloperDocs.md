@@ -152,7 +152,7 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ### 3. Modül 2 — İnteraktif Dijital Gardırop CRUD ve Dolabım Ekranı (Faz 3)
 - **Dosyalar:** **[`WardrobeItemModel`](lib/models/wardrobe_item_model.dart#L6)**, **[`DefaultCatalogs`](lib/models/catalog_models.dart#L204)**, **[`CloudinaryService`](lib/services/cloudinary_service.dart#L19)**, **[`WardrobeRepository`](lib/repositories/wardrobe_repository.dart#L7)**, **[`WardrobeProvider`](lib/providers/wardrobe_provider.dart#L7)**, **[`WardrobeScreen`](lib/screens/wardrobe_screen.dart#L16)**, **[`WardrobeItemFormScreen`](lib/screens/wardrobe_item_form_screen.dart#L16)**, **[`WardrobeItemDetailScreen`](lib/screens/wardrobe_item_detail_screen.dart#L14)**
-- **Davranış:** Minimalist tek satır üst bar (`VARDROP`, canlı hava durumu, `İstatistiklerim` / `Stil` / `Takvim`), arama ve çoklu filtreleme (kategori/mevsim/ortam/favori), katlanabilir `Arşivlenenler (N)` satırı, 3/2 sütunlu `#F4F4F4` kıyafet kartları, keskin siyah `#111111` `+` FAB, Cloudinary / yerel galeri `base64` fotoğraf yükleme, opsiyonel fiyat ile `₺ / giyim` (*Cost-Per-Wear*) ve atomik *"Bugün Giydim"* (`wearCount` + `wear_logs`) canlı Firestore ile çalışır.
+- **Davranış:** Minimalist tek satır üst bar (`VARDROP`, profil şehri canlı hava durumu rozeti ve üstten açılan **Günün Giyim Notu** penceresi, `İstatistiklerim` / `Stil` / `Takvim`), arama ve çoklu filtreleme (kategori/mevsim/ortam/favori), katlanabilir `Arşivlenenler (N)` satırı, 3/2 sütunlu `#F4F4F4` kıyafet kartları, 3 sütunlu özet şeridi + açılır-kapanır **`Parça Detayları ⌄`** kartı, keskin siyah `#111111` `+` FAB, Cloudinary / yerel galeri `base64` fotoğraf yükleme (`gaplessPlayback` + decode önbelleği), opsiyonel fiyat ile `₺ / giyim` (*Cost-Per-Wear*) ve atomik *"Bugün Giydim"* (`wearCount` + `wear_logs`) canlı Firestore ile çalışır.
 - **Sınırlar:** Cloudinary `cloudName`/`uploadPreset` henüz girilmediyse kullanıcı doğrudan görsel URL'si veya hazır örnek moda fotoğraflarıyla kesintisiz kayıt açabilir.
 
 ### 4. Modül 3 — *Dress Me* Kombin Stüdyosu, Open-Meteo "Bugün Ne Giysem?" ve Takvim (Faz 3)
@@ -170,27 +170,25 @@ Detaylı alan tipleri, ilişkiler ve bileşik indeksler **[`03-database-schema.m
 
 ### 7. Modül 6 — Özel Stilist Stüdyosu ve Moderatör Paneli (Faz 3 & Revizyon 004)
 - **Dosyalar:** **[`ContentReportModel`](lib/models/content_report_model.dart#L4)**, **[`StylistStudioCatalog`](lib/models/stylist_studio_catalog.dart#L17)**, **[`ModerationRepository`](lib/repositories/moderation_repository.dart#L9)**, **[`ModerationProvider`](lib/providers/moderation_provider.dart#L10)**, **[`StylistStudioScreen`](lib/screens/stylist_studio_screen.dart#L17)**, **[`CreateLookbookSheet`](lib/widgets/create_lookbook_sheet.dart#L14)**, **[`ModeratorPanelScreen`](lib/screens/moderator_panel_screen.dart#L14)**
-- **Davranış:** `stylist` giriş yapınca doğrudan **`Stilist Stüdyosu`** (`Sorular | Gardırop | Paylaşımlar`) açılır; kullanıcının attığı parçalar veya 8 kategorili Stüdyo Gardırobu üzerinden görsel parça seçerek stil sorularını yanıtlar ve `pending` kombin paylaşır. `moderator` giriş yapınca doğrudan **`Moderatör Paneli`** açılır; onay kuyruğunda opsiyonel reddetme notu ile inceleme yapar ve `⚠️` / `👎` (`Olumsuz Geri Bildirim`) şikayetlerini yönetir.
+- **Davranış:** `stylist` giriş yapınca doğrudan **`Stilist Stüdyosu`** (`Sorular | Gardırop | Paylaşımlar`) açılır; kullanıcının attığı parçalar veya 8 kategorili Stüdyo Gardırobu üzerinden görsel parça seçerek stil sorularını yanıtlar ve `pending` kombin paylaşır. `moderator` giriş yapınca doğrudan **`Moderatör Paneli`** açılır; hem onay kuyruğunda hem şikayet kartlarında gönderi küçük görseli (`72×90`), paylaşan kişi ve tıklanınca açılan tam önizleme çekmecesi ile opsiyonel reddetme notu ve `⚠️` / `👎` (`Olumsuz Geri Bildirim`) şikayet yönetimi sunar.
 
 ### 8. Modül 7 — Gardırop İstatistikleri, Editoryal Profil ve Özel Yönetici Paneli (Faz 3 & Revizyon 004)
 - **Dosyalar:** **[`NotificationModel`](lib/models/notification_model.dart#L4)**, **[`WardrobeAnalyticsSummary`](lib/models/analytics_summary.dart#L17)**, **[`TurkeyCityPickerSheet`](lib/widgets/turkey_city_picker_sheet.dart#L7)**, **[`AdminAnalyticsRepository`](lib/repositories/admin_analytics_repository.dart#L10)**, **[`AdminAnalyticsProvider`](lib/providers/admin_analytics_provider.dart#L10)**, **[`AnalyticsScreen`](lib/screens/analytics_screen.dart#L14)**, **[`ProfileNotificationsScreen`](lib/screens/profile_notifications_screen.dart#L19)**, **[`AdminPanelScreen`](lib/screens/admin_panel_screen.dart#L15)**
-- **Davranış:** Gardırop İstatistikleri ekranı (kullanım oranı, dolap değeri, ort. CPW, halka grafik), sade editoryal **`Profil`** (`Hesabım | Bildirimler`, `Profili Düzenle` alt çekmecesinde 81 il aramalı şehir seçici) ve `admin` girişinde doğrudan açılan **`Yönetici Paneli`** (`Sistem Özeti | Kullanıcılar | Kataloglar` + diğer panellere geçiş menüsü `⊞`) tamamlanmıştır.
+- **Davranış:** Gardırop İstatistikleri ekranı (kullanım oranı, dolap değeri, ort. CPW, halka grafik ve `%X (N tane)` kategori dağılımı), sade editoryal **`Profil`** (`Hesabım | Bildirimler`, `Profili Düzenle` alt çekmecesinde 81 il aramalı şehir seçici) ve `admin` girişinde doğrudan açılan **`Yönetici Paneli`** (`Sistem Özeti` tıklanabilir kartlar + yayındaki Keşfet gönderileri/önizleme + tüm stil soruları çekmecesi, `Kullanıcılar` rol/aktiflik yönetimi, `Kataloglar` 28 tonlu Renk + Kategori + Gidilecek Yer canlı Ekle/Sil CRUD + `⊞` panel geçişi) tamamlanmıştır.
 
 ---
 
 ## 7. Testler (Otomatik ve Regresyon)
-
-### Test Komutu
-Flutter iskeleti Faz 2'de oluşturulduktan sonra her modül sonunda aşağıdaki doğrulama komutları çalıştırılıp sonuçları bu bölüme işlenecektir:
 
 ```powershell
 flutter analyze
 flutter test
 ```
 
-- **Doğrulanan Sonuç (`2026-12-26`):**
+- **Doğrulanan Sonuç (`2027-01-02`):**
   - `flutter analyze`: **0 hata / 0 uyarı** (`No issues found!`)
   - `flutter test`: **31/31 test geçti** (`All tests passed!`)
+  - `flutter build apk --debug` & `Pixel_6a` canlı emülatör testi: **Başarılı (`LOGCAT_CLEAN_ZERO_ERRORS`)**
 
 | Test Dosyası | Test | Kapsam ve Regresyon Korumaları |
 |---|---:|---|

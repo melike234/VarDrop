@@ -28,7 +28,7 @@ Tüm ekranlar `docs/01-core/05-ui-ux-design-system.md` (Minimalist Editoryal tas
 
 ## 2. Ekran 9 — Haftalık Şerit & Aylık Kombin Takvimi (`/calendar`)
 
-- **Üst Bar:** Solda sıcaklık + seçili tarih (`17°C · 21 Ara 2026`), sağda **Aylık Takvim Aç/Kapat** ikonu (Valiz kısayolu kaldırılmıştır).
+- **Üst Bar:** Solda sıcaklık + seçili tarih (`1°C · 2 Ocak` — dokunulduğunda üstten açılan ortak **Günün Giyim Notu** penceresini gösterir), sağda **Aylık Takvim Aç/Kapat** ikonu.
 - **Haftalık Hızlı Plan Şeridi:** `Pzt · Sal · Çar · Per · Cum · Cmt · Paz` 7 günlük yatay şerit; seçili gün **`#111111` yuvarlatılmış kare** ile vurgulanır, planlı günlerde nokta işareti görünür.
 - **Açılır Aylık 7 Sütunlu Takvim:** `< Aralık 2026 >` ay geçişli tam takvim ızgarası.
 - **Seçili Gün Kartı:**

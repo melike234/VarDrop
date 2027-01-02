@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // VarDrop — 16 Cloud Firestore Koleksiyonu için 4 Rollü Güvenlik Kuralları
-// Referans: pdd/01-core/04-auth-and-roles.md
+// Referans: docs/01-core/04-auth-and-roles.md
 service cloud.firestore {
   match /databases/{database}/documents {
 
