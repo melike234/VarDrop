@@ -304,10 +304,11 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                                 ),
                                               ),
                                             ),
+                                            const SizedBox(width: 4),
                                             Text(
-                                              '%$pct',
+                                              '%$pct (${entry.value.count} tane)',
                                               style: AppTheme.telemetryMono(
-                                                fontSize: 11,
+                                                fontSize: 10.5,
                                               ),
                                             ),
                                           ],
@@ -317,15 +318,15 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                     .toList(),
                               ),
                             ),
-                            const SizedBox(width: 16),
+                            const SizedBox(width: 10),
                             SizedBox(
-                              width: 118,
-                              height: 118,
+                              width: 108,
+                              height: 108,
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: [
                                   CustomPaint(
-                                    size: const Size(118, 118),
+                                    size: const Size(108, 108),
                                     painter: _WardrobeDonutPainter(
                                       segments: summary.categorySegments,
                                       total: summary.totalActiveItems,

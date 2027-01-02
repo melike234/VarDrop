@@ -6,7 +6,7 @@ Gardırop İstatistikleri görünümü:
 - Sade beyaz üst özet başlığı (`Space Mono` ile `X / Y parça giyildi`).
 - **Kart 1 — Gardırop Kullanımı:** Monokrom `#111111` yatay ilerleme çubuğu (`%X`) + `%X aktif` rozeti.
 - **Kart 2 — Değer & Giyim Başına Maliyet:** Toplam gardırop değeri (`₺`), ortalama `₺ / giyim` ve toplam giyilme kaydı.
-- **Kart 3 — `#111111` "Dolabımda Neler Var?":** Monokrom + `#E50010` vurgulu halka grafik (`AppColors.chartPalette`) + kategori dağılım listesi.
+- **Kart 3 — `#111111` "Dolabımda Neler Var?":** Monokrom + `#E50010` vurgulu halka grafik (`AppColors.chartPalette`) + kategori dağılım listesi (`%X (N tane)` yüzde ve adet birlikte).
 - **Kart 4 — En Çok Giyilenler:** 3 sütunlu mini kartlar (`#111111` `X kez` rozeti + `₺/giyim`).
 - **Kart 5 — Dolapta Unutulanlar (`Hiç Giyilmeyenler`):** Hızlı inceleme listesi.
 
