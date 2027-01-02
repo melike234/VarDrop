@@ -16,25 +16,28 @@ class AccountDisabledScreen extends StatefulWidget {
 
 class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
   static final Set<String> _memorySentUids = {};
+  String? _loadedUid;
   bool _requestSent = false;
 
-  File _flagFile(String uid) =>
-      File('${Directory.systemTemp.path}/vardrop_reactivation_$uid.flag');
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _loadSentState());
+  Future<File> _resolveFlagFile(String uid) async {
+    if (!kIsWeb && Platform.isAndroid) {
+      final appFiles = Directory('/data/user/0/com.vardrop.vardrop/files');
+      if (await appFiles.exists()) {
+        return File('${appFiles.path}/vardrop_reactivation_$uid.flag');
+      }
+    }
+    return File('${Directory.systemTemp.path}/vardrop_reactivation_$uid.flag');
   }
 
-  Future<void> _loadSentState() async {
-    final uid = context.read<AuthProvider>().currentUser?.uid;
-    if (uid == null || uid.isEmpty) return;
+  Future<void> _loadSentState(String uid) async {
+    if (_loadedUid == uid) return;
+    _loadedUid = uid;
 
     var sent = _memorySentUids.contains(uid);
     if (!sent && !kIsWeb) {
       try {
-        sent = await _flagFile(uid).exists();
+        final file = await _resolveFlagFile(uid);
+        sent = await file.exists();
         if (sent) _memorySentUids.add(uid);
       } catch (_) {}
     }
@@ -43,13 +46,13 @@ class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
     }
   }
 
-  Future<void> _sendReactivationRequest() async {
-    final uid = context.read<AuthProvider>().currentUser?.uid;
+  Future<void> _sendReactivationRequest(String? uid) async {
     if (uid != null && uid.isNotEmpty) {
       _memorySentUids.add(uid);
       if (!kIsWeb) {
         try {
-          await _flagFile(uid).writeAsString('sent');
+          final file = await _resolveFlagFile(uid);
+          await file.writeAsString('sent', flush: true);
         } catch (_) {}
       }
     }
@@ -67,6 +70,12 @@ class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    final uid = auth.currentUser?.uid;
+    if (uid != null && uid.isNotEmpty && _loadedUid != uid) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadSentState(uid));
+    }
+    final isSent =
+        _requestSent || (uid != null && _memorySentUids.contains(uid));
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -105,7 +114,7 @@ class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
                       ),
                 ),
                 const SizedBox(height: 24),
-                if (_requestSent)
+                if (isSent)
                   Container(
                     width: 240,
                     padding: const EdgeInsets.symmetric(
@@ -140,7 +149,7 @@ class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
                   SizedBox(
                     width: 240,
                     child: ElevatedButton.icon(
-                      onPressed: _sendReactivationRequest,
+                      onPressed: () => _sendReactivationRequest(uid),
                       icon: const Icon(Icons.mark_email_read_outlined, size: 18),
                       label: const Text('Aktiflik Talebi Gönder'),
                     ),
