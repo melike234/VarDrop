@@ -15,45 +15,7 @@ class AccountDisabledScreen extends StatefulWidget {
 class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
   bool _requestSent = false;
 
-  Future<void> _openReactivationDialog() async {
-    final noteCtrl = TextEditingController();
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Aktiflik Talebi Gönder'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Hesabının yeniden incelenmesi için yöneticiye kısa bir not bırakabilirsin.',
-              style: TextStyle(fontSize: 13, color: AppColors.inkSecondary),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: noteCtrl,
-              maxLines: 3,
-              autofocus: true,
-              decoration: const InputDecoration(
-                hintText: 'Örn: Hesabımın tekrar aktif edilmesini rica ederim.',
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Vazgeç'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Talep Gönder'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed != true || !mounted) return;
+  void _sendReactivationRequest() {
     setState(() => _requestSent = true);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -140,7 +102,7 @@ class _AccountDisabledScreenState extends State<AccountDisabledScreen> {
                   SizedBox(
                     width: 240,
                     child: ElevatedButton.icon(
-                      onPressed: _openReactivationDialog,
+                      onPressed: _sendReactivationRequest,
                       icon: const Icon(Icons.mark_email_read_outlined, size: 18),
                       label: const Text('Aktiflik Talebi Gönder'),
                     ),
