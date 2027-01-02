@@ -16,6 +16,9 @@ class AppNetworkImage extends StatelessWidget {
     this.backgroundColor = AppColors.surfaceCard,
   });
 
+  /// Base64 data URI görselleri için bellek içi decode önbelleği (rebuild'lerde titremeyi önler).
+  static final Map<String, Uint8List> _decodedDataUriCache = {};
+
   final String imageUrl;
   final BoxFit fit;
   final double borderRadius;
@@ -35,6 +38,7 @@ class AppNetworkImage extends StatelessWidget {
             ? Image.asset(
                 trimmed,
                 fit: fit,
+                gaplessPlayback: true,
                 filterQuality: FilterQuality.high,
                 isAntiAlias: true,
                 errorBuilder: (context, error, stackTrace) => _buildFallback(),
@@ -73,12 +77,20 @@ class AppNetworkImage extends StatelessWidget {
 
   Widget _buildDataUriImage(String dataUri) {
     try {
-      final commaIdx = dataUri.indexOf(',');
-      if (commaIdx == -1) return _buildFallback();
-      final bytes = base64Decode(dataUri.substring(commaIdx + 1));
+      var bytes = _decodedDataUriCache[dataUri];
+      if (bytes == null) {
+        final commaIdx = dataUri.indexOf(',');
+        if (commaIdx == -1) return _buildFallback();
+        bytes = base64Decode(dataUri.substring(commaIdx + 1));
+        if (_decodedDataUriCache.length >= 80) {
+          _decodedDataUriCache.remove(_decodedDataUriCache.keys.first);
+        }
+        _decodedDataUriCache[dataUri] = bytes;
+      }
       return Image.memory(
         bytes,
         fit: fit,
+        gaplessPlayback: true,
         filterQuality: FilterQuality.high,
         isAntiAlias: true,
         errorBuilder: (context, error, stackTrace) => _buildFallback(),

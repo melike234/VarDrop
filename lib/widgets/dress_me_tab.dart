@@ -52,8 +52,9 @@ class _DressMeTabState extends State<DressMeTab> {
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
       );
+    } else {
+      setState(() {});
     }
-    setState(() {});
   }
 
   @override
@@ -345,6 +346,7 @@ class _DressMeTabState extends State<DressMeTab> {
               final canStep = items.length > 1;
 
               return SizedBox(
+                key: ValueKey(slot),
                 height: 144,
                 child: Row(
                   children: [
@@ -361,10 +363,13 @@ class _DressMeTabState extends State<DressMeTab> {
                     ),
                     Expanded(
                       child: PageView.builder(
+                        key: PageStorageKey<String>('dress_me_$slot'),
                         controller: _controllers[slot],
                         itemCount: items.length,
                         onPageChanged: (idx) {
-                          setState(() => _slotIndices[slot] = idx);
+                          if (_slotIndices[slot] != idx) {
+                            setState(() => _slotIndices[slot] = idx);
+                          }
                         },
                         itemBuilder: (context, index) {
                           final item = items[index];
