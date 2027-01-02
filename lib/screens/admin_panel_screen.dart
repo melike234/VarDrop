@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:vardrop/core/constants/app_roles.dart';
+import 'package:vardrop/core/constants/firestore_paths.dart';
 import 'package:vardrop/core/theme/app_theme.dart';
 import 'package:vardrop/widgets/app_loading_view.dart';
 import 'package:vardrop/providers/admin_analytics_provider.dart';
@@ -18,13 +19,31 @@ class AdminPanelScreen extends StatefulWidget {
   State<AdminPanelScreen> createState() => _AdminPanelScreenState();
 }
 
-class _AdminPanelScreenState extends State<AdminPanelScreen> {
+class _AdminPanelScreenState extends State<AdminPanelScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
   final _userSearchCtrl = TextEditingController();
   String _userQuery = '';
+
+  static const List<String> _colorPresets = [
+    '#111111',
+    '#FFFFFF',
+    '#C8B8A6',
+    '#8B5A2B',
+    '#800020',
+    '#1E3A5F',
+    '#556B2F',
+    '#D4AF37',
+    '#C9A0DC',
+    '#E07A5F',
+    '#4A7C59',
+    '#6C757D',
+  ];
 
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(length: 3, vsync: this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<AdminAnalyticsProvider>().loadAdminDashboard();
     });
@@ -32,6 +51,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
 
   @override
   void dispose() {
+    _tabController.dispose();
     _userSearchCtrl.dispose();
     super.dispose();
   }
@@ -104,7 +124,195 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
       slotType: slot,
       sortOrder: catalogProv.categories.length + 1,
     );
-    if (added) await catalogProv.loadCatalogs(force: true);
+    if (added) {
+      await catalogProv.loadCatalogs(force: true);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('"${ctrl.text.trim()}" kategorisi eklendi.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _addColorDialog(
+    AdminAnalyticsProvider adminProv,
+    CatalogProvider catalogProv,
+  ) async {
+    final ctrl = TextEditingController();
+    var selectedHex = _colorPresets.first;
+
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Yeni Renk Ekle'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: ctrl,
+                decoration: const InputDecoration(hintText: 'Renk adı (örn. Antrasit)'),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Renk Tonu Seç',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _colorPresets.map((hex) {
+                  final sel = selectedHex == hex;
+                  final color = Color(
+                    int.parse(hex.replaceFirst('#', '0xFF')),
+                  );
+                  return GestureDetector(
+                    onTap: () => setDialogState(() => selectedHex = hex),
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: color,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: sel
+                              ? AppColors.inkPrimary
+                              : AppColors.borderHairline,
+                          width: sel ? 2.5 : 1,
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Vazgeç'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: const Text('Ekle'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (ok != true || ctrl.text.trim().isEmpty || !mounted) return;
+    final added = await adminProv.addColorItem(
+      name: ctrl.text,
+      hexCode: selectedHex,
+      sortOrder: catalogProv.colors.length + 1,
+    );
+    if (added) {
+      await catalogProv.loadCatalogs(force: true);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('"${ctrl.text.trim()}" rengi eklendi.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _addOccasionDialog(
+    AdminAnalyticsProvider adminProv,
+    CatalogProvider catalogProv,
+  ) async {
+    final ctrl = TextEditingController();
+
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Yeni Gidilecek Yer Ekle'),
+        content: TextField(
+          controller: ctrl,
+          decoration: const InputDecoration(
+            hintText: 'Ortam adı (örn. Seyahat, Kahve)',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Ekle'),
+          ),
+        ],
+      ),
+    );
+
+    if (ok != true || ctrl.text.trim().isEmpty || !mounted) return;
+    final added = await adminProv.addOccasionItem(
+      name: ctrl.text,
+      sortOrder: catalogProv.occasions.length + 1,
+    );
+    if (added) {
+      await catalogProv.loadCatalogs(force: true);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('"${ctrl.text.trim()}" ortamı eklendi.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _confirmDeleteCatalog({
+    required AdminAnalyticsProvider adminProv,
+    required CatalogProvider catalogProv,
+    required String collectionPath,
+    required String docId,
+    required String label,
+  }) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Katalog Öğesini Sil'),
+        content: Text('"$label" katalogdan silinsin mi?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text(
+              'Sil',
+              style: TextStyle(color: AppColors.error),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final deleted = await adminProv.deleteCatalogItem(
+      collectionPath: collectionPath,
+      docId: docId,
+    );
+    if (deleted) {
+      await catalogProv.loadCatalogs(force: true);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('"$label" silindi.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _openExternalPanel(
+    String route,
+    AdminAnalyticsProvider adminProv,
+  ) async {
+    await context.push(route);
+    if (mounted) {
+      await adminProv.loadAdminDashboard();
+    }
   }
 
   @override
@@ -115,9 +323,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
     final currentAdmin = auth.currentUser;
     final stats = adminProv.systemStats;
 
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
+    return Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
           centerTitle: false,
@@ -141,7 +347,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
             PopupMenuButton<String>(
               tooltip: 'Diğer Paneller',
               icon: const Icon(Icons.apps_rounded, size: 20),
-              onSelected: (route) => context.push(route),
+              onSelected: (route) => _openExternalPanel(route, adminProv),
               itemBuilder: (_) => const [
                 PopupMenuItem(
                   value: '/stylist',
@@ -168,18 +374,19 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
               ),
             ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
+            controller: _tabController,
             labelColor: AppColors.inkPrimary,
             unselectedLabelColor: AppColors.inkSecondary,
             indicatorColor: AppColors.inkPrimary,
             padding: EdgeInsets.zero,
             labelPadding: EdgeInsets.zero,
-            labelStyle: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
-            unselectedLabelStyle: TextStyle(
+            labelStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+            unselectedLabelStyle: const TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w500,
             ),
-            tabs: [
+            tabs: const [
               Tab(text: 'Sistem Özeti'),
               Tab(text: 'Kullanıcılar'),
               Tab(text: 'Kataloglar'),
@@ -189,6 +396,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
         body: adminProv.isAdminLoading
             ? const AppLoadingView(message: 'Yönetim verileri yükleniyor...')
             : TabBarView(
+                controller: _tabController,
                 children: [
                   // 1. Sistem Özeti (Executive Dashboard)
                   RefreshIndicator(
@@ -197,65 +405,80 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                     child: ListView(
                       padding: const EdgeInsets.all(16),
                       children: [
-                        // Rol Dağılımı & Hesap Durumu Özet Kartı
-                        Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: AppColors.surfaceCard,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: AppColors.borderHairline),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    'Hesap & Rol Dağılımı',
-                                    style: TextStyle(
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  Text(
-                                    '${adminProv.allUsers.where((u) => u.isActive).length} aktif · '
-                                    '${adminProv.allUsers.where((u) => !u.isActive).length} askıda',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelMedium,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 6,
-                                children: AppRoles.all.map((roleKey) {
-                                  final count = adminProv.allUsers
-                                      .where((u) => u.role == roleKey)
-                                      .length;
-                                  return Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                      vertical: 5,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.surfaceTile,
-                                      borderRadius: BorderRadius.circular(999),
-                                    ),
-                                    child: Text(
-                                      '${AppRoles.labelOf(roleKey)}: $count',
-                                      style: const TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w600,
+                        // Rol Dağılımı & Hesap Durumu Özet Kartı (Tıklanınca Kullanıcılar sekmesine gider)
+                        InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () => _tabController.animateTo(1),
+                          child: Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceCard,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: AppColors.borderHairline),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const Text(
+                                      'Hesap & Rol Dağılımı',
+                                      style: TextStyle(
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
-                                  );
-                                }).toList(),
-                              ),
-                            ],
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          '${adminProv.allUsers.where((u) => u.isActive).length} aktif · '
+                                          '${adminProv.allUsers.where((u) => !u.isActive).length} askıda',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelMedium,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        const Icon(
+                                          Icons.chevron_right_rounded,
+                                          size: 16,
+                                          color: AppColors.inkSecondary,
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 6,
+                                  children: AppRoles.all.map((roleKey) {
+                                    final count = adminProv.allUsers
+                                        .where((u) => u.role == roleKey)
+                                        .length;
+                                    return Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.surfaceTile,
+                                        borderRadius: BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        '${AppRoles.labelOf(roleKey)}: $count',
+                                        style: const TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    );
+                                  }).toList(),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -271,32 +494,41 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                               icon: Icons.people_outline_rounded,
                               label: 'Toplam Kullanıcı',
                               value: '${stats.userCount}',
+                              onTap: () => _tabController.animateTo(1),
                             ),
                             _StatCard(
                               icon: Icons.checkroom_outlined,
                               label: 'Dolap Parçası',
                               value: '${stats.wardrobeItemCount}',
+                              onTap: () => _tabController.animateTo(2),
                             ),
                             _StatCard(
                               icon: Icons.auto_awesome_outlined,
                               label: 'Kayıtlı Kombin',
                               value: '${stats.outfitCount}',
+                              onTap: () => _tabController.animateTo(2),
                             ),
                             _StatCard(
                               icon: Icons.explore_outlined,
                               label: 'Keşfet Gönderisi',
                               value: '${stats.discoverPostCount}',
+                              onTap: () =>
+                                  _openExternalPanel('/moderator', adminProv),
                             ),
                             _StatCard(
                               icon: Icons.chat_bubble_outline_rounded,
                               label: 'Stil Sorusu',
                               value: '${stats.styleRequestCount}',
+                              onTap: () =>
+                                  _openExternalPanel('/stylist', adminProv),
                             ),
                             _StatCard(
                               icon: Icons.report_problem_outlined,
                               label: 'Açık Şikayet',
                               value: '${stats.openReportCount}',
                               isAlert: stats.openReportCount > 0,
+                              onTap: () =>
+                                  _openExternalPanel('/moderator', adminProv),
                             ),
                           ],
                         ),
@@ -593,6 +825,18 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                                         ),
                                         backgroundColor: AppColors.surfaceTile,
                                         side: BorderSide.none,
+                                        deleteIcon: const Icon(
+                                          Icons.close_rounded,
+                                          size: 15,
+                                        ),
+                                        onDeleted: () => _confirmDeleteCatalog(
+                                          adminProv: adminProv,
+                                          catalogProv: catalog,
+                                          collectionPath:
+                                              FirestorePaths.categories,
+                                          docId: c.id,
+                                          label: c.name,
+                                        ),
                                       ),
                                     )
                                     .toList(),
@@ -611,11 +855,25 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Renkler (${catalog.colors.length})',
-                                style: Theme.of(context).textTheme.titleMedium,
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Renkler (${catalog.colors.length})',
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  TextButton.icon(
+                                    onPressed: () =>
+                                        _addColorDialog(adminProv, catalog),
+                                    icon:
+                                        const Icon(Icons.add_rounded, size: 18),
+                                    label: const Text('Yeni Ekle'),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 6),
                               Wrap(
                                 spacing: 6,
                                 runSpacing: 6,
@@ -631,6 +889,17 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                                         ),
                                         backgroundColor: AppColors.surfaceTile,
                                         side: BorderSide.none,
+                                        deleteIcon: const Icon(
+                                          Icons.close_rounded,
+                                          size: 15,
+                                        ),
+                                        onDeleted: () => _confirmDeleteCatalog(
+                                          adminProv: adminProv,
+                                          catalogProv: catalog,
+                                          collectionPath: FirestorePaths.colors,
+                                          docId: c.id,
+                                          label: c.name,
+                                        ),
                                       ),
                                     )
                                     .toList(),
@@ -649,11 +918,25 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Gidilecek Yerler (${catalog.occasions.length})',
-                                style: Theme.of(context).textTheme.titleMedium,
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Gidilecek Yerler (${catalog.occasions.length})',
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  TextButton.icon(
+                                    onPressed: () =>
+                                        _addOccasionDialog(adminProv, catalog),
+                                    icon:
+                                        const Icon(Icons.add_rounded, size: 18),
+                                    label: const Text('Yeni Ekle'),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 6),
                               Wrap(
                                 spacing: 6,
                                 runSpacing: 6,
@@ -666,6 +949,18 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                                         ),
                                         backgroundColor: AppColors.surfaceTile,
                                         side: BorderSide.none,
+                                        deleteIcon: const Icon(
+                                          Icons.close_rounded,
+                                          size: 15,
+                                        ),
+                                        onDeleted: () => _confirmDeleteCatalog(
+                                          adminProv: adminProv,
+                                          catalogProv: catalog,
+                                          collectionPath:
+                                              FirestorePaths.occasions,
+                                          docId: o.id,
+                                          label: o.name,
+                                        ),
                                       ),
                                     )
                                     .toList(),
@@ -678,7 +973,6 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                   ),
                 ],
               ),
-      ),
     );
   }
 }
@@ -689,55 +983,72 @@ class _StatCard extends StatelessWidget {
     required this.label,
     required this.value,
     this.isAlert = false,
+    this.onTap,
   });
 
   final IconData icon;
   final String label;
   final String value;
   final bool isAlert;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final fg = isAlert ? AppColors.error : AppColors.inkPrimary;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: isAlert ? AppColors.errorSoft : AppColors.surfaceCard,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isAlert
-              ? AppColors.error.withValues(alpha: 0.35)
-              : AppColors.borderHairline,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Icon(icon, size: 20, color: fg),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                style: AppTheme.telemetryMono(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: fg,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isAlert ? AppColors.error : AppColors.inkSecondary,
-                ),
-              ),
-            ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: isAlert ? AppColors.errorSoft : AppColors.surfaceCard,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isAlert
+                ? AppColors.error.withValues(alpha: 0.35)
+                : AppColors.borderHairline,
           ),
-        ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Icon(icon, size: 20, color: fg),
+                if (onTap != null)
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    size: 18,
+                    color: fg.withValues(alpha: 0.65),
+                  ),
+              ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  value,
+                  style: AppTheme.telemetryMono(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: fg,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: isAlert ? AppColors.error : AppColors.inkSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

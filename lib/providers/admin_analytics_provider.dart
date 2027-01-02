@@ -208,6 +208,41 @@ class AdminAnalyticsProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> addColorItem({
+    required String name,
+    required String hexCode,
+    required int sortOrder,
+  }) async {
+    if (!_firebaseReady || _repository == null) return false;
+    try {
+      await _repository.addColor(
+        name: name,
+        hexCode: hexCode,
+        sortOrder: sortOrder,
+      );
+      return true;
+    } catch (e) {
+      _errorMessage = ErrorMapper.toTurkishMessage(e);
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<bool> deleteCatalogItem({
+    required String collectionPath,
+    required String docId,
+  }) async {
+    if (!_firebaseReady || _repository == null) return false;
+    try {
+      await _repository.deleteCatalogDoc(collectionPath, docId);
+      return true;
+    } catch (e) {
+      _errorMessage = ErrorMapper.toTurkishMessage(e);
+      notifyListeners();
+      return false;
+    }
+  }
+
   Future<bool> seedCatalogsAndDiscover({
     required String adminUid,
     required String adminName,

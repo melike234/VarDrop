@@ -111,6 +111,20 @@ class AdminAnalyticsRepository {
     });
   }
 
+  Future<void> addColor({
+    required String name,
+    required String hexCode,
+    required int sortOrder,
+  }) async {
+    await _firestore.collection(FirestorePaths.colors).add({
+      'name': name.trim(),
+      'hexCode': hexCode.trim(),
+      'compatibleColorIds': const ['col_black', 'col_white', 'col_beige'],
+      'sortOrder': sortOrder,
+      'isActive': true,
+    });
+  }
+
   Future<void> deleteCatalogDoc(String collectionPath, String docId) async {
     await _firestore.collection(collectionPath).doc(docId).delete();
   }

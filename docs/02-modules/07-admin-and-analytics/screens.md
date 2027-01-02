@@ -27,6 +27,6 @@ Gardırop İstatistikleri görünümü:
 ## 3. Ekran 18 — Yönetici Paneli (`/admin`)
 
 Sağ üstte diğer panellere geçiş menüsü (**`⊞`**) ve **`Çıkış Yap`** aksiyonu ile 3 çizgili editoryal sekme:
-1. **`Sistem Özeti`:** Hesap & Rol Dağılımı + ikonlu 6 `Space Mono` sayaç kartı (Toplam Kullanıcı, Kıyafet, Kombin, Keşfet Gönderisi, Stil Talebi, Açık Şikayet).
-2. **`Kullanıcılar`:** Aramalı kullanıcı listesi, `Aktif` / `Askıda` / `Sen` rozetleri, rol açılır seçicisi (`user / stylist / moderator / admin`) ve aktif/pasif anahtarı.
-3. **`Kataloglar`:** Kategori, Renk ve Gidilecek Yer ekleme/silme + varsayılan katalog yükleme aksiyonu.
+1. **`Sistem Özeti`:** Tıklanabilir Hesap & Rol Dağılımı + ikonlu 6 `Space Mono` sayaç kartı (Kullanıcı → `Kullanıcılar` sekmesine, Dolap/Kombin → `Kataloglar` sekmesine, Stil Sorusu → `/stylist`, Keşfet Gönderisi & Açık Şikayet → `/moderator` paneline doğrudan yönlendirir).
+2. **`Kullanıcılar`:** Aramalı kullanıcı listesi, `Aktif` / `Askıda` / `Sen` rozetleri, rol çip seçicisi (`user / stylist / moderator / admin`) ve aktif/pasif anahtarı.
+3. **`Kataloglar`:** Kategori, Renk (görsel renk tonu seçici ile) ve Gidilecek Yer için canlı **Yeni Ekle** ve onaylı **Sil (`×`)** CRUD işlemleri.
