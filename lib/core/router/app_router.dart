@@ -203,7 +203,10 @@ class AppRouter {
         ),
         GoRoute(
           path: '/moderator',
-          builder: (context, state) => const ModeratorPanelScreen(),
+          builder: (context, state) {
+            final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0;
+            return ModeratorPanelScreen(initialTab: tab);
+          },
         ),
         GoRoute(
           path: '/admin',

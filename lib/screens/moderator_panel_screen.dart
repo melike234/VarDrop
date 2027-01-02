@@ -14,7 +14,9 @@ import 'package:vardrop/providers/moderation_provider.dart';
 
 /// Ekran 15 — Moderatör Paneli (`moderator` ve `admin` erişimli).
 class ModeratorPanelScreen extends StatefulWidget {
-  const ModeratorPanelScreen({super.key});
+  const ModeratorPanelScreen({super.key, this.initialTab = 0});
+
+  final int initialTab;
 
   @override
   State<ModeratorPanelScreen> createState() => _ModeratorPanelScreenState();
@@ -193,6 +195,7 @@ class _ModeratorPanelScreenState extends State<ModeratorPanelScreen> {
 
     return DefaultTabController(
       length: 2,
+      initialIndex: widget.initialTab.clamp(0, 1),
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
