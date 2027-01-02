@@ -27,41 +27,51 @@ class _AdminPanelScreenState extends State<AdminPanelScreen>
   final _userSearchCtrl = TextEditingController();
   String _userQuery = '';
 
-  static const List<String> _colorPresets = [
+  static const List<({String hex, String name})> _colorPresets = [
     // Nötrler & Griler
-    '#111111',
-    '#343A40',
-    '#6C757D',
-    '#ADB5BD',
-    '#F5F0E6',
-    '#FFFFFF',
+    (hex: '#111111', name: 'Siyah'),
+    (hex: '#343A40', name: 'Antrasit'),
+    (hex: '#6C757D', name: 'Füme'),
+    (hex: '#ADB5BD', name: 'Açık Gri'),
+    (hex: '#F5F0E6', name: 'Krem'),
+    (hex: '#FFFFFF', name: 'Beyaz'),
     // Toprak & Bej Tonları
-    '#D8C3A5',
-    '#C19A6B',
-    '#8B5A2B',
-    '#5C4033',
+    (hex: '#D8C3A5', name: 'Bej'),
+    (hex: '#B8A99A', name: 'Vizon'),
+    (hex: '#C19A6B', name: 'Camel'),
+    (hex: '#B5651D', name: 'Tarçın'),
+    (hex: '#8B5A2B', name: 'Taba'),
+    (hex: '#5C4033', name: 'Acı Kahve'),
     // Kırmızı, Bordo & Pembe Tonları
-    '#E50010',
-    '#800020',
-    '#C0392B',
-    '#E07A5F',
-    '#F4A7B9',
-    '#D46A92',
+    (hex: '#E50010', name: 'Kırmızı'),
+    (hex: '#800020', name: 'Bordo'),
+    (hex: '#C0392B', name: 'Kiremit'),
+    (hex: '#FF6F61', name: 'Mercan'),
+    (hex: '#E07A5F', name: 'Somon'),
+    (hex: '#FFDAB9', name: 'Şeftali'),
+    (hex: '#F4A7B9', name: 'Pudra Pembe'),
+    (hex: '#D46A92', name: 'Gül Kurusu'),
+    (hex: '#C71585', name: 'Fuşya'),
     // Sarı, Hardal & Turuncu
-    '#D4AF37',
-    '#E6B800',
+    (hex: '#E67E22', name: 'Turuncu'),
+    (hex: '#D4AF37', name: 'Hardal'),
+    (hex: '#E6B800', name: 'Sarı'),
     // Yeşil & Haki Tonları
-    '#556B2F',
-    '#2E5A44',
-    '#4A7C59',
-    '#98C1A8',
+    (hex: '#556B2F', name: 'Haki'),
+    (hex: '#2E5A44', name: 'Orman Yeşili'),
+    (hex: '#007F5F', name: 'Zümrüt'),
+    (hex: '#4A7C59', name: 'Adaçayı'),
+    (hex: '#98C1A8', name: 'Mint Yeşili'),
+    (hex: '#1B4965', name: 'Petrol'),
     // Mavi, Lacivert & Mor Tonları
-    '#1E3A5F',
-    '#3B6998',
-    '#7BAFD4',
-    '#2A9D8F',
-    '#5E3A8C',
-    '#C9A0DC',
+    (hex: '#1E3A5F', name: 'Lacivert'),
+    (hex: '#1D4ED8', name: 'Saks Mavi'),
+    (hex: '#3B6998', name: 'Denim Mavi'),
+    (hex: '#7BAFD4', name: 'Bebe Mavi'),
+    (hex: '#2A9D8F', name: 'Turkuaz'),
+    (hex: '#4A154B', name: 'Mürdüm'),
+    (hex: '#5E3A8C', name: 'Mor'),
+    (hex: '#C9A0DC', name: 'Lila'),
   ];
 
   @override
@@ -162,56 +172,69 @@ class _AdminPanelScreenState extends State<AdminPanelScreen>
     AdminAnalyticsProvider adminProv,
     CatalogProvider catalogProv,
   ) async {
-    final ctrl = TextEditingController();
-    var selectedHex = _colorPresets.first;
+    var selectedHex = _colorPresets.first.hex;
+    final ctrl = TextEditingController(text: _colorPresets.first.name);
 
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           title: const Text('Yeni Renk Ekle'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextField(
-                controller: ctrl,
-                decoration: const InputDecoration(hintText: 'Renk adı (örn. Antrasit)'),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Renk Tonu Seç',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: _colorPresets.map((hex) {
-                  final sel = selectedHex == hex;
-                  final color = Color(
-                    int.parse(hex.replaceFirst('#', '0xFF')),
-                  );
-                  return GestureDetector(
-                    onTap: () => setDialogState(() => selectedHex = hex),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: sel
-                              ? AppColors.inkPrimary
-                              : AppColors.borderHairline,
-                          width: sel ? 2.5 : 1,
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  controller: ctrl,
+                  decoration: const InputDecoration(
+                    hintText: 'Renk adı (örn. Antrasit)',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Renk Tonu Seç (${_colorPresets.length} ton)',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: _colorPresets.map((preset) {
+                    final sel = selectedHex == preset.hex;
+                    final color = Color(
+                      int.parse(preset.hex.replaceFirst('#', '0xFF')),
+                    );
+                    return Tooltip(
+                      message: preset.name,
+                      child: GestureDetector(
+                        onTap: () => setDialogState(() {
+                          selectedHex = preset.hex;
+                          ctrl.text = preset.name;
+                        }),
+                        child: Container(
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                            color: color,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: sel
+                                  ? AppColors.inkPrimary
+                                  : AppColors.borderHairline,
+                              width: sel ? 2.5 : 1,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
           ),
           actions: [
             TextButton(
